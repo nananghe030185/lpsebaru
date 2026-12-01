@@ -31,15 +31,18 @@
                         <tr>
                             <td></td>
                             <td>
-                                <div class="d-flex align-items-center gap-2">
-                                    <div class="currency-icon warning">
-                                        <img class="img-fluid" src="{{ asset('assets/images/logo/' . $lpse->logo) }}" alt="">
+                                {{ $media = $lpse->getFirstMedia('logo'); }}
+                                @if($media)
+                                    <div class="d-inline-flex gap-1">
+                                        <img src="{{ $media->getUrl() }}"  class="img-thumbnail img-fix img-fluid rounded" width="40px">
+                                        {{-- <div class="text-ellipsis w-96 text-nowrap">
+                                            {{ $lpse->nama_lpse }}
+                                        </div> --}}
+                                        <div> 
+                                            <a class="f-14 mb-0 f-w-500 c-light" href="{{$lpse->link}}">{{$lpse->nama_lpse}}</a>
+                                        </div>
                                     </div>
-                                    <div> 
-                                        {{-- <a class="f-14 mb-0 f-w-500 c-light" href="{{ route('admin.dashboard') }}">Bag</a> --}}
-                                        <a class="f-14 mb-0 f-w-500 c-light" href="{{$lpse->link}}">{{$lpse->nama_lpse}}</a>
-                                    </div>
-                                </div>
+                                @endif
                             </td>
                             <td>{{number_format($lpse->jumlah_paket)}}</td>
                             <td>{{App\Helpers\TableHelper::nominal_simple($lpse->jumlah_pagu)}}</td>

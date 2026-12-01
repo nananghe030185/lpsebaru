@@ -11,7 +11,7 @@
 
 @section('main_content')
     <!-- Bradcrumb -->
-    <x-breadcrumb>Dashboard</x-breadcrumb>
+    <x-breadcrumb>{{ __('dashboard.title') }}</x-breadcrumb>
 
     <!-- Container-fluid starts-->
     <div class="container-fluid default-dashboard">

@@ -49,7 +49,7 @@
                             <svg class="fill-icon">
                                 <use href="{{ asset('assets/svg/icon-sprite.svg#fill-home') }}"></use>
                             </svg>
-                            <span>{{ __('Dashboard') }}</span>
+                            <span>{{ __('sidebar.dashboard') }}</span>
                         </a>
                     </li>
                     <li class="sidebar-list">
@@ -62,13 +62,13 @@
                             <svg class="fill-icon">
                                 <use href="{{ asset('assets/svg/icon-sprite.svg#fill-task') }}"></use>
                             </svg>
-                            <span>{{ __('Invoice') }} </span>
+                            <span>{{ __('sidebar.invoice') }} </span>
                         </a>
                     </li>
                     
                     <li class="sidebar-main-title">
                         <div>
-                            <h6>{{ __('Master Data') }}</h6>
+                            <h6>{{ __('sidebar.master-data') }}</h6>
                         </div>
                     </li>
 
@@ -81,7 +81,7 @@
                             <svg class="fill-icon">
                                 <use href="{{ asset('assets/svg/icon-sprite.svg#fill-board') }}"></use>
                             </svg>
-                            <span>{{ __('LPSE') }} </span>
+                            <span>{{ __('sidebar.lpse') }} </span>
                         </a>
                     </li>
 
@@ -94,7 +94,7 @@
                             <svg class="fill-icon">
                                 <use href="{{ asset('assets/svg/icon-sprite.svg#fill-board') }}"></use>
                             </svg>
-                            <span>{{ __('Satuan Kerja') }} </span>
+                            <span>{{ __('sidebar.satuankerja') }} </span>
                         </a>
                     </li>
 
@@ -107,13 +107,13 @@
                             <svg class="fill-icon">
                                 <use href="{{ asset('assets/svg/icon-sprite.svg#fill-board') }}"></use>
                             </svg>
-                            <span>{{ __('KLPDI') }} </span>
+                            <span>{{ __('sidebar.klpdi') }} </span>
                         </a>
                     </li>
 
                     <li class="sidebar-main-title">
                         <div>
-                            <h6>{{ __('Paket') }}</h6>
+                            <h6>{{ __('sidebar.paket') }}</h6>
                         </div>
                     </li>
 
@@ -126,7 +126,7 @@
                             <svg class="fill-icon">
                                 <use href="{{ asset('assets/svg/icon-sprite.svg#fill-widget') }}"></use>
                             </svg>
-                            <span>{{ __('Lelang SIRUP') }} </span>
+                            <span>{{ __('sidebar.lelangsirup') }} </span>
                         </a>
                     </li>
 
@@ -139,13 +139,13 @@
                             <svg class="fill-icon">
                                 <use href="{{ asset('assets/svg/icon-sprite.svg#fill-widget') }}"></use>
                             </svg>
-                            <span>{{ __('Tender LPSE') }} </span>
+                            <span>{{ __('sidebar.lelanglpse') }} </span>
                         </a>
                     </li>
 
                     <li class="sidebar-main-title">
                         <div>
-                            <h6>{{ __('Administrator') }}</h6>
+                            <h6>{{ __('sidebar.administrator') }}</h6>
                         </div>
                     </li>
 
@@ -158,12 +158,12 @@
                             <svg class="fill-icon">
                                 <use href="{{ asset('assets/svg/icon-sprite.svg#fill-blog') }}"></use>
                             </svg>
-                            <span>{{ __('Blog') }} </span>
+                            <span>{{ __('sidebar.blog') }} </span>
                         </a>
                         <ul class="sidebar-submenu">
-                            <li><a href="{{ route('admin.category.index')}}">{{ __('Kategori') }}</a></li>
-                            <li><a href="{{ route('admin.blog.index')}}">{{ __('Artikel') }}</a></li>
-                            <li><a href="{{ route('admin.tag.index')}}">{{ __('Tag') }}</a></li>
+                            <li><a href="{{ route('admin.category.index')}}">{{ __('sidebar.category') }}</a></li>
+                            <li><a href="{{ route('admin.blog.index')}}">{{ __('sidebar.article') }}</a></li>
+                            <li><a href="{{ route('admin.tag.index')}}">{{ __('sidebar.tag') }}</a></li>
                         </ul>
                     </li>
 
@@ -176,13 +176,13 @@
                             <svg class="fill-icon">
                                 <use href="{{ asset('assets/svg/icon-sprite.svg#fill-chat') }}"></use>
                             </svg>
-                            <span>{{ __('Broadcast') }} </span>
+                            <span>{{ __('sidebar.broadcast') }} </span>
                         </a>
                         <ul class="sidebar-submenu">
-                            <li><a href="{{ route('admin.broadcast.member')}}">{{ __('Member') }}</a></li>
-                            <li><a href="{{ route('admin.broadcast.email')}}">{{ __('Email') }}</a></li>
-                            <li><a href="{{ route('admin.broadcast.whatsapp')}}">{{ __('Whatsapp') }}</a></li>
-                            <li><a href="{{ route('admin.broadcast.telegram')}}">{{ __('Telegram') }}</a></li>
+                            <li><a href="{{ route('admin.broadcast.member')}}">{{ __('sidebar.member') }}</a></li>
+                            <li><a href="{{ route('admin.broadcast.email')}}">{{ __('sidebar.email') }}</a></li>
+                            <li><a href="{{ route('admin.broadcast.whatsapp')}}">{{ __('sidebar.whatsapp') }}</a></li>
+                            <li><a href="{{ route('admin.broadcast.telegram')}}">{{ __('sidebar.telegram') }}</a></li>
                         </ul>
                     </li>
                     <li class="sidebar-list">
@@ -194,13 +194,13 @@
                             <svg class="fill-icon">
                                 <use href="{{ asset('assets/svg/icon-sprite.svg#fill-user') }}"></use>
                             </svg>
-                            <span>{{ __('User') }} </span>
+                            <span>{{ __('sidebar.user') }} </span>
                         </a>
                         <ul class="sidebar-submenu">
-                            <li><a href="{{ route('admin.user.group.index')}}">{{ __('User Group') }}</a></li>
+                            <li><a href="{{ route('admin.user.group.index')}}">{{ __('sidebar.usergroup') }}</a></li>
                             {{-- <li><a href="{{ route('admin.user.profile')}}">{{ __('User Profile') }}</a></li> --}}
-                            <li><a href="{{ route('admin.user.index')}}">{{ __('Users') }}</a></li>
-                            <li><a href="{{ route('admin.role.index')}}">{{ __('Role') }}</a></li>
+                            <li><a href="{{ route('admin.user.index')}}">{{ __('sidebar.user') }}</a></li>
+                            <li><a href="{{ route('admin.role.index')}}">{{ __('sidebar.role') }}</a></li>
                         </ul>
                     </li>
                     <li class="sidebar-list">
@@ -215,11 +215,11 @@
                             <span>{{ __('Pengaturan') }} </span>
                         </a>
                         <ul class="sidebar-submenu">
-                            <li><a href="{{ route('admin.applikasi.index')}}">{{ __('Applikasi') }}</a></li>
-                            <li><a href="{{ route('admin.whatsapp.index')}}">{{ __('Whatsapp') }}</a></li>
-                            <li><a href="{{ route('admin.pengaturan.hapus-data')}}">{{ __('Hapus Data') }}</a></li>
-                            <li><a href="{{ route('admin.auto-respon.index')}}">{{ __('Auto Respon') }}</a></li>
-                            <li><a href="{{ route('admin.pengaturan.artisan')}}">{{ __('Artisan') }}</a></li>
+                            <li><a href="{{ route('admin.applikasi.index')}}">{{ __('sidebar.application') }}</a></li>
+                            <li><a href="{{ route('admin.whatsapp.index')}}">{{ __('sidebar.whatsapp') }}</a></li>
+                            <li><a href="{{ route('admin.pengaturan.hapus-data')}}">{{ __('sidebar.removedata') }}</a></li>
+                            <li><a href="{{ route('admin.auto-respon.index')}}">{{ __('sidebar.autoresponse') }}</a></li>
+                            <li><a href="{{ route('admin.pengaturan.artisan')}}">{{ __('sidebar.artisan') }}</a></li>
                         </ul>
                     </li>
                     <li class="sidebar-list">
@@ -231,11 +231,11 @@
                             <svg class="fill-icon">
                                 <use href="{{ asset('assets/svg/icon-sprite.svg#fill-report') }}"></use>
                             </svg>
-                            <span>{{ __('Laporan') }} </span>
+                            <span>{{ __('sidebar.report') }} </span>
                         </a>
                         <ul class="sidebar-submenu">
-                            <li><a href="{{ route('admin.laporan.komisi.index')}}">{{ __('Komisi') }}</a></li>
-                            <li><a href="{{ route('admin.laporan.keuangan')}}">{{ __('Keuangan') }}</a></li>
+                            <li><a href="{{ route('admin.laporan.komisi.index')}}">{{ __('sidebar.commision') }}</a></li>
+                            <li><a href="{{ route('admin.laporan.keuangan')}}">{{ __('sidebar.finance') }}</a></li>
                         </ul>
                     </li>
                     <li class="sidebar-list">
@@ -247,11 +247,11 @@
                             <svg class="fill-icon">
                                 <use href="{{ asset('assets/svg/icon-sprite.svg#fill-inbox') }}"></use>
                             </svg>
-                            <span>{{ __('InOut') }} </span>
+                            <span>{{ __('sidebar.inout') }} </span>
                         </a>
                         <ul class="sidebar-submenu">
-                            <li><a href="{{ route('admin.inout.inbox.index')}}">{{ __('Inbox') }}</a></li>
-                            <li><a href="{{ route('admin.inout.outbox.index')}}">{{ __('Outbox') }}</a></li>
+                            <li><a href="{{ route('admin.inout.inbox.index')}}">{{ __('sidebar.inbox') }}</a></li>
+                            <li><a href="{{ route('admin.inout.outbox.index')}}">{{ __('sidebar.outbox') }}</a></li>
                         </ul>
                     </li>
                     <li class="sidebar-list">
@@ -263,7 +263,7 @@
                             <svg class="fill-icon">
                                 <use href="{{ asset('assets/svg/icon-sprite.svg#fill-board') }}"></use>
                             </svg>
-                            <span>{{ __('Kupon') }} </span>
+                            <span>{{ __('sidebar.coupon') }} </span>
                         </a>
                     </li>
                     <li class="sidebar-list">
@@ -275,7 +275,7 @@
                             <svg class="fill-icon">
                                 <use href="{{ asset('assets/svg/icon-sprite.svg#fill-board') }}"></use>
                             </svg>
-                            <span>{{ __('Pengumuman') }} </span>
+                            <span>{{ __('sidebar.announcement') }} </span>
                         </a>
                     </li>
                     <li class="sidebar-list">
@@ -287,7 +287,7 @@
                             <svg class="fill-icon">
                                 <use href="{{ asset('assets/svg/icon-sprite.svg#fill-board') }}"></use>
                             </svg>
-                            <span>{{ __('Error Log') }} </span>
+                            <span>{{ __('sidebar.errorlog') }} </span>
                         </a>
                     </li>
                 </ul>
