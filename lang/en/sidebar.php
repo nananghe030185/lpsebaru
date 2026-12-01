@@ -32,6 +32,10 @@ return [
     'inbox' => 'Inbox',
     'outbox' => 'Outbox',
     'coupon' => 'Coupon',
-    'anouncement' => 'Announcement',
+    'announcement' => 'Announcement',
     'errorlog' => 'Error Log',
+    'master-data' => 'Master Data',
+    'paket' => 'Paket',
+    'administrator' => 'Administrator',
+    'finance' => 'Finance',
 ];
