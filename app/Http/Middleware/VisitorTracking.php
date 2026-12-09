@@ -19,14 +19,14 @@ class VisitorTracking
     {
         $response =  $next($request);
         try{
-            $api = Http::timeout(3)->get('http://ip-api.com/json/{$request->ip()}');
+            // $api = Http::timeout(3)->get('http://ip-api.com/json/{$request->ip()}');
             Visitor::create([
                 'ip_address' => $request->ip(),
                 'user_agent' => $request->userAgent(),
                 'url' => $request->url(),
                 'referer' => $request->header('referer'),
                 'method' => $request->method(),
-                'country' => $api->json('country'),
+                'country' => null,
             ]);
         } catch(\Throwable $e){
             report($e);
