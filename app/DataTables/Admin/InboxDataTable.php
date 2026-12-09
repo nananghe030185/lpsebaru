@@ -191,7 +191,6 @@ class InboxDataTable extends DataTable
                         $("#select-all").on("change", function() {
                             $(".row-checkbox").prop("checked", this.checked);
                         });
-                       
                     }');
     }
 

@@ -20,13 +20,13 @@
     <label class="form-label" for="">Parent</label>
     <select class="form-select js-example-basic-single" name="parent_id">
         <option value="" disabled hidden selected>Select Parent</option>
-        @foreach($parent as $key => $category)
+        {{-- @foreach($parent as $key => $category)
             @if($key != @$cat?->id)
                 <option class="option" @selected(old("parent_id", @$cat->parent_id) == $key)
                     value="{{$key}}">{{ $category }}
                 </option>
             @endif
-        @endforeach
+        @endforeach --}}
     </select>
 </div>
 <div class="col-12 mt-0">

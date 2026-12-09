@@ -39,7 +39,7 @@ class Category extends Model implements HasMedia
 
     protected $with = [
         'media',
-        'childs'
+        // 'childs'
     ];
 
     public static function boot()

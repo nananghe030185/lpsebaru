@@ -119,6 +119,7 @@ Route::middleware(['auth','admin'])->group(function () {
     Route::get('/admin/blog/remove/image/{id}', [BlogController::class, 'removeImage'])->name('admin.blog.removeImage');
     Route::resource('/admin/blog', BlogController::class)->names('admin.blog')->except(['show']);;
     Route::post('/admin/category/update-orders', [CategoryController::class, 'updateOrders'])->name('admin.category.update.orders');
+    Route::put('/admin/category/status/{id}', [CategoryController::class, 'status'])->name('admin.category.status');
     Route::resource('/admin/category', CategoryController::class)->names('admin.category');
     Route::resource('/admin/role', RoleController::class)->names('admin.role');
     Route::resource('/admin/tag', TagController::class)->names('admin.tag');

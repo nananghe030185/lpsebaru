@@ -2,25 +2,25 @@
 
 namespace App\Http\Controllers\Admin;
 
+use App\DataTables\Admin\CategoryDataTable;
 use App\Models\Category;
 use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
+use Yajra\DataTables\Services\DataTable;
+
 // use App\Http\Requests\Admin\CreateCategoryRequest;
 // use App\Http\Requests\Admin\UpdateCategoryRequest;
 
 class CategoryController extends Controller
 {
 
-    public $repository;
-
-
    /**
      * Display a listing of the resource.
      * @return Renderable
      */
-    public function index()
+    public function index(CategoryDataTable $dataTable)
     {
-        
+        return $dataTable->render('admin.category.index');
     }
 
     /**
@@ -52,7 +52,8 @@ class CategoryController extends Controller
      */
     public function edit(Category $category)
     {
-        return $this->repository->edit($category);
+        return view('admin.category.edit', compact('category'));
+        // return $this->repository->edit($category);
     }
 
     /**
@@ -60,7 +61,7 @@ class CategoryController extends Controller
      */
     public function update(Request $request, Category $category)
     {
-        return $this->repository->update($request, $category->id);
+        // return $this->repository->update($request, $category->id);
     }
 
     /**
@@ -68,11 +69,17 @@ class CategoryController extends Controller
      */
     public function destroy(Category $category)
     {
-        return $this->repository->destroy($category->id);
+        // return $this->repository->destroy($category->id);
     }
 
     public function updateOrders(Request $request)
     {
-       return $this->repository->updateOrders($request->all());
+    //    return $this->repository->updateOrders($request->all());
+    }
+
+    public function status(int $id, Request $request)
+    {
+        $model = Category::findOrFail($id);
+        $model->update(['status' => $request->status]);
     }
 }

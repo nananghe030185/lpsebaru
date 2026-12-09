@@ -49,7 +49,7 @@
                             <svg class="fill-icon">
                                 <use href="{{ asset('assets/svg/icon-sprite.svg#fill-home') }}"></use>
                             </svg>
-                            <span>{{ __('Dashboard') }}</span>
+                            <span>{{ __('sidebar.dashboard') }}</span>
                         </a>
                     </li>
                     @cannot('gmt')

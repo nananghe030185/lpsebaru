@@ -10,7 +10,7 @@
 
 @section('main_content')
     <!-- Bradcrumb -->
-    <x-breadcrumb>{{__('Dashboard')}}</x-breadcrumb>
+    <x-breadcrumb>{{__('dashboard.index')}}</x-breadcrumb>
 
     <!-- Container-fluid starts-->
     <div class="container-fluid default-dashboard">

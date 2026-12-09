@@ -20,7 +20,7 @@
                     <a href="{{ route('admin.category.index') }}" class="btn btn-primary">{{ __('Add Category') }}</a>
                 </div>
                 <div class="card-body">
-                    @include('admin.category.list', ['categories' => $categories])
+                    @include('admin.category.list', ['category' => $category])
                 </div>
             </div>
         </div>
@@ -30,10 +30,10 @@
                     <h4>Edit Category</h4>
                 </div>
                 <div class="card-body">
-                    <form class="row g-3 custom-input theme-form" id="categoryForm" action="{{ route('category.update', $cat->id) }}" method="POST" enctype="multipart/form-data">
+                    <form class="row g-3 custom-input theme-form" id="categoryForm" action="{{ route('admin.category.update', $category->id) }}" method="POST" enctype="multipart/form-data">
                         @csrf
                         @method('PUT')
-                        @include('admin.category.fields', ['parents' => $parent])
+                        @include('admin.category.fields', ['parents' => $category->parent])
                     </form>
                 </div>
             </div>
