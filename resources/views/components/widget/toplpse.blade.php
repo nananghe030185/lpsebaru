@@ -31,13 +31,12 @@
                         <tr>
                             <td></td>
                             <td>
-                                {{ $media = $lpse->getFirstMedia('logo'); }}
+                                @php
+                                    $media = $lpse->getFirstMedia('logo');
+                                @endphp
                                 @if($media)
                                     <div class="d-inline-flex gap-1">
                                         <img src="{{ $media->getUrl() }}"  class="img-thumbnail img-fix img-fluid rounded" width="40px">
-                                        {{-- <div class="text-ellipsis w-96 text-nowrap">
-                                            {{ $lpse->nama_lpse }}
-                                        </div> --}}
                                         <div> 
                                             <a class="f-14 mb-0 f-w-500 c-light" href="{{$lpse->link}}">{{$lpse->nama_lpse}}</a>
                                         </div>

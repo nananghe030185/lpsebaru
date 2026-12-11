@@ -18,7 +18,11 @@
     <div class="card-body pt-0 h-20 position-relative overflow-scroll" style="max-height: 440px">
         <ul class="appointments-wrapper">
             @foreach ($items as $item)
-                <li class="d-flex align-items-start"><span>{{ Carbon\Carbon::parse($item->created_at)->format('H:i') }}</span>
+                <li class="d-flex align-items-start">
+                    <span>
+                        {{-- {{ Carbon\Carbon::parse($item->created_at)->format('d/m/y') }} --}}
+                        {{ Carbon\Carbon::parse($item->created_at)->format('H:i') }}
+                    </span>
                     <div class="bg-lighter-primary"></div>
                     <div class="main-box">
                         <div class="mb-2"> 
