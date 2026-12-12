@@ -1,12 +1,17 @@
 <div class="row">
     <div class="col-lg-6">
         <x-form.text name="title" :required="true" :value="$blog->title ?? old('title')">Title</x-form.text>
+
         <x-form.text name="slug" :required="true" :value="$blog->slug ?? old('slug')">Slug</x-form.text>
+
+        <x-form.select name="category_id" :options="$categories->pluck('name', 'id')" :selected="old('category_id', $blog->category_id ?? '')" error="category_id">
+            Category
+        </x-form.select>
+        
         <x-form.texteditor name="content" :value="$blog->content ?? old('content')">Content</x-form.texteditor>
     </div>
     <div class="col-lg-6">
         <x-form.toggle name="status" :toggle="old('status', $blog ?? '')" :value="old('status', $blog->status ?? '')">Status</x-form.toggle>
-        {{-- <x-form.image type="file" name="logo" :required="false" :value="old('logo', $lpse->logo ?? '')" :item="$lpse" routeremove="admin.lpse.removeImage">Logo</x-form.image> --}}
 
         <div class="mb-3 multi-images">
             <label for="">Images</label>

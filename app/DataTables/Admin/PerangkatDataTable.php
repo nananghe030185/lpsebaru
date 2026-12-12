@@ -40,7 +40,6 @@ class PerangkatDataTable extends DataTable
                     return '<span class="badge bg-danger p-2">Disconnected</span>';
                 }
             })
-            ->rawColumns(['action', 'status'])
             ->setRowId('id');
     }
 

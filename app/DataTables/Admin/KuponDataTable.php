@@ -41,7 +41,7 @@ class KuponDataTable extends DataTable
                     'value' => $row->status,
                 ]);
             })
-            ->rawColumns([ 'action','checkbox','status'])
+            ->rawColumns(['status'])
             ->setRowId('id');
     }
 

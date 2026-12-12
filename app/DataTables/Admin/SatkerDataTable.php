@@ -43,7 +43,7 @@ class SatkerDataTable extends DataTable
                     'data'   => $row
                 ]);
             })
-            ->rawColumns(['action','lelang'])
+            ->rawColumns(['lelang'])
             ->setRowId('id');
     }
 

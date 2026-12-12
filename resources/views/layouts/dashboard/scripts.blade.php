@@ -49,27 +49,6 @@
                         timerProgressBar : true,
                         timer : 2000,
                     });
-                    
-                    // toastr.success("Status berhasil diupdate",
-                    // "Berhasil",
-                    //     {
-                    //         "closeButton": true,
-                    //         "debug": false,
-                    //         "newestOnTop": false,
-                    //         "progressBar": true,
-                    //         "positionClass": "toast-top-right",
-                    //         "preventDuplicates": false,
-                    //         "onclick": null,
-                    //         "showDuration": "300",
-                    //         "hideDuration": "1000",
-                    //         "timeOut": "5000",
-                    //         "extendedTimeOut": "1000",
-                    //         "showEasing": "swing",
-                    //         "hideEasing": "linear",
-                    //         "showMethod": "fadeIn",
-                    //         "hideMethod": "fadeOut",
-                    //     }
-                    // );
                 },
                 error: function(xhr, status, error) {
                     console.log(error);

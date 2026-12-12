@@ -55,7 +55,7 @@ class Blog extends Model implements HasMedia
 
     public function categories()
     {
-        return $this->belongsToMany(Category::class, 'blog_categories','blog_id');
+        return $this->belongsTo(Category::class, 'category_id');
     }
 
     public function tags()

@@ -2,6 +2,7 @@
 
 namespace App\DataTables\Admin;
 
+use App\Models\Blog;
 use App\Models\Page;
 use Yajra\DataTables\EloquentDataTable;
 use Yajra\DataTables\Services\DataTable;
@@ -36,13 +37,13 @@ class PageDataTable extends DataTable
                     'value' => $row->status,
                 ]);
             })
-            ->rawColumns(['created_at', 'action', 'Image']);
+            ->rawColumns(['created_at', 'Image']);
     }
 
     /**
      * Get the query source of dataTable.
      */
-    public function query(Page $model): QueryBuilder
+    public function query(Blog $model): QueryBuilder
     {
         return $model->newQuery();
     }

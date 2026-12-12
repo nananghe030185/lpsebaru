@@ -21,10 +21,12 @@ return new class extends Migration
             $table->longtext('meta_description')->nullable();
             $table->integer('status')->default(1);
             $table->bigInteger('created_by_id')->unsigned();
+            $table->bigInteger('category_id')->unsigned()->default(1);
             $table->timestamps();
             $table->softDeletes();
 
             $table->foreign('created_by_id')->references('id')->on('users')->onDelete('cascade')->nullable();
+            $table->foreign('category_id')->references('id')->on('categories')->onDelete('cascade')->nullable();
         });
 
         Schema::create('blog_categories', function (Blueprint $table) {

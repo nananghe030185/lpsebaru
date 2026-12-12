@@ -29,7 +29,7 @@ class SatkerDataTable extends DataTable
             //     $klpdi = Klpdi::where('kode_klpdi', $row->kode_klpd)->first();
             //     return $klpdi->jenis_klpdi;
             // })
-            ->rawColumns(['action','lelang'])
+            ->rawColumns(['lelang'])
             ->setRowId('id');
     }
 

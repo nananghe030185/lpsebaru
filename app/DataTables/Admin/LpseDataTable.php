@@ -67,7 +67,7 @@ class LpseDataTable extends DataTable
                     'data'   => $row
                 ]);
             })
-            ->rawColumns(['nama_lpse','link','action','state','scrape'])
+            ->rawColumns(['nama_lpse','link','scrape'])
             ->setRowId('id');
     }
 

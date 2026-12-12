@@ -57,7 +57,7 @@ class InboxDataTable extends DataTable
             ->editColumn('sender', function($row){
                 return $this->user($row->sender);
             })
-            ->rawColumns(['checkbox','message','channel','status','action'])
+            ->rawColumns(['message','channel','status'])
             ->setRowId('id');
     }
 

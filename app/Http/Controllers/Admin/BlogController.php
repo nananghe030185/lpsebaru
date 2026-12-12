@@ -32,7 +32,7 @@ class BlogController extends Controller
      */
     public function create()
     {
-        $categories = [];
+        $categories = Category::all();
         $tags = [];
         return view('admin.blog.create', compact('categories','tags'));
     }
@@ -42,6 +42,7 @@ class BlogController extends Controller
      */
     public function store(Request $request)
     {
+
         $request->validate([
             'title' => 'required',
             'content' => 'required'
@@ -54,8 +55,9 @@ class BlogController extends Controller
             'content' => $request->content,
             'meta_title' => $request->meta_title,
             'meta_description' => $request->meta_description,
-            'status' => 1,
-            'created_by_id' => Auth::user()->id
+            'status' => $request->has('status'),
+            'created_by_id' => Auth::user()->id,
+            'category_id' => $request->category_id,
         ]);
         if ($request->hasFile('thumbnail') && $request->file('thumbnail')->isValid()) {
             $blog->addMedia($request->file('thumbnail'))->toMediaCollection('thumbnail');
@@ -82,7 +84,9 @@ class BlogController extends Controller
      */
     public function edit(Blog $blog)
     {
-        return view('admin.blog.edit', compact('blog'));
+        $categories = Category::all();
+        $tags = Tag::all();
+        return view('admin.blog.edit', compact('blog', 'categories', 'tags'));
     }
 
     /**
@@ -104,6 +108,7 @@ class BlogController extends Controller
             'meta_title' => $request->meta_title,
             'meta_description' => $request->meta_description,
             'status' => $request->has('status'),
+            'category_id' => 1,
         ]);
 
         if ($request->hasFile('thumbnail') && $request->file('thumbnail')->isValid()) {

@@ -8,6 +8,8 @@ use Yajra\DataTables\EloquentDataTable;
 use Yajra\DataTables\Html\Builder as HtmlBuilder;
 use Yajra\DataTables\Html\Column;
 use Yajra\DataTables\Services\DataTable;
+use Illuminate\Support\Str;
+use Yajra\DataTables\Html\Button;
 
 class CategoryDataTable extends DataTable
 {
@@ -31,7 +33,7 @@ class CategoryDataTable extends DataTable
                 ]);
             })
             ->editColumn('name' , function($row){
-                $media = $row->getFirstMedia('thumbnail');
+                $media = $row->getFirstMedia('image');
                 if($media)
                     {
                         return '<div class="d-inline-flex gap-2"><img src="' . $media->getUrl() . '" alt="thumbnail" class="img-thumbnail img-fix"><div class="text-ellipsis w-96 text-nowrap">' .$row->name . '<br/><small class="text-muted">'  . $row->slug . '</small></div></div>';
@@ -45,7 +47,10 @@ class CategoryDataTable extends DataTable
                     'data'   => $row
                 ]);
             })
-            ->rawColumns(['action','status','checkbox','name'])
+            ->editColumn('description', function ($row) {
+                return Str::limit($row->description, 100);
+            })
+            ->rawColumns(['checkbox','status','name'])
             ->setRowId('id');
     }
 
@@ -75,13 +80,15 @@ class CategoryDataTable extends DataTable
                     ->parameters($this->getBuilderParameters())
                     ->addAction(['width' => '75px', 'addClass' => 'text-center'])
                     ->buttons([
-                        // Button::make('excel'),
-                        // Button::make('csv'),
-                        // Button::make('pdf'),
-                        // Button::make('print'),
-                        // Button::make('reset'),
-                        // Button::make('reload')
-                    ]);
+                        Button::make('create')
+                            ->text('<i class="fas fa-add"></i> Tambah Kategori') // Add icon and custom text
+                            ->className('btn btn-success btn-sm'), // Apply specific Bootstrap classes,
+                    ])
+                    ->initComplete('function() {
+                        $("#select-all").on("click", function() {
+                            $(".row-checkbox").prop("checked", this.checked);
+                        });
+                    }');
     }
 
     /**

@@ -27,7 +27,6 @@ class KlpdiDataTable extends DataTable
                     'data'   => $row
                 ]);
             })
-            ->rawColumns(['action'])
             ->setRowId('id');
     }
 

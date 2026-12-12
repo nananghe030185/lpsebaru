@@ -31,7 +31,6 @@ class ErrorLogDataTable extends DataTable
             ->editColumn('created_at', function ($row) {
                 return $row->created_at->format('d/m/Y H:i:s');
             })
-            ->rawColumns(['action','checkbox'])
             ->setRowId('id');
     }
 

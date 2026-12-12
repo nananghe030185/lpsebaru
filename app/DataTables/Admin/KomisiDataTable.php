@@ -45,7 +45,7 @@ class KomisiDataTable extends DataTable
             ->editColumn('pay_date', function($row){
                 return Carbon::parse($row->pay_date)->setTimezone('Asia/Jakarta')->translatedFormat('d/m/Y H:i:s');
             })
-            ->rawColumns(['nominal','state','checkbox'])
+            ->rawColumns(['nominal','state'])
             ->setRowId('id');
     }
 

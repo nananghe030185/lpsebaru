@@ -50,7 +50,7 @@ class FokusLelangDataTable extends DataTable
             ->editColumn('lelang.is_umk', function (FokusLelang $lelang) {
                 return $lelang->is_umk ? 'Usaha Kecil/Koperasi' : 'Bukan Usaha Kecil/Koperasi';
             })
-            ->rawColumns(['checkbox','lelang.nama_paket','action'])
+            ->rawColumns(['lelang.nama_paket'])
             ->setRowId('id');
     }
 

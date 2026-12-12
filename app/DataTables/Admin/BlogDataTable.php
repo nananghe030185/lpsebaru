@@ -50,7 +50,7 @@ class BlogDataTable extends DataTable
                 }
             return '<div class="d-inline-flex gap-1"><img src="' . asset("assets/images/user/user.png") . '" alt="thumbnail" class="img-thumbnail img-fix"><div class="text-ellipsis w-96 text-nowrap">' .$row->title . '<br/><small class="text-muted">'  . $row->slug . '</small></div></div>';
         })
-        ->rawColumns(['action', 'created_at','thumbnail','status', 'title','checkbox'])
+        ->rawColumns(['created_at','thumbnail','status', 'title','checkbox'])
         ->setRowId('id');
     }
 
@@ -126,7 +126,10 @@ class BlogDataTable extends DataTable
                 ->title('Judul')
                 ->searchable()
                 ->orderable(),
-
+            Column::make('categories.name')
+                ->title('Category')
+                ->searchable()
+                ->orderable(),
         ];
     }
 

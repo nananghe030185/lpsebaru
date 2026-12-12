@@ -10,19 +10,6 @@
     @case('admin.dashboard')
         <body onload="startTime()">
         @break
-
-    {{-- @case('admin.box_layout')
-        <body class="box-layout">
-        @break
-
-    @case('admin.rtl_layout')
-        <body class="rtl">
-        @break
-
-    @case('admin.dark_layout')
-        <body class="dark-only">
-        @break --}}
-
     @default
         <body>
 @endswitch

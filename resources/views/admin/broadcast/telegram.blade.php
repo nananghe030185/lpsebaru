@@ -9,7 +9,7 @@
 @endsection
 
 @section('main_content')
-    <x-breadcrumb :admin="true" parent="Broadcast Telegram" route="{{ route('admin.broadcast.telegram') }}">Index</x-breadcrumb>
+    <x-breadcrumb :admin="true" parent="Broadcast Telegram" route="{{ route('admin.broadcast.telegram') }}">Siaran Pesan Telegram</x-breadcrumb>
 
     <div class="container-fluid">
         <div class="email-wrap email-main-wrapper">
@@ -27,51 +27,24 @@
                                                 <li class="nav-item"><a class="nav-link active" id="inbox-pill-tab"
                                                         data-bs-toggle="pill" href="#inbox-pill" role="tab"
                                                         aria-controls="inbox-pill" aria-selected="false">
-                                                        <svg
-                                                            class="stroke-icon">
-                                                            <use href="{{ asset('assets/svg/icon-sprite.svg#inbox') }}">
-                                                            </use>
-                                                        </svg>
+                                                        <i class="fa-solid fa-user-group"></i>
                                                         <div>Member<span class="badge badge-light-primary">{{ $member }}</span>
                                                         </div>
                                                     </a></li>
                                                 <li class="nav-item"><a class="nav-link" id="sent-pill-tab"
                                                         data-bs-toggle="pill" href="#sent-pill" role="tab"
                                                         aria-controls="sent-pill" aria-selected="false">
-                                                        <svg
-                                                            class="stroke-icon">
-                                                            <use href="{{ asset('assets/svg/icon-sprite.svg#inbox') }}">
-                                                            </use>
-                                                        </svg>
+                                                        <i class="fa-solid fa-user-group"></i>
                                                         <div>Non Member<span class="badge badge-light-primary">{{ $nonmember }}</span>
                                                         </div>
                                                     </a></li>
                                                 <li class="nav-item"><a class="nav-link" id="starred-pill-tab"
                                                         data-bs-toggle="pill" href="#starred-pill" role="tab"
-                                                        aria-controls="starred-pill" aria-selected="false"><svg
-                                                            class="stroke-icon">
-                                                            <use href="{{ asset('assets/svg/icon-sprite.svg#star') }}">
-                                                            </use>
-                                                        </svg>
+                                                        aria-controls="starred-pill" aria-selected="false">
+                                                        <i class="fa-solid fa-user-group"></i>
                                                         <div>Semua Pengguna<span class="badge badge-light-primary">{{ $semua }}</span>
                                                         </div>
                                                     </a>
-                                                </li>
-                                                <li class="nav-item"><a class="nav-link" id="starred-pill-tab"
-                                                        data-bs-toggle="pill" href="#starred-pill" role="tab"
-                                                        aria-controls="starred-pill" aria-selected="false"><svg
-                                                            class="stroke-icon">
-                                                            <use href="{{ asset('assets/svg/icon-sprite.svg#star') }}">
-                                                            </use>
-                                                        </svg>
-                                                        <div>Outer<span class="badge badge-light-primary">6</span>
-                                                        </div>
-                                                    </a>
-                                                </li>
-
-                                                <li class="nav-item"><a class="nav-link btn" data-bs-toggle="modal"
-                                                        data-bs-target="#label-pill" href="#!"><i
-                                                            class="fa fa-plus"></i>Add Label</a>
                                                 </li>
                                             </ul>
                                         </div>
@@ -92,10 +65,7 @@
                                             @csrf
                                             <div class="card">
                                                 <div class="card-body">
-                                                    @include('admin.broadcast.form', [
-                                                        'editor' => 'editormember',
-                                                        'toolbar' => 'toolbarmember',
-                                                    ])
+                                                    <x-form.texteditor name="message" :value="old('message')" toolbar="toolbarmember" editor="member">Pesan</x-form.texteditor>
                                                 </div>
                                                 <div class="card-footer">
                                                     <button type="submit" name="submit" class="btn btn-primary">Kirim</button>
@@ -111,10 +81,7 @@
                                             @csrf
                                             <div class="card">
                                                 <div class="card-body">
-                                                    @include('admin.broadcast.form',[
-                                                        'editor' => 'editornonmember',
-                                                        'toolbar' => 'toolbarnonmember',
-                                                    ])
+                                                    <x-form.texteditor name="message" :value="old('message')" toolbar="toolbarnonmember" editor="nonmember">Pesan</x-form.texteditor>
                                                 </div>
                                                 <div class="card-footer">
                                                     <button type="submit" name="submit" class="btn btn-primary">Kirim</button>
@@ -130,41 +97,13 @@
                                             @csrf
                                             <div class="card">
                                                 <div class="card-body">
-                                                    @include('admin.broadcast.form',[
-                                                        'editor' => 'editorsemua',
-                                                        'toolbar' => 'toolbarsemua',
-                                                    ])
+                                                    <x-form.texteditor name="message" :value="old('message')" toolbar="toolbarsemua" editor="semua">Pesan</x-form.texteditor>
                                                 </div>
                                                 <div class="card-footer">
                                                     <button type="submit" name="submit" class="btn btn-primary">Kirim</button>
                                                 </div>
                                             </div>
                                         </form>
-                                    </div>
-                                </div>
-                                <div class="tab-pane fade" id="draft-pill" role="tabpanel"
-                                    aria-labelledby="draft-pill-tab">
-                                    <div class="mail-body-wrapper">
-                                        <form action="{{ route('admin.broadcast.telegram.outer') }}" method="POST">
-                                            @csrf
-                                            <div class="card">
-                                                <div class="card-body">
-                                                    @include('admin.broadcast.form',[
-                                                        'editor' => 'editorouter',
-                                                        'toolbar' => 'toolbarouter',
-                                                    ])
-                                                </div>
-                                                <div class="card-footer">
-                                                    <button type="submit" name="submit" class="btn btn-primary">Kirim</button>
-                                                </div>
-                                            </div>
-                                        </form>
-                                    </div>
-                                </div>
-                                <div class="tab-pane fade" id="trash-pill" role="tabpanel"
-                                    aria-labelledby="trash-pill-tab">
-                                    <div class="mail-body-wrapper">
-
                                     </div>
                                 </div>
                             </div>

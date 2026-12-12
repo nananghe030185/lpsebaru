@@ -48,7 +48,7 @@
             <button class="ql-clean"></button>
         </span>
     </div>
-    <div id="{{$editor}}">{!! $value !!}</div>
+    <div id="{{$editor}}">{!! $value ?? '' !!}</div>
 </div>
 <input type="hidden" name="{{ $name }}" value="{{ $value }}" id="quill-editor-area">
 @error($name)

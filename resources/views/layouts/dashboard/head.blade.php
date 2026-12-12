@@ -1,10 +1,8 @@
 <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description"
-    content="LPSE Indonesia Applikasi Data LPSE dalam satu tempat">
-<meta name="keywords"
-    content="LPSE Indonesia, Data LPSE">
+<meta name="description" content="LPSE Indonesia Applikasi Data LPSE dalam satu tempat">
+<meta name="keywords" content="LPSE Indonesia, Data LPSE">
 <meta name="author" content="Admin">
 <meta name="csrf-token" content="{{ csrf_token() }}">
 <link rel="apple-touch-icon" sizes="57x57" href="{{ asset('assets/images/apple-icon-57x57.png') }}">

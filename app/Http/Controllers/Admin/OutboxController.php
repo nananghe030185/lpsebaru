@@ -68,7 +68,7 @@ class OutboxController extends Controller
         $outbox->update([
             'status' => false
         ]);
-        Alert::toast('Data dalam antrian')->success()->flash();
+        Alert::toast('Pesan dalam antrian untuk dikirim')->success()->flash();
         return redirect()->route('admin.inout.outbox.index');
     }
     /**
@@ -84,6 +84,7 @@ class OutboxController extends Controller
     public function bulkDelete(Request $request)
     {
         $ids = $request->input('ids', []);
+
         if (!empty($ids)) {
             Outbox::whereIn('id', $ids)->delete();
             return response()->json(['message' => 'Data berhasil dihapus.']);

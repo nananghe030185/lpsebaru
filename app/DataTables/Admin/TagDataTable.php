@@ -37,7 +37,8 @@ class TagDataTable extends DataTable
                 'value' => $row->status,
             ]);
         })
-        ->rawColumns(['action', 'status', 'created_at']);
+        ->rawColumns(['created_at'])
+        ->setRowId('id');
     }
 
     /**

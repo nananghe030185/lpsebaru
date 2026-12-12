@@ -49,7 +49,9 @@ Route::middleware(['auth','admin'])->group(function () {
     Route::post('/admin/broadcast/telegram/member', [BroadcastController::class, 'telegrammember'])->name('admin.broadcast.telegram.member');
     Route::post('/admin/broadcast/telegram/nonmember', [BroadcastController::class, 'telegramnonmember'])->name('admin.broadcast.telegram.nonmember');
     Route::post('/admin/broadcast/telegram/semua', [BroadcastController::class, 'telegramsemua'])->name('admin.broadcast.telegram.semua');
-    Route::post('/admin/broadcast/telegram/outer', [BroadcastController::class, 'telegramouter'])->name('admin.broadcast.telegram.outer');
+    Route::post('/admin/broadcast/whatsapp/member', [BroadcastController::class, 'whatsappmember'])->name('admin.broadcast.whatsapp.member');
+    Route::post('/admin/broadcast/whatsapp/nonmember', [BroadcastController::class, 'whatsappnonmember'])->name('admin.broadcast.whatsapp.nonmember');
+    Route::post('/admin/broadcast/whatsapp/semua', [BroadcastController::class, 'whatsappsemua'])->name('admin.broadcast.whatsapp.semua');
 
 
     // inbox
@@ -118,9 +120,14 @@ Route::middleware(['auth','admin'])->group(function () {
     Route::put('/admin/blog/status/{id}', [BlogController::class, 'status'])->name('admin.blog.status');
     Route::get('/admin/blog/remove/image/{id}', [BlogController::class, 'removeImage'])->name('admin.blog.removeImage');
     Route::resource('/admin/blog', BlogController::class)->names('admin.blog')->except(['show']);;
+
+    // Category
     Route::post('/admin/category/update-orders', [CategoryController::class, 'updateOrders'])->name('admin.category.update.orders');
     Route::put('/admin/category/status/{id}', [CategoryController::class, 'status'])->name('admin.category.status');
+    Route::get('/admin/category/remove-image/{id}', [CategoryController::class,'removeImage'])->name('admin.category.removeImage');
     Route::resource('/admin/category', CategoryController::class)->names('admin.category');
+
+    
     Route::resource('/admin/role', RoleController::class)->names('admin.role');
     Route::resource('/admin/tag', TagController::class)->names('admin.tag');
     Route::get('/get-states', [UserController::class,'getStates'])->name('admin.user.get-states');

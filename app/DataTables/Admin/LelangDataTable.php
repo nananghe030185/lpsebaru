@@ -50,7 +50,7 @@ class LelangDataTable extends DataTable
             ->editColumn('is_umk', function (Lelang $lelang) {
                 return $lelang->is_umk ? 'Usaha Kecil/Koperasi' : 'Bukan Usaha Kecil/Koperasi';
             })
-            ->rawColumns(['checkbox','nama_paket'])
+            ->rawColumns(['nama_paket'])
             ->setRowId('id');
     }
 

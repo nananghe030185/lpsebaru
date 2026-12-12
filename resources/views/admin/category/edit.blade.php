@@ -9,7 +9,7 @@
 @endsection
 
 @section('main_content')
-<x-breadcrumb parent="Category" route="{{ route('admin.category.index') }}">Edit</x-breadcrumb>
+<x-breadcrumb parent="Category" route="{{ route('admin.category.index') }}">Edit Kategori</x-breadcrumb>
 
 <div class="container-fluid">
     <div class="row">
@@ -25,18 +25,22 @@
             </div>
         </div>
         <div class="col-xxl-7 col-lg-6">
-            <div class="card height-equal">
-                <div class="card-header">
-                    <h4>Edit Category</h4>
-                </div>
-                <div class="card-body">
-                    <form class="row g-3 custom-input theme-form" id="categoryForm" action="{{ route('admin.category.update', $category->id) }}" method="POST" enctype="multipart/form-data">
-                        @csrf
-                        @method('PUT')
-                        @include('admin.category.fields', ['parents' => $category->parent])
-                    </form>
-                </div>
-            </div>
+          <form class="row g-3 custom-input theme-form" id="categoryForm" action="{{ route('admin.category.update', $category->id) }}" method="POST" enctype="multipart/form-data">
+            @csrf
+            @method('PUT')
+              <div class="card height-equal">
+                  <div class="card-header">
+                      <h4>Edit Category</h4>
+                  </div>
+                  <div class="card-body">
+                    @include('admin.category.fields', ['parents' => $category->parent])
+                  </div>
+                  <div class="card-footer text-end d-inline-flex gap-1 justify-content-end">
+                      <x-form.buttonsimpan></x-form.buttonsimpan>
+                      <x-form.buttonbatal href="{{ route('admin.category.index')}}"></x-form.buttonbatal>
+                  </div>
+              </div>
+            </form>
         </div>
     </div>
 </div>

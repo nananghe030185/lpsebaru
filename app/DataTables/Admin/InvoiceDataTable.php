@@ -46,7 +46,7 @@ class InvoiceDataTable extends DataTable
                 return 'Rp. ' . number_format($row->total);
             })
             ->editColumn('durasi', function ($row) {
-                return $row->durasi / 30;
+                return $row->membership . ' - ' . round($row->durasi / 30);
             })
             ->editColumn('status', function ($row) {
                 if($row->status == 'paid') {
@@ -72,7 +72,7 @@ class InvoiceDataTable extends DataTable
                     'data'      => $row
                 ]);
             })
-            ->rawColumns(['nomer', 'tanggal_bayar', 'total', 'action','status','item','checkbox'])
+            ->rawColumns(['checkbox', 'nomer', 'tanggal_bayar', 'total', 'status','item'])
             ->setRowId('id');
     }
 

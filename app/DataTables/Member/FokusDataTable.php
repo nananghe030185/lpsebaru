@@ -59,7 +59,7 @@ class FokusDataTable extends DataTable
             ->editColumn('tender.hps', function ($fokus) {
                 return TableHelper::nominal_simple($fokus->tender->hps);
             })
-            ->rawColumns(['checkbox','tender.nama_paket','tender.tahap_tender','tender.lpse.nama_lpse'])
+            ->rawColumns(['tender.nama_paket','tender.tahap_tender','tender.lpse.nama_lpse'])
             ->setRowId('id');
     }
 

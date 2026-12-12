@@ -30,7 +30,7 @@ class KlpdiDataTable extends DataTable
             ->editColumn('jenis_klpdi', function ($row) {
                 return Str::ucfirst($row->jenis_klpdi);
             })
-            ->rawColumns(['action','jenis_klpdi'])
+            ->rawColumns(['jenis_klpdi'])
             ->setRowId('id');
     }
 

@@ -61,7 +61,7 @@ class TenderKataKunciDataTable extends DataTable
                 $tender = Tender::find($fokus->tender_id);
                 return TableHelper::nominal_simple($fokus->tender->hps);
             })
-            ->rawColumns(['checkbox','action','tender.nama_paket','tender.lpse.nama_lpse','tender.tahap_tender'])
+            ->rawColumns(['tender.nama_paket','tender.lpse.nama_lpse','tender.tahap_tender'])
             ->setRowId('id');
     }
 

@@ -8,13 +8,13 @@
     placeholder: "Enter your messages...",
   });
 
-  var quillEditor = document.getElementById('quill-editor-area');
+  var quillEditorMember = document.getElementById('toolbarmember-editor-area');
   editormember.on('text-change', function() {
-    quillEditor.value = editormember.root.innerHTML;
+    quillEditorMember.value = editormember.root.innerHTML;
   });
 
-  quillEditor.addEventListener('input', function() {
-    editormember.root.innerHTML = quillEditor.value;
+  quillEditorMember.addEventListener('input', function() {
+    editormember.root.innerHTML = quillEditorMember.value;
   });
 
   // Editor Non Member
@@ -24,13 +24,13 @@
     placeholder: "Enter your messages...",
   });
 
-  var quillEditor = document.getElementById('quill-editor-area');
+  var quillEditorNonMember = document.getElementById('toolbarnonmember-editor-area');
   editornonmember.on('text-change', function() {
-    quillEditor.value = editornonmember.root.innerHTML;
+    quillEditorNonMember.value = editornonmember.root.innerHTML;
   });
 
-  quillEditor.addEventListener('input', function() {
-    editornonmember.root.innerHTML = quillEditor.value;
+  quillEditorNonMember.addEventListener('input', function() {
+    editornonmember.root.innerHTML = quillEditorNonMember.value;
   });
 
   // Editor Semua Member
@@ -40,13 +40,13 @@
     placeholder: "Enter your messages...",
   });
 
-  var quillEditor = document.getElementById('quill-editor-area');
+  var quillEditorSemua = document.getElementById('toolbarsemua-editor-area');
   editorsemua.on('text-change', function() {
-    quillEditor.value = editorsemua.root.innerHTML;
+    quillEditorSemua.value = editorsemua.root.innerHTML;
   });
 
-  quillEditor.addEventListener('input', function() {
-    editorsemua.root.innerHTML = quillEditor.value;
+  quillEditorSemua.addEventListener('input', function() {
+    editorsemua.root.innerHTML = quillEditorSemua.value;
   });
 
   // Editor Outer

@@ -161,9 +161,21 @@
                             <span>{{ __('sidebar.blog') }} </span>
                         </a>
                         <ul class="sidebar-submenu">
-                            <li><a href="{{ route('admin.category.index')}}">{{ __('sidebar.category') }}</a></li>
-                            <li><a href="{{ route('admin.blog.index')}}">{{ __('sidebar.article') }}</a></li>
-                            <li><a href="{{ route('admin.tag.index')}}">{{ __('sidebar.tag') }}</a></li>
+                            <li>
+                                <a href="{{ route('admin.category.index')}}">
+                                    {{ __('sidebar.category') }}
+                                </a>
+                            </li>
+                            <li>
+                                <a href="{{ route('admin.blog.index')}}">
+                                    {{ __('sidebar.article') }}
+                                </a>
+                            </li>
+                            <li>
+                                <a href="{{ route('admin.tag.index')}}">
+                                    {{ __('sidebar.tag') }}
+                                </a>
+                            </li>
                         </ul>
                     </li>
 
@@ -179,10 +191,15 @@
                             <span>{{ __('sidebar.broadcast') }} </span>
                         </a>
                         <ul class="sidebar-submenu">
-                            <li><a href="{{ route('admin.broadcast.member')}}">{{ __('sidebar.member') }}</a></li>
-                            <li><a href="{{ route('admin.broadcast.email')}}">{{ __('sidebar.email') }}</a></li>
-                            <li><a href="{{ route('admin.broadcast.whatsapp')}}">{{ __('sidebar.whatsapp') }}</a></li>
-                            <li><a href="{{ route('admin.broadcast.telegram')}}">{{ __('sidebar.telegram') }}</a></li>
+                            <li>
+                                <a href="{{ route('admin.broadcast.email')}}">{{ __('sidebar.email') }}</a>
+                            </li>
+                            <li>
+                                <a href="{{ route('admin.broadcast.whatsapp')}}">{{ __('sidebar.whatsapp') }}</a>
+                            </li>
+                            <li>
+                                <a href="{{ route('admin.broadcast.telegram')}}">{{ __('sidebar.telegram') }}</a>
+                            </li>
                         </ul>
                     </li>
                     <li class="sidebar-list">

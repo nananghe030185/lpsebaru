@@ -1,12 +1,7 @@
-<div class="col-12">
-    <label class="form-label" for="">Name<span> *</span></label>
-    <input class="form-control" type="text" value="{{ isset($cat->name) ? $cat->name : old('name') }}" placeholder="Enter Category Name" name="name">
-    @error('name')
-        <span class="text-danger">
-            <strong>{{ $message }}</strong>
-        </span>
-    @enderror
-</div>
+<x-form.text name="name" :required="true" :value="$category->name ?? old('name')">Name</x-form.text>
+
+<x-form.textarea name="description" :required="true" :value="$category->description ?? old('description')">Description</x-form.textarea>
+{{-- 
 <div class="col-12">
     <label class="form-label" for="">Description</label>
     <textarea class="form-control" name="description" placeholder="Enter Description">{{ isset($cat->description) ? $cat->description : old('description') }}</textarea>
@@ -15,7 +10,7 @@
             <strong>{{ $message }}</strong>
         </span>
     @enderror
-</div>
+</div> --}}
 <div class="col-12">
     <label class="form-label" for="">Parent</label>
     <select class="form-select js-example-basic-single" name="parent_id">
@@ -29,50 +24,20 @@
         @endforeach --}}
     </select>
 </div>
-<div class="col-12 mt-0">
-    <label class="form-label" for="">Meta Title<span> *</span></label>
-    <input class="form-control" type="text" value="{{ isset($cat->meta_title) ? $cat->meta_title : old('meta_title') }}" placeholder="Enter Meta Title" name="meta_title">
-    @error('meta_title')
-        <span class="text-danger">
-            <strong>{{ $message }}</strong>
-        </span>
-    @enderror
-</div>
-<div class="col-12">
-    <label class="form-label" for="">Meta Description</label>
-    <textarea class="form-control" name="meta_description" placeholder="Enter Meta Description">{{ isset($cat->meta_description) ? $cat->meta_description : old('meta_description') }}</textarea>
-    @error('meta_description')
-        <span class="text-danger">
-            <strong>{{ $message }}</strong>
-        </span>
-    @enderror
-</div>
-<div class="col-6">
-    <label class="form-label" for="">Image</label>
-    <input class="form-control"  type="file" name="image">
-    @isset($cat)
-        @php
-            $image = $cat->getFirstMedia('image');
-        @endphp
-        <div class="mt-3 comman-image">
-            @if ($image)
-                <img src="{{ $image->getUrl() }}" alt="Image" class="img-thumbnail img-fix" height="10%" width="10%">
-            @endif
+
+<x-form.text name="meta_title" :required="true" :value="$category->meta_title ?? old('meta_title')">Meta Title</x-form.text>
+
+
+<x-form.textarea name="meta_description" :required="true" :value="$category->meta_description ?? old('meta_description')">Meta Description</x-form.textarea>
+
+<div class="row">
+    <div class="col-6">
+        <x-form.image type="file" name="image" :required="false" :value="old('image', $category->image ?? '')" :item="$category" routeremove="admin.category.removeImage">Image</x-form.image>
+    </div>
+    <div class="col-6">
+        <div class="mt-3">
+            <x-form.toggle name="status" :toggle="old('status', $category ?? '')" :value="old('status', $category->status ?? '')">Status</x-form.toggle>
         </div>
-    @endisset
-    @error('image')
-        <span class="text-danger">
-            <strong>{{ $message }}</strong>
-        </span>
-    @enderror
+    </div>
 </div>
-<div class="col-6">
-    <label class="form-label" for="">Status</label>
-    <select class="form-select js-example-basic-single" name="status">
-        <option value="1" {{ !($cat->status ?? 1) == 0 ? 'selected' : '' }}>{{ __('Active') }}</option>
-        <option value="0" {{ ($cat->status ?? 1) == 0 ? 'selected' : '' }}>{{ __('Deactive') }}</option>
-    </select>
-</div>
-<div class="col-12">
-    <button type="submit" class="btn btn-primary">{{ __('save') }}</button>
-</div>
+

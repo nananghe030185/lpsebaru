@@ -153,14 +153,14 @@ class OutboxDataTable extends DataTable
                             }',
                         ],
                         'bulk-resend' => [
-                            'text' => '<i class="fa fa-telegram"></i> Resend', // Button text with optional icon
+                            'text' => '<i class="fa fa-paper-plane"></i> Resend', // Button text with optional icon
                             'className' => 'btn btn-info', // CSS class for styling
                             'action' => 'function (e, dt, node, config) {
-                                var ids = [];
-                                $("#outbox-table tbody .row-checkbox:checked").each(function() {
-                                    ids.push($(this).val());
+                                var selectedIds = [];
+                                $(".row-checkbox:checked").each(function() {
+                                    selectedIds.push($(this).val());
                                 });
-                                if (ids.length === 0) {
+                                if (selectedIds.length === 0) {
                                     Swal.fire({
                                         icon : "error",
                                         title : "Tidak ada data yang dipilih",
@@ -180,7 +180,7 @@ class OutboxDataTable extends DataTable
                                         url: "' . route('admin.inout.outbox.bulk-resend') . '",
                                         type: "POST",
                                         data: { 
-                                            ids: ids,
+                                            ids: selectedIds,
                                             _token: "' . csrf_token() . '"
                                         },
                                         success: function(response) {
@@ -216,7 +216,7 @@ class OutboxDataTable extends DataTable
 
                         // Select Channel
                         var columnChannel = api.column("channel:name").index();
-                        var selectUpline = $("<select name=\"filterChannel\" id=\"filterChannel\" class=\"form-control select_channel\"><option value=\"\" class=\"fs-6\">Semua Channel</option></select>")
+                        var selectChannel = $("<select name=\"filterChannel\" id=\"filterChannel\" class=\"form-control select_channel\"><option value=\"\" class=\"fs-6\">Semua Channel</option></select>")
                             // .appendTo($(api.column(columnChannel).header()).empty())
                             .appendTo(".filter1")
                             .on("change", function() {
@@ -225,18 +225,13 @@ class OutboxDataTable extends DataTable
                                     .search(val ? "^" + val + "$" : "", true, false)
                                     .draw();
                             });
-                        // Get unique values and append as options
-                        api.column(columnChannel).data().unique().sort().each(function(d, j) {
-                            // Remove HTML tags if present
-                            var text = d.replace(/(<([^>]+)>)/gi, "");
-                            if (selectUpline.find("option[value=\'" + text + "\']").length === 0) {
-                                selectUpline.append("<option value=\"" + text + "\">" + text + "</option>");
-                            }
-                        });
+                        selectChannel.append("<option value=\"telegram\">Telegram</option>");
+                        selectChannel.append("<option value=\"whatsapp\">Whatsapp</option>");
+                        selectChannel.append("<option value=\"email\">Email</option>");
 
                         // Select status
                         var columnStatus = api.column("status:name").index();
-                        var selectUpline = $("<select name=\"filterStatus\" id=\"filterStatus\" class=\"form-control select_status\"><option value=\"\" class=\"fs-6\">Semua Status</option></select>")
+                        var selectStatus = $("<select name=\"filterStatus\" id=\"filterStatus\" class=\"form-control select_status\"><option value=\"\" class=\"fs-6\">Semua Status</option></select>")
                             // .appendTo($(api.column(columnStatus).header()).empty())
                             .appendTo(".filter2")
                             .on("change", function() {
@@ -246,14 +241,13 @@ class OutboxDataTable extends DataTable
                                     .draw();
                             });
                         // Get unique values and append as options
-                        selectUpline.append("<option value=\"0\">Pending</option>");
-                        selectUpline.append("<option value=\"1\">Terkirim</option>");
-                        selectUpline.append("<option value=\"2\">Gagal</option>");
+                        selectStatus.append("<option value=\"0\">Pending</option>");
+                        selectStatus.append("<option value=\"1\">Terkirim</option>");
+                        selectStatus.append("<option value=\"2\">Gagal</option>");
 
                         $("#select-all").on("change", function() {
                             $(".row-checkbox").prop("checked", this.checked);
                         });
-                       
                     }');
     }
 
@@ -270,7 +264,9 @@ class OutboxDataTable extends DataTable
                 ->printable(false)
                 ->width(10)
                 ->addClass('text-center')
-                ->title('<div class="form-check"><input class="form-check-input checkbox-primary row-checkbox" id="select-all" type="checkbox"></div>'),
+                ->title('<div class="form-check"><input class="form-check-input checkbox-primary" id="select-all" type="checkbox"></div>')
+                ->orderable(false)
+                ->searchable(false),
             Column::make('created_at')
                 ->title('Tanggal Kirim')
                 ->width(150)

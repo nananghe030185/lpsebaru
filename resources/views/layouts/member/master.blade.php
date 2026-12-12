@@ -60,7 +60,7 @@
     </div>
     @include('layouts.dashboard.scripts')
     @include('admin.inc.alerts')
-
+    @sweetAlert
 </body>
 
 </html>

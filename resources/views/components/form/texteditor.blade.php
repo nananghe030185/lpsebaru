@@ -1,4 +1,4 @@
-@props(['editor' => 'editormember', 'toolbar' => 'toolbarmember', 'value' => '', 'name' => '', 'required' => true])
+@props(['editor' => 'member', 'toolbar' => 'toolbarmember', 'value' => '', 'name' => '', 'required' => true])
 <div class="mb-3">
         <label class="w-100">{{ $slot }} {!! $required ? '<span class="text-danger">*</span>':''!!}</label>
         <div class="toolbar-box">
@@ -40,9 +40,9 @@
                 class="ql-formats">
                 <button class="ql-clean"></button></span>
             </div>
-            <div id="{{$editor}}">{!! $value !!}</div>
+            <div id="editor{{$editor}}">{!! $value !!}</div>
         </div>
-        <input type="hidden" name="{{ $name }}" value="{{ $value }}" id="quill-editor-area">
+        <input type="hidden" name="{{ $name }}" value="{{ $value }}" id="{{$toolbar}}-editor-area">
         @error($name)
             <span class="text-danger">
                 <strong>{{ $message }}</strong>

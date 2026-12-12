@@ -7,6 +7,7 @@ use App\Models\BroadcastModel;
 use App\Models\Outbox;
 use App\Models\User;
 use Illuminate\Http\Request;
+use Illuminate\Support\Collection;
 use RealRashid\SweetAlert\Facades\Alert;
 
 class BroadcastController extends Controller
@@ -74,85 +75,138 @@ class BroadcastController extends Controller
 
     public function email()
     {
-        return view('admin.broadcast.email');
+        $member = User::whereIn('group_id', [3,4,5,6,7])->count();
+        $nonmember = User::whereIn('group_id', [2])->count();
+        $semua = User::count();
+        return view('admin.broadcast.email', compact('member', 'nonmember', 'semua'));
     }
 
     public function whatsapp()
     {
-        return view('admin.broadcast.whatsapp');
+        $member = User::whereIn('group_id', [3,4,5,6,7])->count();
+        $nonmember = User::whereIn('group_id', [2])->count();
+        $semua = User::count();
+        return view('admin.broadcast.whatsapp', compact('member', 'nonmember', 'semua'));
     }
 
     public function telegram()
     {
-        $member = User::where('group_id', 2)->count();
-        $nonmember = User::where('group_id', 3)->count();
-        $semua = User::where('group_id', 3)->OrWhere('group_id', 2)->count();
+        $member = User::whereIn('group_id', [3,4,5,6,7])->count();
+        $nonmember = User::whereIn('group_id', [2])->count();
+        $semua = User::count();
         return view('admin.broadcast.telegram', compact('member', 'nonmember', 'semua'));
     }
 
-    public function sendOutbox($value, $message)
+    public function sendOutboxTelegram(User $user, string $message)
     {
         Outbox::create([
             'status' => false,
-            'recipient' => $value->telegram,
+            'recipient' => $user->telegram,
             'message' => $message,
             'channel' => 'telegram',
         ]);
     }
 
+    
+
     public function telegrammember(Request $request)
     {
-        $user = User::where('group_id', 2)->whereNotNull('telegram')->get();
+        $users = User::whereIn('group_id', [3,4,5,6,7])->whereNotNull('telegram')->get();
         //
 
-        $request->validate([
-            'message' => 'required|string',
-        ]);
-        
-        foreach ($user as $key => $value) {
-            $this->sendOutbox($value, $request->message);
-        }
+        $this->sendMessageTelegram($request, $users, 'Broadcast telegram member berhasil dikirim ke outbox');
 
-        Alert::toast('Broadcast telegram member berhassil dikirim ke outbox')->success()->flash();
         return redirect()->back();
     }
 
     public function telegramnonmember(Request $request)
     {
-        $user = User::where('group_id', 1)->whereNotNull('telegram')->get();
+        $users = User::whereIn('group_id', [2])->whereNotNull('telegram')->get();
         //
 
-        $request->validate([
-            'message' => 'required|string',
-        ]);
-        
-        foreach ($user as $key => $value) {
-            $this->sendOutbox($value, $request->message);
-        }
+        $this->sendMessageTelegram($request, $users, 'Broadcast telegram non-member berhasil dikirim ke outbox');
 
-        Alert::toast('Broadcasst telegram member berhasil dikirim ke outbox')->success()->flash();
         return redirect()->back();
     }
 
     public function telegramsemua(Request $request)
     {
-        $user = User::where('group_id', 2)->orWhere('group_id', 1)->whereNotNull('telegram')->get();
-        //
+        $users = User::whereNotNull('telegram')->get();
 
+        $this->sendMessageTelegram($request, $users, 'Broadcast telegram semua pengguna berhasil dikirim ke outbox');
+
+        return redirect()->back();
+    }
+
+
+    public function sendMessageTelegram(Request $request, Collection $users,string $toastmessage)
+    {
         $request->validate([
             'message' => 'required|string',
         ]);
         
-        foreach ($user as $key => $value) {
-            $this->sendOutbox($value, $request->message);
+        foreach ($users as $key => $user) {
+            $this->sendOutboxTelegram($user, $request->message);
         }
 
-        Alert::toast('Broadcast telegram member berhasil dikirim ke outbox')->success()->flash();
+        Alert::toast($toastmessage)->success()->flash();
+
+    }
+
+    // whatsapp
+    public function whatsappmember(Request $request)
+    {
+        $users = User::whereIn('group_id', [3,4,5,6,7])->whereNotNull('whatsapp')->get();
+        //
+
+        $this->sendMessageWhatsapp($request, $users, 'Broadcast Whatsapp member berhasil dikirim ke outbox');
+
         return redirect()->back();
     }
 
-    public function telegramouter(Request $request)
+    public function whatsappnonmember(Request $request)
     {
+
+        $users = User::whereIn('group_id', [2])->whereNotNull('whatsapp')->get();
         //
+
+        $this->sendMessageWhatsapp($request, $users, 'Broadcast Whatsapp non-member berhasil dikirim ke outbox');
+
+        return redirect()->back();
     }
+
+    public function whatsappsemua(Request $request)
+    {
+        $users = User::whereNotNull('whatsapp')->get();
+
+        $this->sendMessageWhatsapp($request, $users, 'Broadcast Whatsapp semua pengguna berhasil dikirim ke outbox');
+
+        return redirect()->back();
+    }
+
+
+    public function sendOutboxWhatsApp(User $user, string $message)
+    {
+        Outbox::create([
+            'status' => false,
+            'recipient' => $user->whatsapp,
+            'message' => $message,
+            'channel' => 'whatsapp',
+        ]);
+    }
+
+    public function sendMessageWhatsapp(Request $request, Collection $users,string $toastmessage)
+    {
+        $request->validate([
+            'message' => 'required|string',
+        ]);
+        
+        foreach ($users as $key => $user) {
+            $this->sendOutboxWhatsapp($user, $request->message);
+        }
+
+        Alert::toast($toastmessage)->success()->flash();
+
+    }
+    
 }

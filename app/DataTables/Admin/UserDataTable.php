@@ -80,7 +80,7 @@ class UserDataTable extends DataTable
                 }
             })
 
-            ->rawColumns(['masa_berlaku', 'action','status','grup.name','name']);
+            ->rawColumns(['masa_berlaku','grup.name','name']);
     }
 
     /**

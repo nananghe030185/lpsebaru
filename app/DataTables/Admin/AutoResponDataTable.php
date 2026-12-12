@@ -57,7 +57,7 @@ class AutoResponDataTable extends DataTable
                 return '<div class="text-ellipsis">'. $row->response . '</div>';
             })
             
-            ->rawColumns(['checkbox','action','status','response'])
+            ->rawColumns(['response'])
             ->setRowId('id');
     }
 

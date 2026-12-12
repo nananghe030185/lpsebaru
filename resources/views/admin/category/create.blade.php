@@ -35,7 +35,7 @@
                     <h4>Categories</h4>
                 </div>
                 <div class="card-body">
-                    @include('admin.category.list', ['categories' => $categories])
+                    {{-- @include('admin.category.list', ['categories' => $categories]) --}}
                 </div>
             </div>
         </div>
@@ -47,7 +47,7 @@
                 <div class="card-body">
                     <form class="row g-3 custom-input theme-form" id="categoryForm" action="{{ route('admin.category.store') }}" method="POST" enctype="multipart/form-data">
                         @csrf
-                        @include('admin.category.fields')
+                        {{-- @include('admin.category.fields') --}}
                     </form>
                 </div>
             </div>
