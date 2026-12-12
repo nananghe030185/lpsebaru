@@ -87,6 +87,7 @@ class FokusDataTable extends DataTable
                     ->orderBy(1)
                     ->selectStyleSingle()
                     ->parameters($this->getBuilderParameters())
+                    ->lengthMenu([10, 25, 50, 100, 250, 500])
                     ->buttons([
                         // add export to excel button
                         Button::make('excel')

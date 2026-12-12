@@ -69,6 +69,7 @@ class KuponDataTable extends DataTable
                     ->orderBy(1)
                     ->selectStyleSingle()
                     ->parameters($this->getBuilderParameters())
+                    ->lengthMenu([10, 25, 50, 100, 250, 500])
                     ->buttons([
                         'Add' => [
                             'text' => '<i class="fa fa-plus"></i> Tambah Kupon', // Button text with optional icon

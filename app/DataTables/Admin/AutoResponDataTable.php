@@ -83,6 +83,7 @@ class AutoResponDataTable extends DataTable
                     ->orderBy(1)
                     ->selectStyleSingle()
                     ->parameters($this->getBuilderParameters())
+                    ->lengthMenu([10, 25, 50, 100, 250, 500])
                     ->buttons([
                         'add' => [
                             'text' => '<i class="fa fa-plus"></i> Add Auto Respon', // Button text with optional icon

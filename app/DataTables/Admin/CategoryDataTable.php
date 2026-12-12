@@ -78,6 +78,7 @@ class CategoryDataTable extends DataTable
                     ->orderBy(1)
                     ->selectStyleSingle()
                     ->parameters($this->getBuilderParameters())
+                    ->lengthMenu([10, 25, 50, 100, 250, 500])
                     ->addAction(['width' => '75px', 'addClass' => 'text-center'])
                     ->buttons([
                         Button::make('create')

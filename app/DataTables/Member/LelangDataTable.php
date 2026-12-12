@@ -83,6 +83,7 @@ class LelangDataTable extends DataTable
                     ->orderBy(1)
                     ->selectStyleSingle()
                     ->parameters($this->getBuilderParameters())
+                    ->lengthMenu([10, 25, 50, 100, 250, 500])
                     ->buttons([
                         'bulk-fokus' => [
                             'text' => '<i class="fa fa-bullseye"></i> Fokus',

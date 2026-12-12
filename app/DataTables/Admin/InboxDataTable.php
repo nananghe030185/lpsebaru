@@ -85,6 +85,7 @@ class InboxDataTable extends DataTable
                     ->orderBy(1)
                     ->selectStyleSingle()
                     ->parameters($this->getBuilderParameters())
+                    ->lengthMenu([10, 25, 50, 100, 250, 500])
                     ->addAction(['width' => '50px', 'addClass' => 'text-center'])
                     ->buttons([
                         'bulk-delete' => [

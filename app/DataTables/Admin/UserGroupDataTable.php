@@ -53,10 +53,10 @@ class UserGroupDataTable extends DataTable
                     ->setTableId('usergroup-table')
                     ->columns($this->getColumns())
                     ->parameters($this->getBuilderParameters())
+                    ->lengthMenu([10, 25, 50, 100, 250, 500])
                     ->minifiedAjax()
                     ->orderBy(1)
                     ->selectStyleSingle()
-                    ->buttons([])
                     ->addAction([
                         'title' => 'Action',
                         'width' => '80px',

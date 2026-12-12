@@ -91,6 +91,7 @@ class TenderDataTable extends DataTable
                     ->orderBy(1)
                     ->selectStyleSingle()
                     ->parameters($this->getBuilderParameters())
+                    ->lengthMenu([10, 25, 50, 100, 250, 500])
                     ->buttons([
                         'bulk-delete' => [
                             'text' => '<i class="fa fa-trash"></i> Delete', // Button text with optional icon

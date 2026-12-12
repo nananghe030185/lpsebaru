@@ -78,6 +78,7 @@ class FokusLelangDataTable extends DataTable
                     ->orderBy(1)
                     ->selectStyleSingle()
                     ->parameters($this->getBuilderParameters())
+                    ->lengthMenu([10, 25, 50, 100, 250, 500])
                     ->buttons([
                         Button::make('excel')
                             ->text('<i class="fas fa-file-excel"></i> ' . __('Export Excel'))

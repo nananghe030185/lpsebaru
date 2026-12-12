@@ -67,6 +67,7 @@ class PerangkatDataTable extends DataTable
                     ->columns($this->getColumns())
                     ->selectStyleSingle()
                     ->parameters($this->getBuilderParameters())
+                    ->lengthMenu([10, 25, 50, 100, 250, 500])
                     ->addAction(['width' => '80px'])
                     ->buttons([
                         'create' => [
