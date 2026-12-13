@@ -19,9 +19,11 @@
                             <div class="email-left-aside">
                                 <div class="card">
                                     <div class="card-body">
-                                        <div class="email-app-sidebar"><button class="btn btn-primary emailbox"
-                                                type="button" data-bs-toggle="modal" data-bs-target="#compose_mail"><i
-                                                    class="fa fa-plus"></i>Compose Email</button>
+                                        <div class="email-app-sidebar">
+                                            <button class="btn btn-primary emailbox" type="button" data-bs-toggle="modal" data-bs-target="#compose_mail">
+                                                <i class="fa fa-plus"></i>
+                                                Compose Email
+                                            </button>
                                             <ul class="nav nav-pills main-menu email-category" id="email-pills-tab"
                                                 role="tablist">
                                                 <li class="nav-item"><a class="nav-link active" id="inbox-pill-tab"

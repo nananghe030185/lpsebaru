@@ -12,9 +12,9 @@
             <button class="ql-bold">Bold</button>
             <button class="ql-italic">Italic</button>
             <button class="ql-underline">Underline</button>
-            <button class="ql-strike">Strike</button>
+            {{-- <button class="ql-strike">Strike</button>
             <button class="ql-script" value="sub"></button>
-            <button class="ql-script" value="super"></button>
+            <button class="ql-script" value="super"></button> --}}
         </span>
         <span class="ql-formats">
             <button class="ql-header" value="1"></button>

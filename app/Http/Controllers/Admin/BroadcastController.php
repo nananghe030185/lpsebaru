@@ -6,9 +6,11 @@ use App\Http\Controllers\Controller;
 use App\Models\BroadcastModel;
 use App\Models\Outbox;
 use App\Models\User;
+use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Collection;
 use RealRashid\SweetAlert\Facades\Alert;
+use Illuminate\Support\Str;
 
 class BroadcastController extends Controller
 {
@@ -78,7 +80,8 @@ class BroadcastController extends Controller
         $member = User::whereIn('group_id', [3,4,5,6,7])->count();
         $nonmember = User::whereIn('group_id', [2])->count();
         $semua = User::count();
-        return view('admin.broadcast.email', compact('member', 'nonmember', 'semua'));
+        $users = User::whereNotNull('telegram')->get();
+        return view('admin.broadcast.email', compact('member', 'nonmember', 'semua', 'users'));
     }
 
     public function whatsapp()
@@ -86,7 +89,8 @@ class BroadcastController extends Controller
         $member = User::whereIn('group_id', [3,4,5,6,7])->count();
         $nonmember = User::whereIn('group_id', [2])->count();
         $semua = User::count();
-        return view('admin.broadcast.whatsapp', compact('member', 'nonmember', 'semua'));
+        $users = User::whereNotNull('whatsapp')->get();
+        return view('admin.broadcast.whatsapp', compact('member', 'nonmember', 'semua', 'users'));
     }
 
     public function telegram()
@@ -94,11 +98,14 @@ class BroadcastController extends Controller
         $member = User::whereIn('group_id', [3,4,5,6,7])->count();
         $nonmember = User::whereIn('group_id', [2])->count();
         $semua = User::count();
-        return view('admin.broadcast.telegram', compact('member', 'nonmember', 'semua'));
+        $users = User::whereNotNull('telegram')->get();
+        return view('admin.broadcast.telegram', compact('member', 'nonmember', 'semua', 'users'));
     }
 
     public function sendOutboxTelegram(User $user, string $message)
     {
+        $message = Str::replace('{name}', $user->name, $message);
+        $message = Str::replace('{masaberlaku}', Carbon::parse($user->masa_berlaku)->format('d M Y'), $message);
         Outbox::create([
             'status' => false,
             'recipient' => $user->telegram,
@@ -107,7 +114,14 @@ class BroadcastController extends Controller
         ]);
     }
 
-    
+    public function telegramsingle(Request $request)
+    {
+        $users = User::whereIn('id', [$request->user_id])->get();
+
+        $this->sendMessageTelegram($request, $users, 'Pesan telegram berhasil dikirim ke outbox');
+
+        return redirect()->back();
+    }
 
     public function telegrammember(Request $request)
     {
@@ -153,6 +167,14 @@ class BroadcastController extends Controller
 
     }
 
+    public function whatsappsingle(Request $request)
+    {
+        $users = User::whereIn('id', [$request->user_id])->get();
+
+        $this->sendMessageWhatsapp($request, $users, 'Pesan whatsapp berhasil dikirim ke outbox');
+
+        return redirect()->back();
+    }
     // whatsapp
     public function whatsappmember(Request $request)
     {
@@ -187,6 +209,8 @@ class BroadcastController extends Controller
 
     public function sendOutboxWhatsApp(User $user, string $message)
     {
+        $message = Str::replace('{name}', $user->name, $message);
+        $message = Str::replace('{masaberlaku}', Carbon::parse($user->masa_berlaku)->format('d M Y'), $message);
         Outbox::create([
             'status' => false,
             'recipient' => $user->whatsapp,

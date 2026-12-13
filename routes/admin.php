@@ -46,9 +46,11 @@ Route::middleware(['auth','admin'])->group(function () {
     Route::get('/admin/broadcast/member', [BroadcastController::class, 'member'])->name('admin.broadcast.member');
     Route::get('/admin/broadcast/whatsapp', [BroadcastController::class, 'whatsapp'])->name('admin.broadcast.whatsapp');
     Route::get('/admin/broadcast/telegram', [BroadcastController::class, 'telegram'])->name('admin.broadcast.telegram');
+    Route::post('/admin/broadcast/telegram/single', [BroadcastController::class, 'telegramsingle'])->name('admin.broadcast.telegram.single');
     Route::post('/admin/broadcast/telegram/member', [BroadcastController::class, 'telegrammember'])->name('admin.broadcast.telegram.member');
     Route::post('/admin/broadcast/telegram/nonmember', [BroadcastController::class, 'telegramnonmember'])->name('admin.broadcast.telegram.nonmember');
     Route::post('/admin/broadcast/telegram/semua', [BroadcastController::class, 'telegramsemua'])->name('admin.broadcast.telegram.semua');
+    Route::post('/admin/broadcast/whatsapp/single', [BroadcastController::class, 'whatsappsingle'])->name('admin.broadcast.whatsapp.single');
     Route::post('/admin/broadcast/whatsapp/member', [BroadcastController::class, 'whatsappmember'])->name('admin.broadcast.whatsapp.member');
     Route::post('/admin/broadcast/whatsapp/nonmember', [BroadcastController::class, 'whatsappnonmember'])->name('admin.broadcast.whatsapp.nonmember');
     Route::post('/admin/broadcast/whatsapp/semua', [BroadcastController::class, 'whatsappsemua'])->name('admin.broadcast.whatsapp.semua');

@@ -93,58 +93,6 @@ Silakan ketikkan sesuai menu yang tersedia atau gunakan perintah /help untuk mel
         } catch(Exception $e){
             $e->getMessage();
         }
-
-        // $updates = TelegramHelper::getUpdates();
-        
-        // masukan pesan ke inbox
-//         foreach ($updates as $update) {
-//             if (isset($update['message'])) {
-//                 $message = $update['message'];
-//                 $sender = $message['from']['id'];
-//                 $text = $message['text'] ?? '';
-//                 // simpan ke tabel inbox
-//                 if($text == '/start'){
-//                     // langsung kirim pesan di outbox
-//                     Outbox::create([
-//                         'status' => 0, // artinya pesan belum terkirim
-//                         'recipient' => $sender,
-//                         'message' => 'Selamat datang! Terima kasih telah memulai percakapan dengan bot LPSE Indonesia. Kami siap membantu Anda. 
-// Silakan ketikkan sesuai menu yang tersedia atau gunakan perintah /help untuk melihat daftar perintah yang dapat Anda gunakan.',
-//                         'channel' => 'telegram'
-//                     ]);
-//                 }elseif($text == '/help'){
-//                     // langsung kirim pesan di outbox
-//                     Outbox::create([
-//                         'status' => 0, // artinya pesan belum terkirim
-//                         'recipient' => $sender,
-//                         'message' => 'Berikut adalah beberapa perintah yang dapat Anda gunakan:
-// 1. /start - Memulai percakapan dengan bot.
-// 2. /help - Menampilkan daftar perintah yang tersedia.
-// 3. /token - Mendapatkan token unik Anda untuk mengakses layanan bot.
-// 4. /masaberlaku - Menampilkan informasi tentang masa berlaku keanggotaan Anda.',
-//                         'channel' => 'telegram'
-//                     ]);
-//                 }elseif($text == '/token'){
-//                     //langsung kirim pesan di outbox
-//                     Outbox::create([
-//                         'status' => 0, // artinya pesan belum terkirim
-//                         'recipient' => $sender,
-//                         'message' => 'Token Anda adalah: ' . $sender,
-//                         'channel' => 'telegram'
-//                     ]);
-//                 }else{
-//                     // diproses di inbox jika membutuhkan auto respon
-//                     Inbox::create([
-//                         'sender' => $sender,
-//                         'message' => $text,
-//                         'channel' => 'telegram',
-//                         'status' => false, // artinya pesan belum diproses
-//                     ]);
-//                 }
-//             }
-//         }
-
-        // return $updates;
     }
 
     public function kirim()
