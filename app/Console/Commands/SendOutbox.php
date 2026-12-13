@@ -105,7 +105,7 @@ Silakan ketikkan sesuai menu yang tersedia atau gunakan perintah /help untuk mel
         }
         $outboxTele->message = preg_replace('/<span[^>]*>.*?<\/span>/is', '', $outboxTele->message);
 
-        $this->client->sendMessage($outboxTele->recipient, $outboxTele->message);
+        $this->client->sendMessage($outboxTele->recipient, $outboxTele->message, 'HTML');
 
         $outboxTele->status = 1;
         $outboxTele->save();
