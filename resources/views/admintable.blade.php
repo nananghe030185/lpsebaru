@@ -38,6 +38,7 @@
     <script src="{{ asset('assets/js/datatable/datatable-extension/dataTables.buttons.min.js')}}"></script>
     <script src="/vendor/datatables/buttons.server-side.js"></script>
      
+
     {!! $dataTable->scripts() !!}
 
     

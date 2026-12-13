@@ -1,6 +1,6 @@
 // Select2 JS
 
-setTimeout(function () {
+// setTimeout(function () {
     (function ($) {
         "use strict";
 
@@ -140,4 +140,4 @@ setTimeout(function () {
             allowClear: true,
         });
     })(jQuery);
-}, 350);
+// }, 350);
