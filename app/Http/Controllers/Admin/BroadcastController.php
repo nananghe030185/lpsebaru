@@ -106,6 +106,13 @@ class BroadcastController extends Controller
     {
         $message = Str::replace('{name}', $user->name, $message);
         $message = Str::replace('{masaberlaku}', Carbon::parse($user->masa_berlaku)->format('d M Y'), $message);
+        // Remove opening p tags and span tags.
+        $message = preg_replace('/<p\b[^>]*>/i', '', $message);
+        $message = preg_replace('/<\/p\s*>/i', '\n', $message);
+        $message = preg_replace('/<span[^>]*>(.*?)<\/span>/is', '$1', $message);
+        $message = preg_replace('/<br\s*\/?>/i', "\n", $message);
+        $message = preg_replace('/\s+/', ' ', $message);
+        $message = trim($message);
         Outbox::create([
             'status' => false,
             'recipient' => $user->telegram,

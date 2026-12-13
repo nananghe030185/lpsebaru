@@ -6,6 +6,7 @@
     modules: { toolbar: "#toolbarsingle" },
     theme: "snow",
     placeholder: "Enter your messages...",
+    scrollingContainer: '#editor-container',
   });
 
   var quillEditorSingle = document.getElementById('toolbarsingle-editor-area');

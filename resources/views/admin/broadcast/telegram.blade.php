@@ -77,7 +77,7 @@
                                                             Tujuan
                                                     </x-form.select>
                                                     <label>"Parameter yang bisa digunakan {name}, {masaberlaku}"</label>
-                                                    <x-form.texteditor name="message" :value="old('message')" toolbar="toolbarsingle" editor="single" :size="false" :sub="false" :super="false" :h1="false" :h2="false" :list="false" :bullet="false" :indentmin1="false" :indentplus1="false" :color="false" :background="false"  :alignleft="false" :aligncenter="false" :alignright="false" :alignjustify="false">Pesan</x-form.texteditor>
+                                                    <x-form.texteditor name="message" :value="old('message')" toolbar="toolbarsingle" editor="single" :size="false" :sub="false" :super="false" :h1="false" :h2="false" :list="false" :bullet="false" :indentmin1="false" :indentplus1="false" :color="false" :background="false"  :alignleft="false" :aligncenter="false" :alignright="false" :alignjustify="false" :code="false" :image="false" :video="false">Pesan</x-form.texteditor>
                                                 </div>
                                                 <div class="card-footer text-end d-inline-flex gap-1 justify-content-end">
                                                     <x-form.buttonsimpan icon="fa fa-paper-plane">Kirim</x-form.buttonsimpan>
@@ -94,7 +94,7 @@
                                             <div class="card">
                                                 <div class="card-body">
                                                     <label>"Parameter yang bisa digunakan {name}, {masaberlaku}"</label>
-                                                    <x-form.texteditor name="message" :value="old('message')" toolbar="toolbarmember" editor="member" :size="false" :sub="false" :super="false"  :h1="false" :h2="false" :list="false" :bullet="false" :indentmin1="false" :indentplus1="false" :color="false" :background="false" :alignleft="false" :aligncenter="false" :alignright="false" :alignjustify="false">Pesan</x-form.texteditor>
+                                                    <x-form.texteditor name="message" :value="old('message')" toolbar="toolbarmember" editor="member" :size="false" :sub="false" :super="false"  :h1="false" :h2="false" :list="false" :bullet="false" :indentmin1="false" :indentplus1="false" :color="false" :background="false" :alignleft="false" :aligncenter="false" :alignright="false" :alignjustify="false" :code="false" :image="false" :video="false">Pesan</x-form.texteditor>
                                                 </div>
                                                 <div class="card-footer text-end d-inline-flex gap-1 justify-content-end">
                                                     <x-form.buttonsimpan icon="fa fa-paper-plane">Kirim</x-form.buttonsimpan>
@@ -111,7 +111,7 @@
                                             <div class="card">
                                                 <div class="card-body">
                                                     <label>"Parameter yang bisa digunakan {name}, {masaberlaku}"</label>
-                                                    <x-form.texteditor name="message" :value="old('message')" toolbar="toolbarnonmember" editor="nonmember" :size="false" :sub="false" :super="false" :h1="false" :h2="false" :list="false" :bullet="false" :indentmin1="false" :indentplus1="false" :color="false" :background="false" :alignleft="false" :aligncenter="false" :alignright="false" :alignjustify="false">Pesan</x-form.texteditor>
+                                                    <x-form.texteditor name="message" :value="old('message')" toolbar="toolbarnonmember" editor="nonmember" :size="false" :sub="false" :super="false" :h1="false" :h2="false" :list="false" :bullet="false" :indentmin1="false" :indentplus1="false" :color="false" :background="false" :alignleft="false" :aligncenter="false" :alignright="false" :alignjustify="false" :code="false" :image="false" :video="false">Pesan</x-form.texteditor>
                                                 </div>
                                                 <div class="card-footer text-end d-inline-flex gap-1 justify-content-end">
                                                     <x-form.buttonsimpan icon="fa fa-paper-plane">Kirim</x-form.buttonsimpan>
@@ -128,7 +128,7 @@
                                             <div class="card">
                                                 <div class="card-body">
                                                     <label>"Parameter yang bisa digunakan {name}, {masaberlaku}"</label>
-                                                    <x-form.texteditor name="message" :value="old('message')" toolbar="toolbarsemua" editor="semua" :size="false" :sub="false" :super="false"  :h1="false" :h2="false" :list="false" :bullet="false" :indentmin1="false" :indentplus1="false" :color="false" :background="false" :alignleft="false" :aligncenter="false" :alignright="false" :alignjustify="false">Pesan</x-form.texteditor>
+                                                    <x-form.texteditor name="message" :value="old('message')" toolbar="toolbarsemua" editor="semua" :size="false" :sub="false" :super="false"  :h1="false" :h2="false" :list="false" :bullet="false" :indentmin1="false" :indentplus1="false" :color="false" :background="false" :alignleft="false" :aligncenter="false" :alignright="false" :alignjustify="false" :code="false" :image="false" :video="false">Pesan</x-form.texteditor>
                                                 </div>
                                                 <div class="card-footer text-end d-inline-flex gap-1 justify-content-end">
                                                     <x-form.buttonsimpan icon="fa fa-paper-plane">Kirim</x-form.buttonsimpan>

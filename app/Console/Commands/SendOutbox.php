@@ -12,6 +12,7 @@ use TelegramBot\Api\BotApi;
 use TelegramBot\Api\Client;
 use TelegramBot\Api\Exception;
 use TelegramBot\Api\Types\Update;
+use Illuminate\Support\Str;
 
 #[Signature('app:send-outbox')]
 #[Description('Command description')]
@@ -31,7 +32,7 @@ class SendOutbox extends Command
 
     public function initBot()
     {
-        // $this->botTele = new BotApi(AppHelper::getTokenTelegram());
+        $this->botTele = new BotApi(AppHelper::getTokenTelegram());
         $this->client = new Client(AppHelper::getTokenTelegram());
     }
 
@@ -105,8 +106,8 @@ Silakan ketikkan sesuai menu yang tersedia atau gunakan perintah /help untuk mel
         }
         $outboxTele->message = preg_replace('/<span[^>]*>.*?<\/span>/is', '', $outboxTele->message);
 
-        $this->client->sendMessage($outboxTele->recipient, $outboxTele->message, 'HTML');
-
+        // $this->client->sendMessage($outboxTele->recipient, $outboxTele->message, 'HTML');
+        $this->botTele->sendMessage($outboxTele->recipient, Str::replace("\\n", PHP_EOL, $outboxTele->message), 'HTML');
         $outboxTele->status = 1;
         $outboxTele->save();
     }
