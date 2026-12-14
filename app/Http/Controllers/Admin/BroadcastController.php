@@ -113,12 +113,16 @@ class BroadcastController extends Controller
         $message = preg_replace('/<br\s*\/?>/i', "\n", $message);
         $message = preg_replace('/\s+/', ' ', $message);
         $message = trim($message);
-        Outbox::create([
+        $outbox = Outbox::create([
             'status' => false,
             'recipient' => $user->telegram,
             'message' => $message,
             'channel' => 'telegram',
         ]);
+
+        if (request()->hasFile('image') && request()->file('image')->isValid()) {
+            $outbox->addMedia(request()->file('image'))->toMediaCollection('image');
+        }
     }
 
     public function telegramsingle(Request $request)

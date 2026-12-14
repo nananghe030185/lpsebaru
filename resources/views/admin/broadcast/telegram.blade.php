@@ -69,7 +69,7 @@
                                 <div class="tab-pane fade show active" id="single-pill" role="tabpanel"
                                     aria-labelledby="single-pill-tab">
                                     <div class="mail-body-wrapper">
-                                        <form action="{{ route('admin.broadcast.telegram.single') }}" method="POST">
+                                        <form action="{{ route('admin.broadcast.telegram.single') }}" method="POST" enctype="multipart/form-data">
                                             @csrf
                                             <div class="card">
                                                 <div class="card-body">
@@ -78,6 +78,8 @@
                                                     </x-form.select>
                                                     <label>"Parameter yang bisa digunakan {name}, {masaberlaku}"</label>
                                                     <x-form.texteditor name="message" :value="old('message')" toolbar="toolbarsingle" editor="single" :size="false" :sub="false" :super="false" :h1="false" :h2="false" :list="false" :bullet="false" :indentmin1="false" :indentplus1="false" :color="false" :background="false"  :alignleft="false" :aligncenter="false" :alignright="false" :alignjustify="false" :code="false" :image="false" :video="false">Pesan</x-form.texteditor>
+                                                    <label>Attachment</label>
+                                                    <input class="form-control" type="file" name="image">
                                                 </div>
                                                 <div class="card-footer text-end d-inline-flex gap-1 justify-content-end">
                                                     <x-form.buttonsimpan icon="fa fa-paper-plane">Kirim</x-form.buttonsimpan>

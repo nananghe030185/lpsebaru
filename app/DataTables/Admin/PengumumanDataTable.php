@@ -43,7 +43,7 @@ class PengumumanDataTable extends DataTable
                     'data'   => $row
                 ]);
             })
-            ->rawColumns(['status','expire'])
+            ->rawColumns(['checkbox','status','expire'])
             ->setRowId('id');
     }
 

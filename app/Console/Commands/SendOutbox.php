@@ -106,7 +106,13 @@ Silakan ketikkan sesuai menu yang tersedia atau gunakan perintah /help untuk mel
         }
         $outboxTele->message = preg_replace('/<span[^>]*>.*?<\/span>/is', '', $outboxTele->message);
 
-        // $this->client->sendMessage($outboxTele->recipient, $outboxTele->message, 'HTML');
+        $image = $outboxTele->getFirstMedia('image');
+        if ($image) {
+            $this->botTele->sendPhoto($outboxTele->recipient, $image->getUrl());
+        }
+        // $this->botTele->sendContact($outboxTele->recipient, '08123456789', 'LPSE Indonesia');
+        // $this->botTele->sendLocation($outboxTele->recipient, -6.1753924, 106.8271528);
+        // $this->botTele->sendPoll($outboxTele->recipient, 'Apakah pesan ini bermanfaat?', json_encode([['text' => 'Ya'], ['text' => 'Tidak']]), false, true);
         $this->botTele->sendMessage($outboxTele->recipient, Str::replace("\\n", PHP_EOL, $outboxTele->message), 'HTML');
         $outboxTele->status = 1;
         $outboxTele->save();

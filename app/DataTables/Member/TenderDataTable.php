@@ -60,7 +60,7 @@ class TenderDataTable extends DataTable
                     $tender->slug
                 ]), $anchor);
             })
-            ->rawColumns(['nama_paket','tahap_tender','lpse.nama_lpse'])
+            ->rawColumns(['checkbox','nama_paket','tahap_tender','lpse.nama_lpse'])
             ->setRowId('id');
     }
 
