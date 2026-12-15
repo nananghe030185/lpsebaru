@@ -75,6 +75,8 @@
                                                     </x-form.select>
                                                     <label>"Parameter yang bisa digunakan {name}, {masaberlaku}"</label>
                                                     <x-form.texteditor name="message" :value="old('message')" toolbar="toolbarsingle" editor="single" :size="false" :sub="false" :super="false" :strike="false" :h1="false" :h2="false" :list="false" :bullet="false" :indentmin1="false" :indentplus1="false" :color="false" :background="false" :blockquote="false" :code="false" :alignleft="false" :aligncenter="false" :alignright="false" :alignjustify="false">Pesan</x-form.texteditor>
+                                                    <label>Attachment</label>
+                                                    <input class="form-control" type="file" name="image">
                                                 </div>
                                                 <div class="card-footer text-end d-inline-flex gap-1 justify-content-end">
                                                     <x-form.buttonsimpan icon="fa fa-paper-plane">Kirim</x-form.buttonsimpan>
@@ -92,6 +94,8 @@
                                                 <div class="card-body">
                                                     <label>"Parameter yang bisa digunakan {name}, {masaberlaku}"</label>
                                                     <x-form.texteditor name="message" :value="old('message')" toolbar="toolbarmember" editor="member">Pesan</x-form.texteditor>
+                                                    <label>Attachment</label>
+                                                    <input class="form-control" type="file" name="image">
                                                 </div>
                                                 <div class="card-footer text-end d-inline-flex gap-1 justify-content-end">
                                                     <x-form.buttonsimpan icon="fa fa-paper-plane">Kirim</x-form.buttonsimpan>
@@ -109,6 +113,8 @@
                                                 <div class="card-body">
                                                     <label>"Parameter yang bisa digunakan {name}, {masaberlaku}"</label>
                                                     <x-form.texteditor name="message" :value="old('message')" toolbar="toolbarnonmember" editor="nonmember">Pesan</x-form.texteditor>
+                                                    <label>Attachment</label>
+                                                    <input class="form-control" type="file" name="image">
                                                 </div>
                                                 <div class="card-footer text-end d-inline-flex gap-1 justify-content-end">
                                                     <x-form.buttonsimpan icon="fa fa-paper-plane">Kirim</x-form.buttonsimpan>
@@ -126,6 +132,8 @@
                                                 <div class="card-body">
                                                     <label>"Parameter yang bisa digunakan {name}, {masaberlaku}"</label>
                                                     <x-form.texteditor name="message" :value="old('message')" toolbar="toolbarsemua" editor="semua">Pesan</x-form.texteditor>
+                                                    <label>Attachment</label>
+                                                    <input class="form-control" type="file" name="image">
                                                 </div>
                                                 <div class="card-footer text-end d-inline-flex gap-1 justify-content-end">
                                                     <x-form.buttonsimpan icon="fa fa-paper-plane">Kirim</x-form.buttonsimpan>

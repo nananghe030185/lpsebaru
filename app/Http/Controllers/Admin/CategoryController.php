@@ -96,6 +96,14 @@ class CategoryController extends Controller
      */
     public function destroy(Category $category)
     {
+        $category->delete();
+        // delete image if exists
+        $image = $category->getFirstMedia('image');
+        if ($image) {
+            $image->delete();
+        }
+        Alert::toast('Category berhasil dihapus')->success()->flash();
+        return redirect()->route('admin.category.index');
         // return $this->repository->destroy($category->id);
     }
 

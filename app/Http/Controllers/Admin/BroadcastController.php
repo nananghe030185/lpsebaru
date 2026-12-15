@@ -70,11 +70,17 @@ class BroadcastController extends Controller
         //
     }
 
+    /**
+     * Display the member broadcast view.
+     */
     public function member()
     {
         return view('admin.broadcast.member');
     }
 
+    /**
+     * Display the email broadcast view.
+     */
     public function email()
     {
         $member = User::whereIn('group_id', [3,4,5,6,7])->count();
@@ -84,6 +90,9 @@ class BroadcastController extends Controller
         return view('admin.broadcast.email', compact('member', 'nonmember', 'semua', 'users'));
     }
 
+    /**
+     * Display the WhatsApp broadcast view.
+     */
     public function whatsapp()
     {
         $member = User::whereIn('group_id', [3,4,5,6,7])->count();
@@ -93,6 +102,9 @@ class BroadcastController extends Controller
         return view('admin.broadcast.whatsapp', compact('member', 'nonmember', 'semua', 'users'));
     }
 
+    /**
+     * Display the Telegram broadcast view.
+     */
     public function telegram()
     {
         $member = User::whereIn('group_id', [3,4,5,6,7])->count();
@@ -102,6 +114,9 @@ class BroadcastController extends Controller
         return view('admin.broadcast.telegram', compact('member', 'nonmember', 'semua', 'users'));
     }
 
+    /**
+     * Send a message through the Telegram channel.
+     */
     public function sendOutboxTelegram(User $user, string $message)
     {
         $message = Str::replace('{name}', $user->name, $message);
@@ -125,6 +140,9 @@ class BroadcastController extends Controller
         }
     }
 
+    /**
+     * Send a single Telegram message to a user.
+     */
     public function telegramsingle(Request $request)
     {
         $users = User::whereIn('id', [$request->user_id])->get();
@@ -134,6 +152,9 @@ class BroadcastController extends Controller
         return redirect()->back();
     }
 
+    /**
+     * Send broadcast Telegram messages to members.
+     */
     public function telegrammember(Request $request)
     {
         $users = User::whereIn('group_id', [3,4,5,6,7])->whereNotNull('telegram')->get();
@@ -144,6 +165,9 @@ class BroadcastController extends Controller
         return redirect()->back();
     }
 
+    /**
+     * Send broadcast Telegram messages to non-members.
+     */
     public function telegramnonmember(Request $request)
     {
         $users = User::whereIn('group_id', [2])->whereNotNull('telegram')->get();
@@ -154,6 +178,9 @@ class BroadcastController extends Controller
         return redirect()->back();
     }
 
+    /**
+     * Send broadcast Telegram messages to all users.
+     */
     public function telegramsemua(Request $request)
     {
         $users = User::whereNotNull('telegram')->get();
@@ -164,6 +191,9 @@ class BroadcastController extends Controller
     }
 
 
+    /**
+     * Send Telegram messages to a collection of users.
+     */
     public function sendMessageTelegram(Request $request, Collection $users,string $toastmessage)
     {
         $request->validate([
@@ -178,6 +208,9 @@ class BroadcastController extends Controller
 
     }
 
+    /**
+     * Send a single WhatsApp message to a user.
+     */
     public function whatsappsingle(Request $request)
     {
         $users = User::whereIn('id', [$request->user_id])->get();
@@ -186,7 +219,10 @@ class BroadcastController extends Controller
 
         return redirect()->back();
     }
-    // whatsapp
+    
+    /**
+     * Send broadcast WhatsApp messages to members.
+     */
     public function whatsappmember(Request $request)
     {
         $users = User::whereIn('group_id', [3,4,5,6,7])->whereNotNull('whatsapp')->get();
@@ -197,6 +233,9 @@ class BroadcastController extends Controller
         return redirect()->back();
     }
 
+    /**
+     * Send broadcast WhatsApp messages to non-members.
+     */
     public function whatsappnonmember(Request $request)
     {
 
@@ -208,6 +247,9 @@ class BroadcastController extends Controller
         return redirect()->back();
     }
 
+    /**
+     * Send broadcast WhatsApp messages to all users.
+     */
     public function whatsappsemua(Request $request)
     {
         $users = User::whereNotNull('whatsapp')->get();
@@ -218,6 +260,9 @@ class BroadcastController extends Controller
     }
 
 
+    /**
+     * Send a WhatsApp message to the user's outbox.
+     */
     public function sendOutboxWhatsApp(User $user, string $message)
     {
         $message = Str::replace('{name}', $user->name, $message);
@@ -230,6 +275,9 @@ class BroadcastController extends Controller
         ]);
     }
 
+    /**
+     * Send WhatsApp messages to a collection of users.
+     */
     public function sendMessageWhatsapp(Request $request, Collection $users,string $toastmessage)
     {
         $request->validate([
@@ -242,6 +290,95 @@ class BroadcastController extends Controller
 
         Alert::toast($toastmessage)->success()->flash();
 
+    }
+
+    /**
+     * Send a single email message to a user.
+     */
+    public function emailsingle(Request $request)
+    {
+        $users = User::whereIn('id', [$request->user_id])->get();
+
+        $this->sendMessageEmail($request, $users, 'Pesan email berhasil dikirim ke outbox');
+
+        return redirect()->back();
+    }
+
+    /**
+     * Send broadcast email to members.
+     */
+    public function emailmember(Request $request)
+    {
+        $users = User::whereIn('group_id', [3,4,5,6,7])->whereNotNull('email')->get();
+        //
+
+        $this->sendMessageEmail($request, $users, 'Broadcast email member berhasil dikirim ke outbox');
+
+        return redirect()->back();
+    }
+
+    /**
+     * Send broadcast email to non-members.
+     */
+    public function emailnonmember(Request $request)
+    {
+        $users = User::whereIn('group_id', [2])->whereNotNull('email')->get();
+        //
+
+        $this->sendMessageEmail($request, $users, 'Broadcast email non-member berhasil dikirim ke outbox');
+
+        return redirect()->back();
+    }
+
+    /**
+     * Send broadcast email to all users.
+     */
+    public function emailsemua(Request $request)
+    {
+        $users = User::whereNotNull('email')->get();
+
+        $this->sendMessageEmail($request, $users, 'Broadcast email semua pengguna berhasil dikirim ke outbox');
+
+        return redirect()->back();
+    }
+
+
+    /**
+     * Send email messages to a collection of users.
+     */
+    public function sendMessageEmail(Request $request, Collection $users,string $toastmessage)
+    {
+        $request->validate([
+            'message' => 'required|string',
+        ]);
+        
+        foreach ($users as $key => $user) {
+            $this->sendOutboxEmail($user, $request->message);
+        }
+
+        Alert::toast($toastmessage)->success()->flash();
+
+    }
+
+    /**
+     * Send an email message to the  outbox.
+     */
+    public function sendOutboxEmail(User $user, string $message)
+    {
+        $message = Str::replace('{name}', $user->name, $message);
+        $message = Str::replace('{masaberlaku}', Carbon::parse($user->masa_berlaku)->format('d M Y'), $message);
+        // Remove opening p tags and span tags.
+
+        $outbox = Outbox::create([
+            'status' => false,
+            'recipient' => $user->email,
+            'message' => $message,
+            'channel' => 'email',
+        ]);
+
+        if (request()->hasFile('image') && request()->file('image')->isValid()) {
+            $outbox->addMedia(request()->file('image'))->toMediaCollection('image');
+        }
     }
     
 }

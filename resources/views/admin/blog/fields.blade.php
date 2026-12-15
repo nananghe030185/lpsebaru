@@ -7,8 +7,8 @@
         <x-form.select name="category_id" :options="$categories->pluck('name', 'id')" :selected="old('category_id', $blog->category_id ?? '')" error="category_id">
             Category
         </x-form.select>
-        
-        <x-form.texteditor name="content" :value="$blog->content ?? old('content')">Content</x-form.texteditor>
+        {{-- <x-form.texteditor name="message" :value="old('message')" toolbar="toolbarsingle" editor="single" >Pesan</x-form.texteditor> --}}
+        <x-form.texteditor name="content" :value="$blog->content ?? old('content')" toolbar="toolbarsingle" editor="single" >Content</x-form.texteditor>
     </div>
     <div class="col-lg-6">
         <x-form.toggle name="status" :toggle="old('status', $blog ?? '')" :value="old('status', $blog->status ?? '')">Status</x-form.toggle>

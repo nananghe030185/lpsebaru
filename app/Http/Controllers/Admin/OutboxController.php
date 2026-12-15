@@ -74,9 +74,16 @@ class OutboxController extends Controller
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(OutboxModel $outbox)
+    public function destroy(Outbox $outbox)
     {
         $outbox->delete();
+
+        // delete image if exists
+        $image = $outbox->getFirstMedia('image');
+        if ($image) {
+            $image->delete();
+        }
+
         Alert::toast('Data Outbox berhasil dihapus')->success()->flash();
         return redirect()->route('admin.inout.outbox.index');
     }
@@ -86,7 +93,18 @@ class OutboxController extends Controller
         $ids = $request->input('ids', []);
 
         if (!empty($ids)) {
-            Outbox::whereIn('id', $ids)->delete();
+            foreach ($ids as $id) {
+                $outbox = Outbox::find($id);
+                if ($outbox) {
+                    // delete image if exists
+                    $image = $outbox->getFirstMedia('image');
+                    if ($image) {
+                        $image->delete();
+                    }
+                    $outbox->delete();
+                }
+            }
+
             return response()->json(['message' => 'Data berhasil dihapus.']);
         }
         return response()->json(['message' => 'Tidak ada data yang dipilih.'], 400);

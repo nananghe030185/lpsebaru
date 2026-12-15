@@ -139,6 +139,7 @@ return [
         'confirm_button_text' => 'Yes',
         'confirm_button_color' => '#3085d6',
         'cancel_button_text' => 'Cancel',
+        'cancel_button_color' => '#d33',
         'show_cancel_button' => true,
         'show_close_button' => false,
     ],

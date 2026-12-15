@@ -101,7 +101,8 @@
                     data-confirm-title="Apakah anda yakin ingin menghapus data ini ?"
                     data-confirm-text="Data yang dihapus tidak bisa di kembalikan"
                     data-confirm-button="Hapus"
-                    data-confirm-cancel="Batal">
+                    data-confirm-cancel="Batal"
+                    data-confirm-cancel-button-color="#d33">
                     <i data-feather="trash-2" class="remove-icon delete-confirmation text-danger" ></i>
                 </a>
             @endif

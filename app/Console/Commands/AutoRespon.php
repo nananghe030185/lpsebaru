@@ -42,7 +42,6 @@ class AutoRespon extends Command
             {
                 $response = $this->response($inbox);
                 if($response){
-                    
                     Outbox::create([
                         'status' => 0, // artinya pesan belum terkirim
                         'recipient' => $inbox->sender,
@@ -72,21 +71,25 @@ class AutoRespon extends Command
      */
     public function response(Inbox $inbox)
     {
-        
-        $arrs = Str::of($inbox->message)->explode('#');
-        
-        $keyword = Str::lower(Str::replace('/', '', $arrs[0]));
-        
+        $inboxmessage = $inbox->message;
         // Jika inbox merupakan pesan whatsapp
         if($inbox->channel == 'whatsapp'){
-            $msgrespon = ModelsAutoRespon::where('keyword', 'ilike', '%' . $keyword . '%')->where('whatsapp',true)->first();
-            return $msgrespon->response ?? false;
+            $autorespon = ModelsAutoRespon::where('status', true)->where('whatsapp',true)->get();
+            foreach($autorespon as $respon){
+                if(Str::contains(Str::lower($inboxmessage), Str::lower($respon->keyword))){
+                    return $respon->response;
+                }
+            }
         }
         
         // Jika inbox merupakan pesan telegram
         if($inbox->channel == 'telegram'){
-            $msgrespon = ModelsAutoRespon::where('keyword', 'ilike', '%' . $keyword . '%')->where('telegram',true)->first();
-            return $msgrespon->response ?? false;
+            $autorespon = ModelsAutoRespon::where('status', true)->where('telegram',true)->get();
+            foreach($autorespon as $respon){
+                if(Str::contains(Str::lower($inboxmessage), Str::lower($respon->keyword))){
+                    return $respon->response;
+                }
+            }
         }
         return false;
     }

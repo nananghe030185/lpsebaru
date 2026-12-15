@@ -19,7 +19,7 @@ use Illuminate\Support\Str;
 class SendOutbox extends Command
 {
     protected BotApi $botTele;
-    protected Client $client;
+
     /**
      * Execute the console command.
      */
@@ -30,30 +30,26 @@ class SendOutbox extends Command
         $this->kirim();
     }
 
+    /**
+     * Initialize the Telegram bot.
+     */
     public function initBot()
     {
         $this->botTele = new BotApi(AppHelper::getTokenTelegram());
-        $this->client = new Client(AppHelper::getTokenTelegram());
     }
 
     public function terima()
     {
         try{
-            $bot = $this->client;
-            $bot->command('ping', function($message) use ($bot){
-                $bot->sendMessage($message->getChat()->getId(), 'pong');
-            });
-
-            $bot->on(function (Update $update) use ($bot){
-                $message = $update->getMessage();
-                $id = $message->getChat()->getId();
-                // send message respon
-
+            $updates = $this->botTele->getUpdates();
+            foreach ($updates as $update) {
+                $message = $update->getMessage()->getText();
+                $chat_id = $update->getMessage()->getFrom()->getId();
                 if($message == '/start'){
                     // langsung kirim pesan di outbox
                     Outbox::create([
                         'status' => 0, // artinya pesan belum terkirim
-                        'recipient' => $id,
+                        'recipient' => $chat_id,
                         'message' => 'Selamat datang! Terima kasih telah memulai percakapan dengan bot LPSE Indonesia. Kami siap membantu Anda. 
 Silakan ketikkan sesuai menu yang tersedia atau gunakan perintah /help untuk melihat daftar perintah yang dapat Anda gunakan.',
                         'channel' => 'telegram'
@@ -62,7 +58,7 @@ Silakan ketikkan sesuai menu yang tersedia atau gunakan perintah /help untuk mel
                     // langsung kirim pesan di outbox
                     Outbox::create([
                         'status' => 0, // artinya pesan belum terkirim
-                        'recipient' => $id,
+                        'recipient' => $chat_id,
                         'message' => 'Berikut adalah beberapa perintah yang dapat Anda gunakan:
 1. /start - Memulai percakapan dengan bot.
 2. /help - Menampilkan daftar perintah yang tersedia.
@@ -74,23 +70,22 @@ Silakan ketikkan sesuai menu yang tersedia atau gunakan perintah /help untuk mel
                     //langsung kirim pesan di outbox
                     Outbox::create([
                         'status' => 0, // artinya pesan belum terkirim
-                        'recipient' => $id,
-                        'message' => 'Token Anda adalah: ' . $id,
+                        'recipient' => $chat_id,
+                        'message' => 'Token Anda adalah: ' . $chat_id,
                         'channel' => 'telegram'
                     ]);
                 }else{
                     // diproses di inbox jika membutuhkan auto respon
                     Inbox::create([
-                        'sender' => $id,
+                        'sender' => $chat_id,
                         'message' => $message,
                         'channel' => 'telegram',
                         'status' => false, // artinya pesan belum diproses
                     ]);
                 }
-            }, function(){
-                return true;
-            });
-             $bot->run();
+            }
+            // update incoming message as read to avoid processing the same message again
+            $this->botTele->getUpdates(['offset' => end($updates)->getUpdateId() + 1]);
         } catch(Exception $e){
             $e->getMessage();
         }
@@ -112,7 +107,7 @@ Silakan ketikkan sesuai menu yang tersedia atau gunakan perintah /help untuk mel
         }
         // $this->botTele->sendContact($outboxTele->recipient, '08123456789', 'LPSE Indonesia');
         // $this->botTele->sendLocation($outboxTele->recipient, -6.1753924, 106.8271528);
-        // $this->botTele->sendPoll($outboxTele->recipient, 'Apakah pesan ini bermanfaat?', json_encode([['text' => 'Ya'], ['text' => 'Tidak']]), false, true);
+        // $this->botTele->sendChatAction($outboxTele->recipient, 'typing');
         $this->botTele->sendMessage($outboxTele->recipient, Str::replace("\\n", PHP_EOL, $outboxTele->message), 'HTML');
         $outboxTele->status = 1;
         $outboxTele->save();

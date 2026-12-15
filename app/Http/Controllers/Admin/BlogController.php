@@ -51,7 +51,7 @@ class BlogController extends Controller
         $blog = Blog::create([
             'title' => $request->title,
             'slug' => Str::slug($request->title),
-            'description' => $request->description,
+            'description' => $request->meta_description,
             'content' => $request->content,
             'meta_title' => $request->meta_title,
             'meta_description' => $request->meta_description,
@@ -94,6 +94,7 @@ class BlogController extends Controller
      */
     public function update(Request $request, Blog $blog)
     {
+
         $request->validate([
             'title' => 'required',
             'content' => 'required',
@@ -137,16 +138,56 @@ class BlogController extends Controller
     {
         $blog->delete();
 
-        Alert::toast('Artikel berhasl dihapus')->success()->flash();
+        // delete image if exists
+        // $image = $blog->getFirstMedia('thumbnail');
+        // if ($image) {
+        //     $image->delete();
+        // }
+
+        // $images = $blog->getMedia('images');
+        // foreach ($images as $image) {
+        //     $image->delete();
+        // }
+
+        // $metaImage = $blog->getFirstMedia('meta_image');
+        // if ($metaImage) {
+        //     $metaImage->delete();
+        // }
+
+        Alert::toast('Artikel berhasil dihapus')->success()->flash();
         return redirect()->route('admin.blog.index');
     }
 
+    /**
+     * Bulk delete the specified resources from storage.
+     */
+    public function bulkDelete(Request $request)
+    {
+        $ids = $request->input('ids', []);
+
+        if (empty($ids)) {
+            return response()->json(['message' => 'No IDs provided.'], 400);
+        }
+
+        Blog::whereIn('id', $ids)->delete();
+
+        // Delete related Fokus records
+
+        return response()->json(['message' => 'Selected rows deleted successfully.']);
+    }
+
+    /**
+     * Update the status of a blog post.
+     */
     public function status(int $id, Request $request)
     {
         $model = Blog::findOrFail($id);
         $model->update(['state' => $request->status]);
     }
 
+    /**
+     * Remove an image from a blog post.
+     */
     public function removeImage(int $id)
     {
         $media = Media::find($id);

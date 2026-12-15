@@ -46,14 +46,21 @@ Route::middleware(['auth','admin'])->group(function () {
     Route::get('/admin/broadcast/member', [BroadcastController::class, 'member'])->name('admin.broadcast.member');
     Route::get('/admin/broadcast/whatsapp', [BroadcastController::class, 'whatsapp'])->name('admin.broadcast.whatsapp');
     Route::get('/admin/broadcast/telegram', [BroadcastController::class, 'telegram'])->name('admin.broadcast.telegram');
+    // broadcast telegram
     Route::post('/admin/broadcast/telegram/single', [BroadcastController::class, 'telegramsingle'])->name('admin.broadcast.telegram.single');
     Route::post('/admin/broadcast/telegram/member', [BroadcastController::class, 'telegrammember'])->name('admin.broadcast.telegram.member');
     Route::post('/admin/broadcast/telegram/nonmember', [BroadcastController::class, 'telegramnonmember'])->name('admin.broadcast.telegram.nonmember');
     Route::post('/admin/broadcast/telegram/semua', [BroadcastController::class, 'telegramsemua'])->name('admin.broadcast.telegram.semua');
+    // broadcast whatsapp
     Route::post('/admin/broadcast/whatsapp/single', [BroadcastController::class, 'whatsappsingle'])->name('admin.broadcast.whatsapp.single');
     Route::post('/admin/broadcast/whatsapp/member', [BroadcastController::class, 'whatsappmember'])->name('admin.broadcast.whatsapp.member');
     Route::post('/admin/broadcast/whatsapp/nonmember', [BroadcastController::class, 'whatsappnonmember'])->name('admin.broadcast.whatsapp.nonmember');
     Route::post('/admin/broadcast/whatsapp/semua', [BroadcastController::class, 'whatsappsemua'])->name('admin.broadcast.whatsapp.semua');
+    // broadcast email
+    Route::post('/admin/broadcast/email/single', [BroadcastController::class, 'emailsingle'])->name('admin.broadcast.email.single');
+    Route::post('/admin/broadcast/email/member', [BroadcastController::class, 'emailmember'])->name('admin.broadcast.email.member');
+    Route::post('/admin/broadcast/email/nonmember', [BroadcastController::class, 'emailnonmember'])->name('admin.broadcast.email.nonmember');
+    Route::post('/admin/broadcast/email/semua', [BroadcastController::class, 'emailsemua'])->name('admin.broadcast.email.semua');
 
 
     // inbox
@@ -120,6 +127,7 @@ Route::middleware(['auth','admin'])->group(function () {
 
     // Blog, Category, Role, Tag
     Route::put('/admin/blog/status/{id}', [BlogController::class, 'status'])->name('admin.blog.status');
+    Route::post('/admin/blog/bulk-delete', [BlogController::class, 'bulkDelete'])->name('admin.blog.bulk-delete');
     Route::get('/admin/blog/remove/image/{id}', [BlogController::class, 'removeImage'])->name('admin.blog.removeImage');
     Route::resource('/admin/blog', BlogController::class)->names('admin.blog')->except(['show']);;
 
