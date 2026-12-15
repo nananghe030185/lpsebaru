@@ -40,21 +40,23 @@ class OutboxDataTable extends DataTable
             })
             ->editColumn('channel', function($row){
                 if($row->channel == 'whatsapp'){
-                    return '<span class="badge bg-success m-1">Whatsapp</span>';
+                    return '<span class="badge bg-success m-1 p-2">Whatsapp</span>';
                 }elseif($row->channel == 'telegram'){
-                    return '<span class="badge bg-primary m-1">Telegram</span>';
+                    return '<span class="badge bg-primary m-1 p-2">Telegram</span>';
+                }elseif($row->channel == 'email'){
+                    return '<span class="badge bg-primary m-1 p-2">Email</span>';
                 }else{
-                    return '<span class="badge bg-secondary m-1">Unknown</span>';
+                    return '<span class="badge bg-secondary m-1 p-2">Unknown</span>';
                 }
 
             })
             ->editColumn('status', function($row){
                 if($row->status == 1){
-                    return '<span class="text-success"><i class="fa-regular fa-circle-check"></i></span><span class="text-success">Terkirim</span>';
+                    return '<span class="text-success p-2"><i class="fa-regular fa-circle-check"></i></span><span class="text-success">Terkirim</span>';
                 }elseif($row->status == 2){
-                    return '<span class="text-danger"><i class="far fa-times-circle"></i></span> <span class="text-danger">Gagal</span>';
+                    return '<span class="text-danger p-2"><i class="far fa-times-circle"></i></span> <span class="text-danger">Gagal</span>';
                 }else{
-                    return '<span class="badge bg-warning">Pending</span>';
+                    return '<span class="badge bg-warning p-2">Pending</span>';
                 }
             })
             ->editColumn('recipient', function($row){
@@ -298,8 +300,8 @@ class OutboxDataTable extends DataTable
     /**
      * user recipient 
      */
-    public function user($recipient){
-        $user = User::where('whatsapp',$recipient)->orWhere('telegram',$recipient)->first();
+    public function user(string$recipient){
+        $user = User::where('whatsapp',$recipient)->orWhere('telegram',$recipient)->orWhere('email',$recipient)->first();
         if($user){
             return $recipient . ' - ' . $user->name;
         }else{

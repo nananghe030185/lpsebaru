@@ -46,11 +46,11 @@ class InboxDataTable extends DataTable
             })
             ->editColumn('channel', function($row){
                 if($row->channel == 'whatsapp'){
-                    return '<span class="badge bg-success m-1">Whatsapp</span>';
+                    return '<span class="badge bg-success m-1 p-2">Whatsapp</span>';
                 }elseif($row->channel == 'telegram'){
-                    return '<span class="badge bg-primary m-1">Telegram</span>';
+                    return '<span class="badge bg-primary m-1 p-2">Telegram</span>';
                 }else{
-                    return '<span class="badge bg-secondary m-1">Unknown</span>';
+                    return '<span class="badge bg-secondary m-1 p-2">Unknown</span>';
                 }
 
             })
