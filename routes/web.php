@@ -36,6 +36,9 @@ Route::get('/lelang/{lelang:slug}', [FrontendController::class, 'lelangdetail'])
 Route::get('/harga', [FrontendController::class, 'harga'])->name('frontend.harga');
 Route::get('/blog', [FrontendController::class, 'blog'])->name('frontend.blog');
 Route::get('/p/{blog:slug}', [FrontendController::class, 'blogdetail'])->name('frontend.blog.detail');
+Route::get('/term-of-use', [FrontendController::class, 'termofuse'])->name('frontend.blog.termofuse');
+Route::get('/privacy-policy', [FrontendController::class, 'privacypolicy'])->name('frontend.blog.privacypolicy');
+
 Route::get('/dashboard', function () {
     return redirect()->to(route('app.dashboard.index'));
 })->middleware(['auth', 'verified'])->name('dashboard');

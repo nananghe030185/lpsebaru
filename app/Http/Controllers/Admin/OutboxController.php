@@ -40,9 +40,9 @@ class OutboxController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(OutboxModel $outboxModel)
+    public function show(OutboxModel $outbox)
     {
-        //
+        // dd($outbox);
     }
 
     /**

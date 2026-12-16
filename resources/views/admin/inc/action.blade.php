@@ -107,6 +107,12 @@
                 </a>
             @endif
         @endisset
+
+        @isset($show)
+            <a href="{{ route($show, $data) }}" class="edit-icon" title="Show Data">
+                <i data-feather="eye"></i>
+            </a>
+        @endisset
     @endisset
     @isset($toggle)
         <label class="switch">

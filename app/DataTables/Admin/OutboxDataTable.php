@@ -29,6 +29,7 @@ class OutboxDataTable extends DataTable
                 return view('admin.inc.action', [
                     'resend' => 'admin.inout.outbox.resend',
                     'delete'  => 'admin.inout.outbox.destroy',
+                    'show' => 'admin.inout.outbox.show',
                     'data'   => $row
                 ]);
             })

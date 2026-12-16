@@ -67,4 +67,18 @@ class FrontendController extends Controller
         $description = $blog->description;
         return view('frontend.blogdetail', compact('title','description','blog'));
     }
+
+    public function termofuse(Blog $blog)
+    {
+        $title = 'LPSE Indonesia : Term of Use';
+        $description = $blog->description;
+        return view('frontend.tou', compact('title','description','blog'));
+    }
+
+    public function privacypolicy(Blog $blog)
+    {
+        $title = $blog->title;
+        $description = $blog->description;
+        return view('frontend.privacypolicy', compact('title','description','blog'));
+    }
 }
