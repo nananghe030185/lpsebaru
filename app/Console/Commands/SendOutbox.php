@@ -86,7 +86,7 @@ Silakan ketikkan sesuai menu yang tersedia atau gunakan perintah /help untuk mel
                 }
             }
             // update incoming message as read to avoid processing the same message again
-            $this->botTele->getUpdates(['offset' => $updates[array_key_last($updates)]->getUpdateId() + 1]);
+            count($updates) > 0 ? $this->botTele->getUpdates(['offset' => $updates[array_key_last($updates)]->getUpdateId() + 1]) : null;
         } catch(Exception $e){
             $e->getMessage();
         }
