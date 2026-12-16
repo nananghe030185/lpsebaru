@@ -42,6 +42,7 @@ class SendOutbox extends Command
     {
         try{
             $updates = $this->botTele->getUpdates();
+
             foreach ($updates as $update) {
                 $message = $update->getMessage()->getText();
                 $chat_id = $update->getMessage()->getFrom()->getId();
@@ -85,7 +86,7 @@ Silakan ketikkan sesuai menu yang tersedia atau gunakan perintah /help untuk mel
                 }
             }
             // update incoming message as read to avoid processing the same message again
-            $this->botTele->getUpdates(['offset' => $updates->getUpdateId() + 1]);
+            $this->botTele->getUpdates(['offset' => $updates[array_key_last($updates)]->getUpdateId() + 1]);
         } catch(Exception $e){
             $e->getMessage();
         }
