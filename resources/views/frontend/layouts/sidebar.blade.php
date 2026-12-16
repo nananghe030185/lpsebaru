@@ -10,8 +10,8 @@
     </div>
     <!-- /.widget -->
     <div class="widget mt-[40px]">
-        <h4 class="widget-title !mb-3">About Us</h4>
-        <p>Fusce dapibus, tellus ac cursus commodo, tortor mauris condimentum nibh, ut fermentum. Nulla vitae elit libero, a pharetra augue. Donec id elit non mi porta gravida at eget metus.</p>
+        <h4 class="widget-title !mb-3">Tentang Kami</h4>
+        <p>Kami adalah platform digital yang dikembangkan untuk mengumpulkan, mengintegrasikan, dan menyajikan informasi tender dan pengadaan barang/jasa pemerintah dari berbagai LPSE (Layanan Pengadaan Secara Elektronik) di seluruh Indonesia ke dalam satu basis data terpadu. Kami hadir untuk memudahkan pengguna dalam mencari, memantau, dan memperoleh informasi tender secara lebih cepat, praktis, dan efisien melalui satu pintu akses. Dengan memanfaatkan teknologi informasi, kami berkomitmen menyediakan informasi yang terstruktur, mudah diakses, dan terus diperbarui guna mendukung transparansi serta memperluas akses informasi pengadaan bagi masyarakat, penyedia barang/jasa, dan para pelaku usaha di Indonesia.</p>
         <nav class="nav social">
             <a class=" text-[1rem] transition-all duration-[0.2s] ease-in-out translate-y-0 motion-reduce:transition-none hover:translate-y-[-0.15rem] m-[0_.7rem_0_0]" href="#"><i class=" text-[1rem] text-[#5daed5] before:content-['\ed59'] uil uil-twitter"></i></a>
             <a class=" text-[1rem] transition-all duration-[0.2s] ease-in-out translate-y-0 motion-reduce:transition-none hover:translate-y-[-0.15rem] m-[0_.7rem_0_0]" href="#"><i class=" text-[1rem] text-[#4470cf] before:content-['\eae2'] uil uil-facebook-f"></i></a>
@@ -25,39 +25,39 @@
     <div class="widget mt-[40px]">
         <h4 class="widget-title !mb-3">Popular Posts</h4>
         <ul class="m-0 p-0 after:content-[''] after:block after:h-0 after:clear-both after:invisible">
-        <li class=" clear-both block overflow-hidden">
-            <figure class="!rounded-[.4rem] float-left w-14 !h-[4.5rem]"><a href="./blog-post.html"><img class="!rounded-[.4rem]" src="./assets/img/photos/a1.jpg" alt="image"></a></figure>
-            <div class="!relative ml-[4.25rem] mb-0">
-            <h6 class="!mb-2"> <a class="text-[#343f52] hover:text-[#3f78e0]" href="./blog-post.html">Magna Mollis Ultricies</a> </h6>
-            <ul class="text-[0.7rem] text-[#aab0bc] m-0 p-0 list-none">
-                <li class="post-date inline-block"><i class="uil uil-calendar-alt pr-[0.2rem] align-[-.05rem] before:content-['\e9ba']"></i><span>26 Mar 2022</span></li>
-                <li class="post-comments inline-block before:content-[''] before:inline-block before:w-[0.2rem] before:h-[0.2rem] before:opacity-50 before:m-[0_.6rem_0] before:rounded-[100%] before:align-[.15rem] before:bg-[#aab0bc]"><a class="text-[#aab0bc] hover:text-[#3f78e0] hover:border-[#3f78e0]" href="#"><i class="uil uil-comment pr-[0.2rem] align-[-.05rem] before:content-['\ea54']"></i>3</a></li>
-            </ul>
-            <!-- /.post-meta -->
-            </div>
-        </li>
-        <li class=" clear-both block overflow-hidden mt-4">
-            <figure class="!rounded-[.4rem] float-left w-14 !h-[4.5rem]"> <a href="./blog-post.html"><img class="!rounded-[.4rem]" src="./assets/img/photos/a2.jpg" alt="image"></a></figure>
-            <div class="!relative ml-[4.25rem] mb-0">
-            <h6 class="!mb-2"> <a class="text-[#343f52] hover:text-[#3f78e0]" href="./blog-post.html">Ornare Nullam Risus</a> </h6>
-            <ul class="text-[0.7rem] text-[#aab0bc] m-0 p-0 list-none">
-                <li class="post-date inline-block"><i class="uil uil-calendar-alt pr-[0.2rem] align-[-.05rem] before:content-['\e9ba']"></i><span>16 Feb 2022</span></li>
-                <li class="post-comments inline-block before:content-[''] before:inline-block before:w-[0.2rem] before:h-[0.2rem] before:opacity-50 before:m-[0_.6rem_0] before:rounded-[100%] before:align-[.15rem] before:bg-[#aab0bc]"><a class="text-[#aab0bc] hover:text-[#3f78e0] hover:border-[#3f78e0]" href="#"><i class="uil uil-comment pr-[0.2rem] align-[-.05rem] before:content-['\ea54']"></i>6</a></li>
-            </ul>
-            <!-- /.post-meta -->
-            </div>
-        </li>
-        <li class=" clear-both block overflow-hidden mt-4">
-            <figure class="!rounded-[.4rem] float-left w-14 !h-[4.5rem]"><a href="./blog-post.html"><img class="!rounded-[.4rem]" src="./assets/img/photos/a3.jpg" alt="image"></a></figure>
-            <div class="!relative ml-[4.25rem] mb-0">
-            <h6 class="!mb-2"> <a class="text-[#343f52] hover:text-[#3f78e0]" href="./blog-post.html">Euismod Nullam Fusce</a> </h6>
-            <ul class="text-[0.7rem] text-[#aab0bc] m-0 p-0 list-none">
-                <li class="post-date inline-block"><i class="uil uil-calendar-alt pr-[0.2rem] align-[-.05rem] before:content-['\e9ba']"></i><span>8 Jan 2022</span></li>
-                <li class="post-comments inline-block before:content-[''] before:inline-block before:w-[0.2rem] before:h-[0.2rem] before:opacity-50 before:m-[0_.6rem_0] before:rounded-[100%] before:align-[.15rem] before:bg-[#aab0bc]"><a class="text-[#aab0bc] hover:text-[#3f78e0] hover:border-[#3f78e0]" href="#"><i class="uil uil-comment pr-[0.2rem] align-[-.05rem] before:content-['\ea54']"></i>5</a></li>
-            </ul>
-            <!-- /.post-meta -->
-            </div>
-        </li>
+            @foreach($popularpost as $post)
+            @php
+                $postmedia = $post->getFirstMedia('thumbnail')
+            @endphp
+            <li class=" clear-both block overflow-hidden">
+
+                @if($postmedia)
+                    <figure class="!rounded-[.4rem] float-left w-14 !h-[4.5rem]">
+                        <a href="{{ route('frontend.blog.detail', $post->id) }}">
+                            <img class="!rounded-[.4rem]" src="{{ $postmedia->getUrl() }}" alt="image">
+                        </a>
+                    </figure>
+                @endif
+                <div class="!relative ml-[4.25rem] mb-0">
+                    <h6 class="!mb-2"> 
+                        <a class="text-[#343f52] hover:text-[#3f78e0]" href="{{ route('frontend.blog.detail', $post->slug) }}">{{ $post->title }}</a> 
+                    </h6>
+                    <ul class="text-[0.7rem] text-[#aab0bc] m-0 p-0 list-none">
+                        <li class="post-date inline-block"><i class="uil uil-calendar-alt pr-[0.2rem] align-[-.05rem] before:content-['\e9ba']"></i>
+                            <span>{{ $post->created_at->format('d M Y') }}</span>
+                        </li>
+                        <li class="post-comments inline-block before:content-[''] before:inline-block before:w-[0.2rem] before:h-[0.2rem] before:opacity-50 before:m-[0_.6rem_0] before:rounded-[100%] before:align-[.15rem] before:bg-[#aab0bc]">
+                            <a class="text-[#aab0bc] hover:text-[#3f78e0] hover:border-[#3f78e0]" href="#">
+                                <i class="uil uil-comment pr-[0.2rem] align-[-.05rem] before:content-['\ea54']"></i>
+                                3
+                            </a>
+                        </li>
+                    </ul>
+                <!-- /.post-meta -->
+                </div>
+            </li>
+            @endforeach
+
         </ul>
         <!-- /.image-list -->
     </div>
@@ -65,38 +65,12 @@
     <div class="widget mt-[40px]">
         <h4 class="widget-title !mb-3">Categories</h4>
         <ul class="pl-0 list-none bullet-primary !text-inherit">
-            <li class="relative pl-[1rem] before:absolute  before:top-[-0.15rem] before:text-[1rem] before:content-['\2022'] before:left-0 before:font-SansSerif"><a class="text-inherit hover:text-[#3f78e0]" href="#">Teamwork (21)</a></li>
-            <li class="relative pl-[1rem] before:absolute  before:top-[-0.15rem] before:text-[1rem] before:content-['\2022'] before:left-0 before:font-SansSerif mt-[.35rem]"><a class="text-inherit hover:text-[#3f78e0]" href="#">Ideas (19)</a></li>
-            <li class="relative pl-[1rem] before:absolute  before:top-[-0.15rem] before:text-[1rem] before:content-['\2022'] before:left-0 before:font-SansSerif mt-[.35rem]"><a class="text-inherit hover:text-[#3f78e0]" href="#">Workspace (16)</a></li>
-            <li class="relative pl-[1rem] before:absolute  before:top-[-0.15rem] before:text-[1rem] before:content-['\2022'] before:left-0 before:font-SansSerif mt-[.35rem]"><a class="text-inherit hover:text-[#3f78e0]" href="#">Coding (7)</a></li>
-            <li class="relative pl-[1rem] before:absolute  before:top-[-0.15rem] before:text-[1rem] before:content-['\2022'] before:left-0 before:font-SansSerif mt-[.35rem]"><a class="text-inherit hover:text-[#3f78e0]" href="#">Meeting (12)</a></li>
-            <li class="relative pl-[1rem] before:absolute  before:top-[-0.15rem] before:text-[1rem] before:content-['\2022'] before:left-0 before:font-SansSerif mt-[.35rem]"><a class="text-inherit hover:text-[#3f78e0]" href="#">Business Tips (14)</a></li>
+            @foreach($categories as $category)
+            <li class="relative pl-[1rem] before:absolute  before:top-[-0.15rem] before:text-[1rem] before:content-['\2022'] before:left-0 before:font-SansSerif"><a class="text-inherit hover:text-[#3f78e0]" href="#">{{ $category->name }} ({{ $category->post_count }})</a></li>
+            @endforeach
         </ul>
     </div>
-    <!-- /.widget -->
-    <div class="widget mt-[40px]">
-        <h4 class="widget-title !mb-3">Tags</h4>
-        <ul class="pl-0 list-none tag-list">
-            <li class=" mt-0 mb-[0.45rem] mr-[0.2rem] inline-block"><a href="#" class="btn btn-soft-ash btn-sm !rounded-[50rem] flex items-center hover:translate-y-[-0.15rem] hover:shadow-[0_0.25rem_0.75rem_rgba(30,34,40,.05)] before:not-italic before:content-['#'] before:font-normal before:pr-[0.2rem]">Still Life</a></li>
-            <li class=" mt-0 mb-[0.45rem] mr-[0.2rem] inline-block"><a href="#" class="btn btn-soft-ash btn-sm !rounded-[50rem] flex items-center hover:translate-y-[-0.15rem] hover:shadow-[0_0.25rem_0.75rem_rgba(30,34,40,.05)] before:not-italic before:content-['#'] before:font-normal before:pr-[0.2rem]">Urban</a></li>
-            <li class=" mt-0 mb-[0.45rem] mr-[0.2rem] inline-block"><a href="#" class="btn btn-soft-ash btn-sm !rounded-[50rem] flex items-center hover:translate-y-[-0.15rem] hover:shadow-[0_0.25rem_0.75rem_rgba(30,34,40,.05)] before:not-italic before:content-['#'] before:font-normal before:pr-[0.2rem]">Nature</a></li>
-            <li class=" mt-0 mb-[0.45rem] mr-[0.2rem] inline-block"><a href="#" class="btn btn-soft-ash btn-sm !rounded-[50rem] flex items-center hover:translate-y-[-0.15rem] hover:shadow-[0_0.25rem_0.75rem_rgba(30,34,40,.05)] before:not-italic before:content-['#'] before:font-normal before:pr-[0.2rem]">Landscape</a></li>
-            <li class=" mt-0 mb-[0.45rem] mr-[0.2rem] inline-block"><a href="#" class="btn btn-soft-ash btn-sm !rounded-[50rem] flex items-center hover:translate-y-[-0.15rem] hover:shadow-[0_0.25rem_0.75rem_rgba(30,34,40,.05)] before:not-italic before:content-['#'] before:font-normal before:pr-[0.2rem]">Macro</a></li>
-            <li class=" mt-0 mb-[0.45rem] mr-[0.2rem] inline-block"><a href="#" class="btn btn-soft-ash btn-sm !rounded-[50rem] flex items-center hover:translate-y-[-0.15rem] hover:shadow-[0_0.25rem_0.75rem_rgba(30,34,40,.05)] before:not-italic before:content-['#'] before:font-normal before:pr-[0.2rem]">Fun</a></li>
-            <li class=" mt-0 mb-[0.45rem] mr-[0.2rem] inline-block"><a href="#" class="btn btn-soft-ash btn-sm !rounded-[50rem] flex items-center hover:translate-y-[-0.15rem] hover:shadow-[0_0.25rem_0.75rem_rgba(30,34,40,.05)] before:not-italic before:content-['#'] before:font-normal before:pr-[0.2rem]">Workshop</a></li>
-            <li class=" mt-0 mb-[0.45rem] mr-[0.2rem] inline-block"><a href="#" class="btn btn-soft-ash btn-sm !rounded-[50rem] flex items-center hover:translate-y-[-0.15rem] hover:shadow-[0_0.25rem_0.75rem_rgba(30,34,40,.05)] before:not-italic before:content-['#'] before:font-normal before:pr-[0.2rem]">Photography</a></li>
-        </ul>
-    </div>
-    <!-- /.widget -->
-    <div class="widget mt-[40px]">
-        <h4 class="widget-title !mb-3">Archive</h4>
-        <ul class="pl-0 list-none bullet-primary !text-inherit">
-            <li class="relative pl-[1rem] before:absolute  before:top-[-0.15rem] before:text-[1rem] before:content-['\2022'] before:left-0 before:font-SansSerif"><a class="text-inherit hover:text-[#3f78e0]" href="#">February 2019</a></li>
-            <li class="relative pl-[1rem] before:absolute  before:top-[-0.15rem] before:text-[1rem] before:content-['\2022'] before:left-0 before:font-SansSerif mt-[.35rem]"><a class="text-inherit hover:text-[#3f78e0]" href="#">January 2019</a></li>
-            <li class="relative pl-[1rem] before:absolute  before:top-[-0.15rem] before:text-[1rem] before:content-['\2022'] before:left-0 before:font-SansSerif mt-[.35rem]"><a class="text-inherit hover:text-[#3f78e0]" href="#">December 2018</a></li>
-            <li class="relative pl-[1rem] before:absolute  before:top-[-0.15rem] before:text-[1rem] before:content-['\2022'] before:left-0 before:font-SansSerif mt-[.35rem]"><a class="text-inherit hover:text-[#3f78e0]" href="#">November 2018</a></li>
-            <li class="relative pl-[1rem] before:absolute  before:top-[-0.15rem] before:text-[1rem] before:content-['\2022'] before:left-0 before:font-SansSerif mt-[.35rem]"><a class="text-inherit hover:text-[#3f78e0]" href="#">October 2018</a></li>
-        </ul>
-    </div>
-  <!-- /.widget -->
+   
+
 </aside>
+

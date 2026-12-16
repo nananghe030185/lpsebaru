@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Blog;
 use App\Models\Lelang;
 use App\Models\Tender;
+use App\Models\Category;
 
 class FrontendController extends Controller
 {
@@ -21,14 +22,18 @@ class FrontendController extends Controller
         $title = 'LPSE Indonesia : Tender LPSE';
         $tenders = Tender::take(5)->get();
         $description = 'ini descriptioannya';
-        return view('frontend.tender', compact('title','tenders', 'description'));
+        $categories = Category::all();
+        $popularpost = Blog::take(3)->get();
+        return view('frontend.tender', compact('title','tenders', 'description', 'categories', 'popularpost'));
     }
 
     public function tenderdetail(Tender $tender)
     {
         $title = 'LPSE Indonesia : ' . $tender->nama_paket;
         $description = 'ini descriptioannya';
-        return view('frontend.tenderdetail', compact('title','tender', 'description'));
+        $categories = Category::all();
+        $popularpost = Blog::take(3)->get();
+        return view('frontend.tenderdetail', compact('title','tender', 'description', 'categories', 'popularpost'));
     }
 
     public function lelang()
@@ -36,21 +41,27 @@ class FrontendController extends Controller
         $title = 'LPSE Indonesia : Lelang Sirup';
         $lelangs = Lelang::take(5)->get();
         $description = 'ini deskription lelang';
-        return view('frontend.lelang', compact('title','lelangs', 'description'));
+        $categories = Category::all();
+        $popularpost = Blog::take(3)->get();
+        return view('frontend.lelang', compact('title','lelangs', 'description', 'categories', 'popularpost'));
     }
 
     public function lelangdetail(Lelang $lelang)
     {
         $title = 'LPSE Indonesia : ' . $lelang->nama_paket;
         $description = 'ini deskription lelang';
-        return view('frontend.lelangdetail', compact('title','lelang', 'description'));
+        $categories = Category::all();
+        $popularpost = Blog::take(3)->get();
+        return view('frontend.lelangdetail', compact('title','lelang', 'description', 'categories', 'popularpost'));
     }
 
     public function harga()
     {
         $title = 'LPSE Indonesia : Harga';
         $description = 'ini deskription harga';
-        return view('frontend.harga', compact('title','description'));
+        $categories = Category::all();
+        $popularpost = Blog::take(3)->get();
+        return view('frontend.harga', compact('title','description', 'categories', 'popularpost'));
     }
 
     public function blog()
@@ -58,27 +69,38 @@ class FrontendController extends Controller
         $title = 'LPSE Indonesia : Blog';
         $description = 'ini deskription blog';
         $blogs = Blog::take(3)->get();
-        return view('frontend.blog', compact('title','description','blogs'));
+        $categories = Category::all();
+        $popularpost = Blog::take(3)->get();
+        return view('frontend.blog', compact('title','description','blogs', 'categories', 'popularpost'));
     }
 
     public function blogdetail(Blog $blog)
     {
         $title = $blog->title;
         $description = $blog->description;
-        return view('frontend.blogdetail', compact('title','description','blog'));
+        $categories = Category::all();
+        $popularpost = Blog::take(3)->get();
+        $media = $blog->getFirstMedia('thumbnail');
+        return view('frontend.blogdetail', compact('title','description','blog', 'categories', 'popularpost','media'));
     }
 
     public function termofuse(Blog $blog)
     {
         $title = 'LPSE Indonesia : Term of Use';
         $description = $blog->description;
-        return view('frontend.tou', compact('title','description','blog'));
+        $categories = Category::all();
+        $popularpost = Blog::take(3)->get();
+         $media = $blog->getFirstMedia('thumbnail');
+        return view('frontend.tou', compact('title','description','blog', 'categories', 'popularpost','media'));
     }
 
     public function privacypolicy(Blog $blog)
     {
         $title = $blog->title;
         $description = $blog->description;
-        return view('frontend.privacypolicy', compact('title','description','blog'));
+        $categories = Category::all();
+        $popularpost = Blog::take(3)->get();
+         $media = $blog->getFirstMedia('thumbnail');
+        return view('frontend.privacypolicy', compact('title','description','blog', 'categories', 'popularpost','media'));
     }
 }

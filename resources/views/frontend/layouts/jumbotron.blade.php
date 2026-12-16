@@ -1,4 +1,4 @@
-<section class="wrapper image-wrapper bg-full bg-image bg-overlay bg-overlay-light-600 [background-size:100%] bg-[center_center] bg-no-repeat bg-scroll relative z-0 before:content-[''] before:block before:absolute before:z-[1] before:w-full before:h-full before:left-0 before:top-0 before:bg-[rgba(255,255,255,.6)]" data-image-src="./assets/images/photos/bg23.png">
+<section class="wrapper image-wrapper bg-full bg-image bg-overlay bg-overlay-light-600 [background-size:100%] bg-[center_center] bg-no-repeat bg-scroll relative z-0 before:content-[''] before:block before:absolute before:z-[1] before:w-full before:h-full before:left-0 before:top-0 before:bg-[rgba(255,255,255,.6)]" data-image-src="{{ asset('assets/images/bg23.png') }}">
     <div class="container pt-24 xl:pt-32 lg:pt-32 md:pt-32 pb-9">
         <div class="flex flex-wrap mx-0 mt-[-50px] items-center text-center lg:text-left xl:text-left">
             <div class="xl:w-6/12 lg:w-6/12 xxl:w-5/12 w-full flex-[0_0_auto] max-w-full !relative mt-[50px]" data-cues="slideInDown" data-group="page-title" data-delay="700">
@@ -17,7 +17,7 @@
             </div>
             <!-- /column -->
             <div class="xl:w-6/12 lg:w-6/12 w-full flex-[0_0_auto] max-w-full ml-auto mb-[-10rem] xxl:!mb-[-15rem] mt-[50px]" data-cues="slideInDown" data-delay="600">
-                <figure class="m-0 p-0"><img class="w-full max-w-full !h-auto" src="./assets/images/photos/devices3.png" srcset="./assets/images/photos/devices3@2x.png 2x" alt="image"></figure>
+                <figure class="m-0 p-0"><img class="w-full max-w-full !h-auto" src="{{ asset('assets/images/lpseindonesia.png') }}" srcset="{{ asset('assets/images/lpseindonesia1.png') }}" alt="image"></figure>
             </div>
             <!-- /column -->
         </div>

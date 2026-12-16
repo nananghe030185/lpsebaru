@@ -87,7 +87,9 @@
 			<div class="xxl:w-11/12 w-full flex-[0_0_auto] px-[15px] max-w-full !mx-auto">
 			  <div class="flex flex-wrap mx-[-15px] mt-[-50px] xl:mt-0 lg:mt-0 !text-center items-center">
 				<div class="md:w-6/12 lg:w-4/12 xl:w-4/12 w-full flex-[0_0_auto] px-[15px] max-w-full !mx-auto mb-[-2.5rem] lg:!mb-0 xl:!mb-0 mt-[50px] xl:mt-0 lg:mt-0">
-				  <figure class="mx-auto"><img src="./assets/images/photos/devices4.png" srcset="./assets/images/photos/devices4@2x.png 2x" alt="image"></figure>
+				  <figure class="mx-auto">
+					<img src="{{ asset('assets/images/MockupProfil.png') }}" srcset="{{ asset('assets/images/MockupProfil.png') }}" alt="image">
+				</figure>
 				</div>
 				<!-- /column -->
 				<div class="w-full xl:hidden lg:hidden px-[15px] mt-[50px] xl:mt-0 lg:mt-0"></div>
@@ -131,7 +133,7 @@
 		<!-- /.container -->
 	  </section>
     <!-- /section -->
-    <section class="wrapper image-wrapper bg-full bg-image bg-overlay bg-overlay-light-600 bg-content [background-size:100%] bg-[center_center] bg-no-repeat bg-scroll relative z-0 before:content-[''] before:block before:absolute before:z-[1] before:w-full before:h-full before:left-0 before:top-0 before:bg-[rgba(255,255,255,.6)]" data-image-src="./assets/images/photos/bg23.png">
+    <section class="wrapper image-wrapper bg-full bg-image bg-overlay bg-overlay-light-600 bg-content [background-size:100%] bg-[center_center] bg-no-repeat bg-scroll relative z-0 before:content-[''] before:block before:absolute before:z-[1] before:w-full before:h-full before:left-0 before:top-0 before:bg-[rgba(255,255,255,.6)]" data-image-src="{{ asset('assets/images/bg23.png') }}">
       <div class="container py-[4.5rem] md:pt-24 lg:pt-0 xl:pt-0 xl:pb-[7rem] lg:pb-[7rem] md:pb-[7rem] !relative" style="z-index: 2;">
         <div class="flex flex-wrap mx-[-15px]">
           <div class="xl:w-11/12 xxl:w-10/12 w-full flex-[0_0_auto] px-[15px] max-w-full !mx-auto">
@@ -602,7 +604,7 @@
       <!-- end harga -->
     
       <!-- /section -->
-    <section class="wrapper image-wrapper bg-full bg-image bg-overlay bg-overlay-light-600 [background-size:100%] bg-[center_center] bg-no-repeat bg-scroll relative z-0 before:content-[''] before:block before:absolute before:z-[1] before:w-full before:h-full before:left-0 before:top-0 before:bg-[rgba(255,255,255,.6)]" data-image-src="./assets/images/photos/bg23.png">
+    <section class="wrapper image-wrapper bg-full bg-image bg-overlay bg-overlay-light-600 [background-size:100%] bg-[center_center] bg-no-repeat bg-scroll relative z-0 before:content-[''] before:block before:absolute before:z-[1] before:w-full before:h-full before:left-0 before:top-0 before:bg-[rgba(255,255,255,.6)]" data-image-src="./assets/images/bg23.png">
     <div class="overflow-hidden" style="z-index:1;">
     <div class="divider divider-alt text-[#fefefe] mx-[-0.5rem]">
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 100">

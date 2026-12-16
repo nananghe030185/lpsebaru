@@ -18,172 +18,342 @@
           <div class="xl:w-8/12 lg:w-8/12 w-full flex-[0_0_auto] px-[15px] max-w-full md:px-[20px] lg:px-[20px] xl:px-[35px]">
             <div class="blog single">
               <div class="card">
-                {{-- <figure class="card-img-top">
-                    <img src="./assets/img/photos/b1.jpg" alt="image">
-                </figure> --}}
                 <div class="card-body flex-[1_1_auto] p-[40px] xl:p-[2.8rem_3rem_2.8rem] lg:p-[2.8rem_3rem_2.8rem] md:p-[2.8rem_3rem_2.8rem]">
                   <div class="classic-view">
                     <article class="post mb-8">
                       <div class="relative mb-5">
-                        <h2 class="h1 !mb-4 !leading-[1.3]">Syarat dan Ketentuan Penggunaan LPSE Indonesia</h2>
-                        <p>diperbarui: 15 Desember 2026</p> 
+                        
+                        <div class="container py-1">
+                            <div class="row justify-content-center justify-between">
+                                <div class="col-lg-10">
+                                    <!-- Header -->
+                                    <div class="mb-2">
+                                        <h1 class="fw-bold mb-3">Terms of Use</h1>
+                                        <h5 class="text-muted">Syarat dan Ketentuan Penggunaan LPSE Indonesia</h5>
+                                        <p class="text-muted small mb-0">
+                                            Terakhir diperbarui: 16 Desember 2026
+                                        </p>
+                                        <hr class="mt-1">
+                                    </div>
 
-<p>Selamat datang di LPSE Indonesia. Dengan mengakses dan menggunakan website LPSE Indonesia, Anda dianggap telah membaca, memahami, dan menyetujui seluruh Syarat dan Ketentuan Penggunaan yang tercantum dalam halaman ini.</p>
+                                    <!-- Introduction -->
+                                    <section class="mb-1">
+                                        <p>
+                                            Selamat datang di <strong>LPSE Indonesia</strong>.
+                                            Dengan mengakses dan menggunakan website LPSE Indonesia,
+                                            Anda dianggap telah membaca, memahami, dan menyetujui
+                                            seluruh Syarat dan Ketentuan Penggunaan yang berlaku.
+                                        </p>
+                                        <p>
+                                            Syarat dan Ketentuan ini mengatur penggunaan layanan,
+                                            akses informasi, serta pemanfaatan data pengadaan
+                                            barang/jasa pemerintah yang disajikan melalui platform
+                                            LPSE Indonesia.
+                                        </p>
+                                    </section>
 
-<p>LPSE Indonesia merupakan platform informasi dan agregasi data tender pengadaan barang/jasa pemerintah yang bertujuan untuk memudahkan masyarakat, penyedia barang/jasa, konsultan, kontraktor, peneliti, dan pihak berkepentingan lainnya dalam memperoleh informasi tender dari berbagai Layanan Pengadaan Secara Elektronik (LPSE) di seluruh Indonesia melalui satu platform terpusat.</p>
+                                    <!-- 1 -->
+                                    <section class="mb-4">
+                                        <h5 class="fw-bold">1. Tentang LPSE Indonesia</h5>
+                                        <p>
+                                            LPSE Indonesia merupakan platform digital independen
+                                            yang bertujuan untuk mengumpulkan, mengintegrasikan,
+                                            mengelola, dan menyajikan informasi tender serta
+                                            pengadaan barang/jasa pemerintah dari berbagai
+                                            Layanan Pengadaan Secara Elektronik (LPSE) di seluruh
+                                            Indonesia ke dalam satu database terpusat.
+                                        </p>
+                                        <p>
+                                            Platform ini dikembangkan untuk mempermudah masyarakat,
+                                            penyedia barang/jasa, pelaku usaha, konsultan, peneliti,
+                                            dan pihak berkepentingan lainnya dalam memperoleh
+                                            informasi pengadaan pemerintah secara lebih mudah,
+                                            cepat, dan terstruktur.
+                                        </p>
+                                        <p>
+                                            LPSE Indonesia bukan merupakan lembaga pemerintah,
+                                            bukan penyelenggara sistem pengadaan elektronik
+                                            pemerintah, serta tidak menggantikan fungsi maupun
+                                            kewenangan LKPP, LPSE, SPSE, atau instansi pemerintah
+                                            terkait.
+                                        </p>
+                                    </section>
 
-                        <h3 class="h2 !mb-4">1. Definisi</h3>
-                        <p>Dalam Syarat dan Ketentuan ini, istilah berikut memiliki pengertian:</p>
-<ol>
-    <li><strong>LPSE Indonesia:</strong> Platform digital yang menyediakan layanan agregasi dan penyajian informasi tender pengadaan barang/jasa pemerintah dari berbagai LPSE di Indonesia.</li>
-    <li><strong>Pengguna:</strong> Setiap individu atau badan hukum yang mengakses, menggunakan, atau memanfaatkan layanan website LPSE Indonesia.</li>
-    <li><strong>Data Tender:</strong> Informasi mengenai paket pengadaan barang/jasa pemerintah, termasuk nama paket, kode tender, instansi, satuan kerja, nilai pagu, HPS, metode pemilihan, tahapan tender, lokasi pekerjaan, dan informasi terkait lainnya.</li>
-    <li><strong>Sumber Data:</strong> Website LPSE, sistem pengadaan elektronik pemerintah, atau sumber informasi publik lainnya yang menjadi referensi pengumpulan data.</li>
-    <li><strong>Layanan:</strong> Seluruh fitur dan informasi yang disediakan melalui website LPSE Indonesia, termasuk namun tidak terbatas pada pencarian data tender, penyaringan informasi, dan penyajian perkembangan proses tender.</li>
-</ol>
+                                    <!-- 2 -->
+                                    <section class="mb-4">
+                                        <h5 class="fw-bold">2. Sumber dan Keakuratan Data</h5>
+                                        <p>
+                                            Informasi tender yang ditampilkan pada LPSE Indonesia
+                                            diperoleh dari sumber informasi pengadaan elektronik
+                                            yang tersedia secara publik pada berbagai portal LPSE
+                                            di Indonesia.
+                                        </p>
+                                        <p>Data yang dikumpulkan dapat mencakup:</p>
+                                        <ul>
+                                            <li>Nama dan kode paket tender.</li>
+                                            <li>Nama instansi dan satuan kerja.</li>
+                                            <li>Lokasi pekerjaan.</li>
+                                            <li>Pagu anggaran dan Harga Perkiraan Sendiri (HPS).</li>
+                                            <li>Metode pemilihan penyedia.</li>
+                                            <li>Jenis pengadaan dan kualifikasi usaha.</li>
+                                            <li>Tahapan dan status tender.</li>
+                                            <li>Jadwal pelaksanaan tender.</li>
+                                            <li>Informasi lain yang tersedia pada sumber data.</li>
+                                        </ul>
+                                        <p>
+                                            LPSE Indonesia berupaya menyajikan informasi secara
+                                            akurat dan terkini melalui proses pengumpulan dan
+                                            pembaruan data secara berkala.
+                                        </p>
+                                        <p>
+                                            Meskipun demikian, LPSE Indonesia tidak menjamin bahwa
+                                            seluruh informasi selalu lengkap, akurat, mutakhir,
+                                            atau bebas dari kesalahan teknis. Perubahan informasi
+                                            pada portal sumber dapat menyebabkan perbedaan atau
+                                            keterlambatan pembaruan data pada platform ini.
+                                        </p>
+                                        <p>
+                                            Pengguna disarankan untuk melakukan verifikasi terhadap
+                                            informasi penting melalui portal LPSE atau SPSE resmi
+                                            yang menjadi sumber data.
+                                        </p>
+                                    </section>
 
+                                    <!-- 3 -->
+                                    <section class="mb-4">
+                                        <h5 class="fw-bold">3. Penggunaan Informasi</h5>
+                                        <p>
+                                            Pengguna diperbolehkan mengakses dan memanfaatkan
+                                            informasi yang tersedia di LPSE Indonesia untuk tujuan:
+                                        </p>
+                                        <ul>
+                                            <li>Memantau peluang tender dan pengadaan pemerintah.</li>
+                                            <li>Melakukan pencarian dan identifikasi paket pekerjaan.</li>
+                                            <li>Melakukan analisis pasar pengadaan barang/jasa pemerintah.</li>
+                                            <li>Melakukan penelitian, kajian, dan kegiatan akademis.</li>
+                                            <li>Mendukung pengambilan keputusan bisnis dan perencanaan usaha.</li>
+                                            <li>Keperluan informasi dan dokumentasi lainnya yang tidak bertentangan dengan hukum.</li>
+                                        </ul>
+                                        <p>
+                                            Penggunaan informasi harus tetap memperhatikan
+                                            ketentuan hukum yang berlaku serta hak dan ketentuan
+                                            dari masing-masing sumber data.
+                                        </p>
+                                    </section>
 
-<h3 class="h2 !mb-4">2. Ruang Lingkup Layanan</h3>
-LPSE Indonesia menyediakan layanan berupa:
+                                    <!-- 4 -->
+                                    <section class="mb-4">
+                                        <h5 class="fw-bold">4. Larangan Penggunaan</h5>
+                                        <p>Pengguna dilarang untuk:</p>
+                                        <ol>
+                                            <li>Menggunakan platform untuk kegiatan yang melanggar hukum dan peraturan perundang-undangan.</li>
+                                            <li>Melakukan tindakan yang dapat mengganggu stabilitas, keamanan, dan ketersediaan layanan website.</li>
+                                            <li>Melakukan akses tidak sah, manipulasi, eksploitasi, atau upaya perusakan terhadap sistem dan database.</li>
+                                            <li>Melakukan scraping, crawling, atau pengambilan data secara berlebihan yang dapat mengganggu kinerja server tanpa izin dari pengelola.</li>
+                                            <li>Menggunakan informasi untuk penipuan, manipulasi, pemalsuan, atau tindakan yang merugikan pihak lain.</li>
+                                            <li>Mengklaim data atau informasi yang berasal dari LPSE Indonesia sebagai data resmi yang diterbitkan atau disahkan oleh pemerintah.</li>
+                                            <li>Menyebarluaskan informasi dengan cara yang menyesatkan atau menghilangkan konteks sumber informasi.</li>
+                                        </ol>
+                                    </section>
 
-Pengumpulan informasi tender dari berbagai LPSE di seluruh Indonesia.
+                                    <!-- 5 -->
+                                    <section class="mb-4">
+                                        <h5 class="fw-bold">5. Hak Kekayaan Intelektual</h5>
+                                        <ol>
+                                            <li>
+                                                Desain website, tata letak, struktur database,
+                                                sistem aplikasi, kode program, logo, identitas
+                                                visual, dan komponen pengembangan LPSE Indonesia
+                                                merupakan hak milik pengelola LPSE Indonesia
+                                                atau pihak yang memberikan hak penggunaannya.
+                                            </li>
+                                            <li>
+                                                Informasi pengadaan yang berasal dari portal
+                                                LPSE dan instansi pemerintah tetap mengacu pada
+                                                sumber serta ketentuan hak penggunaan masing-masing.
+                                            </li>
+                                            <li>
+                                                Nama, logo, merek, dan identitas visual instansi
+                                                pemerintah maupun portal LPSE tetap menjadi hak
+                                                masing-masing pemiliknya.
+                                            </li>
+                                            <li>
+                                                Pengguna tidak diperbolehkan menyalin, memodifikasi,
+                                                memperjualbelikan, atau mendistribusikan komponen
+                                                website yang merupakan kekayaan intelektual
+                                                pengelola tanpa persetujuan tertulis.
+                                            </li>
+                                            <li>
+                                                Penggunaan kembali informasi publik harus tetap
+                                                memperhatikan atribusi dan mencantumkan sumber
+                                                data apabila diperlukan.
+                                            </li>
+                                        </ol>
+                                    </section>
 
-Pengintegrasian data tender ke dalam satu database terpusat.
+                                    <!-- 6 -->
+                                    <section class="mb-4">
+                                        <h5 class="fw-bold">6. Batasan Tanggung Jawab (Disclaimer)</h5>
+                                        <p>
+                                            LPSE Indonesia disediakan sebagai platform informasi
+                                            dan referensi, bukan sebagai sumber penetapan atau
+                                            pengesahan resmi informasi tender.
+                                        </p>
+                                        <p>Pengelola tidak bertanggung jawab atas:</p>
+                                        <ul>
+                                            <li>Kerugian yang timbul akibat penggunaan informasi yang tidak akurat, tidak lengkap, atau terlambat diperbarui.</li>
+                                            <li>Keputusan bisnis atau keputusan lain yang diambil pengguna berdasarkan informasi pada website.</li>
+                                            <li>Perubahan jadwal, persyaratan, nilai, status, maupun informasi tender pada portal sumber.</li>
+                                            <li>Gangguan layanan akibat pemeliharaan sistem, gangguan jaringan, kegagalan server, atau keadaan di luar kendali pengelola.</li>
+                                            <li>Perselisihan atau kerugian yang timbul dari hubungan antara pengguna dengan instansi pemerintah, penyedia, atau pihak ketiga.</li>
+                                        </ul>
+                                        <p>
+                                            Segala keputusan dan tindakan yang didasarkan pada
+                                            informasi dari LPSE Indonesia merupakan tanggung
+                                            jawab pengguna sepenuhnya.
+                                        </p>
+                                    </section>
 
-Penyajian informasi tender berdasarkan instansi, lokasi, kategori pekerjaan, nilai pagu, tahun anggaran, dan kriteria lainnya.
+                                    <!-- 7 -->
+                                    <section class="mb-4">
+                                        <h5 class="fw-bold">7. Tautan ke Website Pihak Ketiga</h5>
+                                        <p>
+                                            LPSE Indonesia dapat menyediakan tautan menuju
+                                            website eksternal, termasuk portal LPSE dan SPSE
+                                            resmi milik instansi pemerintah.
+                                        </p>
+                                        <p>
+                                            Tautan tersebut disediakan untuk memudahkan pengguna
+                                            melakukan verifikasi dan memperoleh informasi lebih
+                                            lanjut.
+                                        </p>
+                                        <p>
+                                            Pengelola tidak memiliki kendali atas isi, kebijakan
+                                            privasi, keamanan, maupun ketersediaan website pihak
+                                            ketiga. Penggunaan website eksternal sepenuhnya
+                                            mengikuti syarat dan ketentuan masing-masing
+                                            penyedia layanan.
+                                        </p>
+                                    </section>
 
-Penyediaan fasilitas pencarian dan penyaringan data tender.
+                                    <!-- 8 -->
+                                    <section class="mb-4">
+                                        <h5 class="fw-bold">8. Privasi dan Perlindungan Data</h5>
+                                        <p>
+                                            LPSE Indonesia menghormati privasi pengguna dan
+                                            berupaya melindungi informasi yang diperoleh melalui
+                                            penggunaan website.
+                                        </p>
+                                        <p>Informasi pengguna yang dikumpulkan, apabila ada,
+                                            dapat digunakan untuk:</p>
+                                        <ul>
+                                            <li>Meningkatkan kualitas dan kinerja layanan.</li>
+                                            <li>Menganalisis aktivitas penggunaan website.</li>
+                                            <li>Menjaga keamanan dan mencegah penyalahgunaan sistem.</li>
+                                            <li>Menyediakan fitur dan layanan yang lebih relevan.</li>
+                                        </ul>
+                                        <p>
+                                            Pengelolaan informasi pribadi pengguna dilakukan
+                                            sesuai dengan Kebijakan Privasi LPSE Indonesia
+                                            dan peraturan perlindungan data pribadi yang
+                                            berlaku di Indonesia.
+                                        </p>
+                                    </section>
 
-Penyajian informasi perkembangan dan tahapan proses tender berdasarkan data yang tersedia.
+                                    <!-- 9 -->
+                                    <section class="mb-4">
+                                        <h5 class="fw-bold">9. Perubahan dan Penghentian Layanan</h5>
+                                        <p>
+                                            Pengelola berhak melakukan perubahan, pengembangan,
+                                            pembaruan, pembatasan, maupun penghentian sebagian
+                                            atau seluruh fitur layanan LPSE Indonesia sewaktu-waktu
+                                            sesuai kebutuhan operasional.
+                                        </p>
+                                        <p>
+                                            Pengelola juga berhak memperbarui Syarat dan
+                                            Ketentuan ini. Setiap perubahan akan ditampilkan
+                                            melalui halaman ini dengan mencantumkan tanggal
+                                            pembaruan terbaru.
+                                        </p>
+                                        <p>
+                                            Pengguna diharapkan memeriksa halaman ini secara
+                                            berkala.
+                                        </p>
+                                    </section>
 
-Penyediaan informasi pendukung untuk kebutuhan analisis pasar pengadaan barang/jasa pemerintah.
+                                    <!-- 10 -->
+                                    <section class="mb-4">
+                                        <h5 class="fw-bold">10. Hukum yang Berlaku</h5>
+                                        <p>
+                                            Syarat dan Ketentuan ini tunduk dan ditafsirkan
+                                            berdasarkan hukum yang berlaku di Republik Indonesia.
+                                        </p>
+                                        <p>
+                                            Setiap perselisihan yang timbul sehubungan dengan
+                                            penggunaan platform LPSE Indonesia akan diselesaikan
+                                            terlebih dahulu melalui musyawarah untuk mencapai
+                                            kesepakatan. Apabila tidak tercapai kesepakatan,
+                                            penyelesaian dilakukan sesuai dengan ketentuan
+                                            hukum yang berlaku.
+                                        </p>
+                                    </section>
 
-LPSE Indonesia berfungsi sebagai platform informasi dan bukan sebagai penyelenggara proses pemilihan penyedia barang/jasa pemerintah.
-<h3 class="h2 !mb-4">3. Sumber dan Keakuratan Data</h3>
-Informasi tender yang ditampilkan pada LPSE Indonesia diperoleh dari berbagai sumber LPSE dan sumber informasi publik terkait pengadaan barang/jasa pemerintah.
+                                    <!-- 11 -->
+                                    <section class="mb-4">
+                                        <h5 class="fw-bold">11. Persetujuan Pengguna</h5>
+                                        <p>
+                                            Dengan mengakses, menjelajahi, atau menggunakan
+                                            layanan LPSE Indonesia, pengguna menyatakan bahwa:
+                                        </p>
+                                        <ol>
+                                            <li>Telah membaca dan memahami Syarat dan Ketentuan Penggunaan ini.</li>
+                                            <li>Bersedia mematuhi seluruh ketentuan yang berlaku.</li>
+                                            <li>Memahami bahwa informasi tender yang tersedia merupakan hasil pengumpulan data dari sumber eksternal.</li>
+                                            <li>Bersedia melakukan verifikasi pada portal resmi LPSE atau SPSE sebelum mengambil keputusan atau melakukan tindakan terkait proses pengadaan.</li>
+                                        </ol>
+                                        <p>
+                                            Apabila pengguna tidak menyetujui ketentuan ini,
+                                            pengguna disarankan untuk tidak menggunakan
+                                            layanan LPSE Indonesia.
+                                        </p>
+                                    </section>
 
-LPSE Indonesia berupaya menyajikan data secara akurat, relevan, dan terkini berdasarkan informasi yang tersedia dari sumber data.
+                                    <!-- 12 -->
+                                    <section class="mb-4">
+                                        <h5 class="fw-bold">12. Kontak dan Informasi Pengelola</h5>
+                                        <p>
+                                            Apabila terdapat pertanyaan, laporan kesalahan data,
+                                            permintaan koreksi informasi, atau hal lain terkait
+                                            penggunaan LPSE Indonesia, pengguna dapat
+                                            menghubungi pengelola melalui informasi kontak
+                                            yang tersedia pada halaman Contact Us website
+                                            LPSE Indonesia.
+                                        </p>
+                                    </section>
 
-Perbedaan waktu pengambilan data, perubahan informasi pada sumber asli, gangguan sistem, maupun keterbatasan akses dapat menyebabkan keterlambatan pembaruan informasi.
+                                    <!-- Footer -->
+                                    <div class="border-top pt-4 mt-5">
+                                        <h5 class="fw-bold">LPSE Indonesia</h5>
+                                        <p class="text-muted mb-2">
+                                            Satu Platform untuk Informasi Tender Seluruh Indonesia.
+                                        </p>
+                                        <p class="text-muted">
+                                            Membantu Anda menemukan, memantau, dan menganalisis
+                                            peluang pengadaan barang dan jasa pemerintah secara
+                                            lebih mudah dan terintegrasi.
+                                        </p>
+                                        <small class="text-muted">
+                                            &copy; {{ date('Y') }} LPSE Indonesia. All Rights Reserved.
+                                        </small>
+                                    </div>
 
-LPSE Indonesia tidak menjamin bahwa seluruh informasi yang ditampilkan selalu lengkap, akurat, dan mutakhir.
+                                </div>
+                            </div>
+                        </div>
 
-Pengguna disarankan untuk melakukan verifikasi terhadap informasi tender melalui website LPSE atau sistem pengadaan resmi yang menjadi sumber data sebelum mengambil keputusan.
-
-Informasi yang ditampilkan pada LPSE Indonesia tidak menggantikan dokumen resmi pengadaan maupun pengumuman resmi dari instansi penyelenggara.
-<h3 class="h2 !mb-4">4. Ketentuan Penggunaan</h3>
-Pengguna diperbolehkan menggunakan layanan LPSE Indonesia untuk tujuan:
-
-Mencari dan memperoleh informasi tender pemerintah.
-
-Melakukan pemantauan peluang pengadaan barang/jasa.
-
-Melakukan penelitian, kajian, dan analisis pasar pengadaan.
-
-Memanfaatkan data untuk kebutuhan pendidikan, akademik, dan pengembangan usaha.
-
-Mengakses informasi publik sesuai dengan ketentuan peraturan perundang-undangan.
-
-Dalam menggunakan layanan, pengguna wajib:
-
-Menggunakan website secara bertanggung jawab dan sesuai dengan hukum yang berlaku.
-
-Tidak melakukan tindakan yang dapat mengganggu stabilitas, keamanan, dan kinerja sistem.
-
-Tidak menggunakan layanan untuk aktivitas penipuan, manipulasi, atau tindakan melanggar hukum.
-
-Tidak melakukan akses tidak sah terhadap database, server, maupun sistem internal website.
-
-Tidak menyebarkan informasi yang menyesatkan dengan mengatasnamakan LPSE Indonesia.
-
-Tidak melakukan pengambilan data secara otomatis (scraping) yang berlebihan sehingga mengganggu ketersediaan layanan.
-<h3 class="h2 !mb-4">5. Hak Kekayaan Intelektual</h3>
-Nama, logo, desain antarmuka, struktur database, sistem aplikasi, dan elemen pengembangan website LPSE Indonesia merupakan bagian dari kekayaan intelektual pengelola, kecuali dinyatakan lain.
-
-Informasi tender yang berasal dari website LPSE atau sumber pemerintah tetap mengacu pada ketentuan dan hak penggunaan dari masing-masing sumber.
-
-Pengguna tidak diperkenankan menyalin, memodifikasi, mendistribusikan, atau memperjualbelikan bagian dari sistem dan konten milik LPSE Indonesia untuk kepentingan komersial tanpa izin tertulis dari pengelola.
-
-Penggunaan kembali informasi publik wajib memperhatikan ketentuan hukum yang berlaku dan mencantumkan sumber informasi apabila diperlukan.
-<h3 class="h2 !mb-4">6. Batasan Tanggung Jawab</h3>
-LPSE Indonesia merupakan platform independen yang menyediakan layanan agregasi dan penyajian informasi tender.
-
-LPSE Indonesia bukan bagian dari, bukan merupakan representasi resmi, dan tidak mengatasnamakan LKPP maupun seluruh instansi penyelenggara LPSE, kecuali terdapat pernyataan kerja sama atau penunjukan resmi.
-
-LPSE Indonesia tidak memiliki kewenangan untuk menentukan pemenang tender, mengubah hasil tender, mengatur proses pengadaan, maupun memengaruhi keputusan instansi pemerintah.
-
-Pengelola tidak bertanggung jawab atas kerugian yang timbul akibat penggunaan informasi yang tidak diverifikasi melalui sumber resmi.
-
-Pengelola tidak menjamin website selalu tersedia tanpa gangguan, termasuk akibat pemeliharaan sistem, gangguan jaringan, kegagalan server, atau keadaan di luar kendali pengelola.
-
-Segala keputusan bisnis, investasi, penawaran, atau tindakan lainnya yang diambil berdasarkan informasi dari website merupakan tanggung jawab masing-masing pengguna.
-<h3 class="h2 !mb-4">7. Privasi dan Perlindungan Data</h3>
-LPSE Indonesia menghormati privasi pengguna dan berupaya melindungi informasi yang diberikan selama menggunakan layanan.
-
-Informasi yang dapat dikumpulkan meliputi:
-
-Informasi akun pengguna apabila tersedia fitur registrasi.
-
-Alamat IP dan informasi perangkat atau browser.
-
-Data aktivitas penggunaan website.
-
-Informasi lain yang diberikan secara sukarela oleh pengguna.
-
-Informasi tersebut dapat digunakan untuk meningkatkan kualitas layanan, menjaga keamanan sistem, melakukan analisis penggunaan website, serta mendukung pengembangan fitur.
-
-Pengelolaan data pribadi dilakukan dengan memperhatikan ketentuan peraturan perundang-undangan mengenai perlindungan data pribadi di Indonesia.
-
-Untuk informasi lebih lanjut, pengguna dapat membaca halaman Privacy Policy (Kebijakan Privasi)
-<h3 class="h2 !mb-4">8. Tautan ke Website Pihak Ketiga</h3>
-Website LPSE Indonesia dapat menyediakan tautan menuju website LPSE, sistem pengadaan pemerintah, dan website pihak ketiga lainnya.
-
-Pengelola tidak memiliki kendali penuh atas konten, kebijakan privasi, ketersediaan, maupun keamanan website pihak ketiga tersebut. Pengguna diharapkan membaca ketentuan penggunaan masing-masing website sebelum memanfaatkan layanan yang tersedia.
-<h3 class="h2 !mb-4">9. Perubahan Layanan dan Ketentuan</h3>
-Pengelola berhak melakukan perubahan, penambahan, pengurangan, atau penghentian sebagian maupun seluruh fitur layanan.
-
-Pengelola dapat memperbarui Syarat dan Ketentuan ini sewaktu-waktu sesuai kebutuhan operasional dan perkembangan peraturan.
-
-Setiap perubahan akan dipublikasikan melalui halaman ini dengan mencantumkan tanggal pembaruan terakhir.
-
-Pengguna disarankan untuk memeriksa halaman ini secara berkala.
-<h3 class="h2 !mb-4">10. Penangguhan dan Pembatasan Akses</h3>
-Pengelola berhak membatasi, menangguhkan, atau menghentikan akses pengguna apabila ditemukan indikasi:
-
-Penyalahgunaan layanan.
-
-Aktivitas yang mengancam keamanan sistem.
-
-Pelanggaran terhadap Syarat dan Ketentuan.
-
-Aktivitas yang bertentangan dengan hukum dan peraturan yang berlaku.
-<h3 class="h2 !mb-4">11. Hukum yang Berlaku</h3>
-Syarat dan Ketentuan ini tunduk pada hukum dan peraturan perundang-undangan yang berlaku di Republik Indonesia, termasuk ketentuan mengenai informasi dan transaksi elektronik serta perlindungan data pribadi.
-
-Apabila terjadi perselisihan terkait penggunaan layanan, para pihak akan mengupayakan penyelesaian secara musyawarah terlebih dahulu. Apabila tidak tercapai kesepakatan, penyelesaian dilakukan sesuai mekanisme hukum yang berlaku di Indonesia.
-<h3 class="h2 !mb-4">12. Kontak dan Informasi Pengelola</h3>
-Apabila pengguna memiliki pertanyaan, masukan, laporan kesalahan data, atau keluhan terkait layanan LPSE Indonesia, silakan menghubungi pengelola melalui informasi kontak berikut:
-
-Website: LPSE Indonesia
-
-Alamat Website: https://lpseindonesia.com
-
-Email: admin@lpseindonesia.com
-
-
-Dengan menggunakan website LPSE Indonesia, pengguna menyatakan telah membaca, memahami, dan menyetujui Syarat dan Ketentuan Penggunaan ini.
-
-© 2026 LPSE Indonesia. All Rights Reserved.
                       </div>
                       <!-- /.post-content -->
                       <div class="post-footer xl:flex xl:!flex-row xl:!justify-between lg:flex lg:!flex-row lg:!justify-between md:flex md:!flex-row md:!justify-between !items-center !mt-8">
-                        <div>
-                          <ul class="pl-0 list-none tag-list  !mb-0">
-                            <li class="mt-0 mb-[0.45rem] mr-[0.2rem] inline-block"><a href="#" class="btn btn-soft-ash btn-sm !rounded-[50rem] flex items-center hover:translate-y-[-0.15rem] hover:shadow-[0_0.25rem_0.75rem_rgba(30,34,40,.05)] before:not-italic before:content-['#'] before:font-normal before:pr-[0.2rem]">Still Life</a></li>
-                            <li class="mt-0 mb-[0.45rem] mr-[0.2rem] inline-block"><a href="#" class="btn btn-soft-ash btn-sm !rounded-[50rem] flex items-center hover:translate-y-[-0.15rem] hover:shadow-[0_0.25rem_0.75rem_rgba(30,34,40,.05)] before:not-italic before:content-['#'] before:font-normal before:pr-[0.2rem]">Urban</a></li>
-                            <li class="mt-0 mb-[0.45rem] mr-[0.2rem] inline-block"><a href="#" class="btn btn-soft-ash btn-sm !rounded-[50rem] flex items-center hover:translate-y-[-0.15rem] hover:shadow-[0_0.25rem_0.75rem_rgba(30,34,40,.05)] before:not-italic before:content-['#'] before:font-normal before:pr-[0.2rem]">Nature</a></li>
-                          </ul>
-                        </div>
                         <div class="mb-0 xl:!mb-2 lg:!mb-2 md:!mb-2">
                           <div class="dropdown share-dropdown btn-group">
                             <button class="btn btn-sm btn-red text-white !bg-[#e2626b] border-[#e2626b] hover:text-white hover:bg-[#e2626b] hover:border-[#e2626b] focus:shadow-[rgba(92,140,229,1)] active:text-white active:bg-[#e2626b] active:border-[#e2626b] disabled:text-white disabled:bg-[#e2626b] disabled:border-[#e2626b] !rounded-[50rem] btn-icon btn-icon-start dropdown-toggle !mb-0 mr-0 hover:translate-y-[-0.15rem] hover:shadow-[0_0.25rem_0.75rem_rgba(30,34,40,0.15)]" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
@@ -209,7 +379,7 @@ Dengan menggunakan website LPSE Indonesia, pengguna menyatakan telah membaca, me
             </div>
             </div>
           <!-- /column -->
-          @include('frontend.layouts.sidebar')
+          @include('frontend.layouts.sidebar', ['categories' => $categories, 'popularpost' => $popularpost])
           <!-- /column .sidebar -->
         </div>
         <!-- /.row -->
