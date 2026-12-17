@@ -17,7 +17,7 @@
             </div>
             <!-- /column -->
             <div class="xl:w-6/12 lg:w-6/12 w-full flex-[0_0_auto] max-w-full ml-auto mb-[-10rem] xxl:!mb-[-15rem] mt-[50px]" data-cues="slideInDown" data-delay="600">
-                <figure class="m-0 p-0"><img class="w-full max-w-full !h-auto" src="{{ asset('assets/images/lpseindonesia.png') }}" srcset="{{ asset('assets/images/lpseindonesia1.png') }}" alt="image"></figure>
+                <figure class="m-0 p-0"><img class="w-full max-w-full !h-auto" src="{{ asset('assets/images/lpseindonesia.webp') }}" srcset="{{ asset('assets/images/lpseindonesia.webp') }}" alt="image"></figure>
             </div>
             <!-- /column -->
         </div>

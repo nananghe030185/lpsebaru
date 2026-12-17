@@ -88,7 +88,7 @@
 			  <div class="flex flex-wrap mx-[-15px] mt-[-50px] xl:mt-0 lg:mt-0 !text-center items-center">
 				<div class="md:w-6/12 lg:w-4/12 xl:w-4/12 w-full flex-[0_0_auto] px-[15px] max-w-full !mx-auto mb-[-2.5rem] lg:!mb-0 xl:!mb-0 mt-[50px] xl:mt-0 lg:mt-0">
 				  <figure class="mx-auto">
-					<img src="{{ asset('assets/images/MockupProfil.png') }}" srcset="{{ asset('assets/images/MockupProfil.png') }}" alt="image">
+					<img src="{{ asset('assets/images/MockupProfil.webp') }}" srcset="{{ asset('assets/images/MockupProfil.webp') }}" alt="image">
 				</figure>
 				</div>
 				<!-- /column -->
