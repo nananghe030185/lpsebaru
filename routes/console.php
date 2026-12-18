@@ -15,4 +15,5 @@ Schedule::command('app:notifikasi-tender')->everyTwoSeconds();
 Schedule::command('app:send-outbox')->everyTwoSeconds();
 Schedule::command('app:tender-lelang-notif')->everyOddHour();
 Schedule::command('app:harian')->dailyAt('00:00')->timezone('Asia/Jakarta');
+Schedule::command('app:sitemap')->daily();
 
