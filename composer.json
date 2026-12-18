@@ -25,6 +25,7 @@
         "realrashid/sweet-alert": "^8.0",
         "spatie/laravel-medialibrary": "^11.13",
         "spatie/laravel-permission": "^6.18",
+        "spatie/laravel-sitemap": "^8.2",
         "telegram-bot/api": "^2.5",
         "webpatser/laravel-countries": "^1.5",
         "yajra/laravel-datatables": "13.0",
