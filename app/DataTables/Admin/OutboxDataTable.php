@@ -56,8 +56,10 @@ class OutboxDataTable extends DataTable
                     return '<span class="text-success p-2"><i class="fa-regular fa-circle-check"></i></span><span class="text-success">Terkirim</span>';
                 }elseif($row->status == 2){
                     return '<span class="text-danger p-2"><i class="far fa-times-circle"></i></span> <span class="text-danger">Gagal</span>';
+                }elseif($row->status == 3){
+                    return '<span class="text-warning p-2"><i class="fa-regular fa-clock"></i></span> <span class="text-warning">Proses</span>';
                 }else{
-                    return '<span class="badge bg-warning p-2">Pending</span>';
+                    return '<span class="text-warning p-2"><i class="fa-regular fa-clock"></i></span> <span class="text-warning">Pending</span>';
                 }
             })
             ->editColumn('recipient', function($row){

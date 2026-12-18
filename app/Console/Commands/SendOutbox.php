@@ -15,7 +15,7 @@ use TelegramBot\Api\Types\Update;
 use Illuminate\Support\Str;
 
 #[Signature('app:send-outbox')]
-#[Description('Command description')]
+#[Description('Perintah untuk mengirim pesan dalam outbox yang belum terkirim')]
 class SendOutbox extends Command
 {
     protected BotApi $botTele;
@@ -101,17 +101,17 @@ Silakan ketikkan sesuai menu yang tersedia atau gunakan perintah /help untuk mel
         if(!$outboxTele) {
             return;
         }
+        // ubah status jadi diproses
+        $outboxTele->update(['status' => 3]);
+
         $outboxTele->message = preg_replace('/<span[^>]*>.*?<\/span>/is', '', $outboxTele->message);
 
         $image = $outboxTele->getFirstMedia('image');
         if ($image) {
             $this->botTele->sendPhoto($outboxTele->recipient, $image->getUrl());
         }
-        // $this->botTele->sendContact($outboxTele->recipient, '08123456789', 'LPSE Indonesia');
-        // $this->botTele->sendLocation($outboxTele->recipient, -6.1753924, 106.8271528);
-        // $this->botTele->sendChatAction($outboxTele->recipient, 'typing');
+
         $this->botTele->sendMessage($outboxTele->recipient, Str::replace("\\n", PHP_EOL, $outboxTele->message), 'HTML');
-        $outboxTele->status = 1;
-        $outboxTele->save();
+        $outboxTele->update(['status' => 1]);
     }
 }

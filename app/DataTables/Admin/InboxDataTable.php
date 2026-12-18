@@ -27,9 +27,9 @@ class InboxDataTable extends DataTable
             })
             ->editColumn('status', function($row){
                 if($row->status){
-                    return '<span class="text-success"><i class="fa-regular fa-circle-check"></i>Sudah dibaca</span>';
+                    return '<span class="text-success"><i class="fa-regular fa-circle-check"></i> Sudah dibaca</span>';
                 }else{
-                    return '<span class="text-danger"><i class="far fa-times-circle"></i>Belum dibaca</span>';
+                    return '<span class="text-danger"><i class="far fa-times-circle"></i> Belum dibaca</span>';
                 }
             })
             ->editColumn('action', function ($row) {
