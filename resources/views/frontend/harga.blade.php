@@ -15,7 +15,7 @@
         <div class="container pt-20 xl:pt-28 lg:pt-28 md:pt-28 pb-16 xl:pb-20 lg:pb-20 md:pb-20">
           <h2 class="text-[calc(1.285rem_+_0.42vw)] font-bold xl:text-[1.6rem] leading-[1.3] mb-7 !text-center">Harga Layanan Kami</h2>
           <div class="pricing-wrapper">
-            <div class="flex flex-wrap items-center justify-center switcher">
+            {{-- <div class="flex flex-wrap items-center justify-center switcher">
               <p class="!mb-0 !pr-[.75rem]">Bulanan</p>
               <div class="pricing-switchers w-8 h-4 clear-both !text-center !relative bg-[rgba(30,34,40,0.07)] box-content rounded-3xl border-[0.2rem] border-solid border-transparent">
                 <div class="pricing-switcher pricing-switcher-active cursor-pointer w-full float-left h-4 leading-4 !relative z-[888] transition-[0.3s] duration-[ease-in-out] uppercase text-white">
@@ -24,7 +24,7 @@
                 <div class="h-4 w-4 block absolute z-[555] transition-[0.3s] duration-[ease-in-out] m-0 rounded-[100%] border-[none] left-0 top-0 !bg-[rgba(63,120,224)] opacity-100 switcher-button"></div>
               </div>
               <p class="!mb-0 !pl-3 !relative">Tahunan <span class="text-[#e2626b]">(Hemat 30%)</span></p>
-            </div>
+            </div> --}}
   
             <div class="flex flex-wrap mx-0 !mt-2">
               <div class="md:w-6/12 lg:w-3/12 xl:w-3/12 w-full flex-[0_0_auto] max-w-full mt-[30px]">

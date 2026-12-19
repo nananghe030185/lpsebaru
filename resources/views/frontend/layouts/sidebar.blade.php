@@ -13,11 +13,12 @@
         <h4 class="widget-title !mb-3">Tentang Kami</h4>
         <p>Kami adalah platform digital yang dikembangkan untuk mengumpulkan, mengintegrasikan, dan menyajikan informasi tender dan pengadaan barang/jasa pemerintah dari berbagai LPSE (Layanan Pengadaan Secara Elektronik) di seluruh Indonesia ke dalam satu basis data terpadu. Kami hadir untuk memudahkan pengguna dalam mencari, memantau, dan memperoleh informasi tender secara lebih cepat, praktis, dan efisien melalui satu pintu akses. Dengan memanfaatkan teknologi informasi, kami berkomitmen menyediakan informasi yang terstruktur, mudah diakses, dan terus diperbarui guna mendukung transparansi serta memperluas akses informasi pengadaan bagi masyarakat, penyedia barang/jasa, dan para pelaku usaha di Indonesia.</p>
         <nav class="nav social">
-            <a class=" text-[1rem] transition-all duration-[0.2s] ease-in-out translate-y-0 motion-reduce:transition-none hover:translate-y-[-0.15rem] m-[0_.7rem_0_0]" href="#"><i class=" text-[1rem] text-[#5daed5] before:content-['\ed59'] uil uil-twitter"></i></a>
-            <a class=" text-[1rem] transition-all duration-[0.2s] ease-in-out translate-y-0 motion-reduce:transition-none hover:translate-y-[-0.15rem] m-[0_.7rem_0_0]" href="#"><i class=" text-[1rem] text-[#4470cf] before:content-['\eae2'] uil uil-facebook-f"></i></a>
-            <a class=" text-[1rem] transition-all duration-[0.2s] ease-in-out translate-y-0 motion-reduce:transition-none hover:translate-y-[-0.15rem] m-[0_.7rem_0_0]" href="#"><i class=" text-[1rem] text-[#e94d88] before:content-['\eaa2'] uil uil-dribbble"></i></a>
-            <a class=" text-[1rem] transition-all duration-[0.2s] ease-in-out translate-y-0 motion-reduce:transition-none hover:translate-y-[-0.15rem] m-[0_.7rem_0_0]" href="#"><i class=" text-[1rem] text-[#d53581] before:content-['\eb9c'] uil uil-instagram"></i></a>
-            <a class=" text-[1rem] transition-all duration-[0.2s] ease-in-out translate-y-0 motion-reduce:transition-none hover:translate-y-[-0.15rem] m-[0_.7rem_0_0]" href="#"><i class=" text-[1rem] text-[#c8312b] before:content-['\edb5'] uil uil-youtube"></i></a>
+            <a class=" text-[1rem] transition-all duration-[0.2s] ease-in-out translate-y-0 motion-reduce:transition-none hover:translate-y-[-0.15rem] m-[0_.7rem_0_0]" href="https://twitter.com/share?url={{ url()->current() }}&text={{ $description }}&via=lpseindonesia" target="_blank">
+                <i class=" text-[1rem] text-[#5daed5] before:content-['\ed59'] uil uil-twitter"></i>
+            </a>
+            <a class=" text-[1rem] transition-all duration-[0.2s] ease-in-out translate-y-0 motion-reduce:transition-none hover:translate-y-[-0.15rem] m-[0_.7rem_0_0]" href="https://www.facebook.com/sharer/sharer.php?u={{ url()->current() }}" target="_blank">
+                <i class=" text-[1rem] text-[#4470cf] before:content-['\eae2'] uil uil-facebook-f"></i>
+            </a>
         </nav>
         <!-- /.social -->
     </div>

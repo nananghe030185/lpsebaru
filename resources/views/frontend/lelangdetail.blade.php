@@ -89,6 +89,7 @@
 						<!-- /.card-footer -->
 						</div>
 						<!-- /.card -->
+						@include('frontend.layouts.share')
 					</article>
 
 				</div>

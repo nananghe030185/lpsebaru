@@ -31,7 +31,6 @@
                     <h4 class="widget-title !mb-3">Pelajari Lebih Lanjut</h4>
                     <ul class="pl-0 list-none !mb-0">
                         <li><a class="text-[#60697b] hover:text-[#605dba]" href="/tentang-kami">Tentang Kami</a></li>
-                        <li class="mt-[0.35rem]"><a class="text-[#60697b] hover:text-[#605dba]" href="/hubungi-kami">Hubungi Kami</a></li>
                         <li class="mt-[0.35rem]"><a class="text-[#60697b] hover:text-[#605dba]" href="/term-of-use">Terms of Use</a></li>
                         <li class="mt-[0.35rem]"><a class="text-[#60697b] hover:text-[#605dba]" href="/privacy-policy">Privacy Policy</a></li>
                     </ul>

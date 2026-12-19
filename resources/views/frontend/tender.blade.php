@@ -41,7 +41,18 @@
                             <a href="#" class="hover" rel="category">Teamwork</a>
                           </div> --}}
                           <!-- /.post-category -->
-                          <h2 class="post-title mt-1 !leading-[1.35] !mb-0"><a class="text-[#343f52] hover:text-[#3f78e0]" href="/tender/{{$tender->slug}}">{{ $tender->nama_paket }}</a></h2>
+                          <div class="flex gap-3">
+                              @php
+                                  $image = $tender->lpse->getFirstMedia('logo')
+                              @endphp
+                              @if ($image)
+                                  <img src="{{ $image->getUrl() }}" width="50px" height="50px" alt="{{ $tender->lpse->nama_lpse }}">
+                              @endif
+                              <h2 class="post-title mt-1 !leading-[1.35] !mb-0">
+                                <a class="text-[#343f52] hover:text-[#3f78e0]" href="/tender/{{$tender->slug}}">{{ $tender->nama_paket }}</a>
+                              </h2>
+                          </div>
+                          
                         </div>
                         <!-- /.post-header -->
                         <div class="!relative">

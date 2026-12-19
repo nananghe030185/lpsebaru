@@ -38,6 +38,7 @@ Route::get('/blog', [FrontendController::class, 'blog'])->name('frontend.blog');
 Route::get('/p/{blog:slug}', [FrontendController::class, 'blogdetail'])->name('frontend.blog.detail');
 Route::get('/term-of-use', [FrontendController::class, 'termofuse'])->name('frontend.blog.termofuse');
 Route::get('/privacy-policy', [FrontendController::class, 'privacypolicy'])->name('frontend.blog.privacypolicy');
+Route::get('/tentang-kami', [FrontendController::class, 'tentangkami'])->name('frontend.blog.tentangkami');
 
 Route::get('/dashboard', function () {
     return redirect()->to(route('app.dashboard.index'));

@@ -468,7 +468,7 @@
 				</div>
 				<!--/column -->
 				<div class="xl:w-7/12 lg:w-7/12 w-full flex-[0_0_auto] px-[15px] max-w-full xl:!ml-[8.33333333%] lg:!ml-[8.33333333%] pricing-wrapper mt-[30px]">
-				  <div class="flex flex-wrap items-center switcher xl:!justify-end lg:!justify-end">
+				  {{-- <div class="flex flex-wrap items-center switcher xl:!justify-end lg:!justify-end">
 					<p class="!mb-0 !pr-[.75rem]">Bulanan</p>
 					<div class="pricing-switchers w-8 h-4 clear-both !text-center !relative bg-[rgba(30,34,40,0.07)] box-content rounded-3xl border-[0.2rem] border-solid border-transparent">
 					  <div class="pricing-switcher pricing-switcher-active cursor-pointer w-full float-left h-4 leading-4 !relative z-[888] transition-[0.3s] duration-[ease-in-out] uppercase text-white"></div>
@@ -476,7 +476,7 @@
 					  <div class="h-4 w-4 block absolute z-[555] transition-[0.3s] duration-[ease-in-out] m-0 rounded-[100%] border-[none] left-0 top-0 !bg-[rgba(63,120,224)] opacity-100 switcher-button"></div>
 					</div>
 					<p class="!mb-0 !pl-3 !relative">Tahunan <span class="text-[#e2626b]">(Save 30%)</span></p>
-				  </div>
+				  </div> --}}
 				  <div class="flex flex-wrap mx-[-15px] mt-[25px] !relative">
 					<div class="shape bg-dot primary rellax !w-[6rem] !h-[8rem] bg-[radial-gradient(#3f78e0_2px,transparent_2.5px)] absolute z-[1] opacity-50 px-[15px] mt-[30px]" data-rellax-speed="1" style="bottom: -0.5rem; right: -1.6rem;"></div>
 					<div class="shape !rounded-[50%] bg-line red rellax !w-[8rem] !h-[8rem] absolute z-[1] opacity-50" data-rellax-speed="1" style="top: -1rem; left: -2rem;"></div>
@@ -485,8 +485,8 @@
 					  <div class="pricing card">
 						<div class="card-body pb-14">
 						  <div class="prices text-[#343f52]">
-							<div class="price price-show !justify-start"><span class="price-currency">Rp</span><span class="price-value">150Rb</span> <span class="price-duration">Bulan</span></div>
-							<div class="price price-hide price-hidden !justify-start"><span class="price-currency">Rp</span><span class="price-value">1,2 Jt</span> <span class="price-duration">Tahun</span></div>
+							{{-- <div class="price price-show !justify-start"><span class="price-currency">Rp</span><span class="price-value">150Rb</span> <span class="price-duration">Bulan</span></div> --}}
+							<div class="price price-show !justify-start"><span class="price-currency">Rp</span><span class="price-value">1,2 Jt</span> <span class="price-duration">Tahun</span></div>
 						  </div>
 						  <!--/.prices -->
 						  <h4 class="card-title !mt-2">Premium</h4>
@@ -539,8 +539,8 @@
 					  <div class="pricing card">
 						<div class="card-body pb-14">
 						  <div class="prices text-[#343f52]">
-							<div class="price price-show !justify-start"><span class="price-currency">Rp</span><span class="price-value">200Rb</span> <span class="price-duration">Bulan</span></div>
-							<div class="price price-hide price-hidden !justify-start"><span class="price-currency">Rp</span><span class="price-value">2Jt</span> <span class="price-duration">2Tahun</span></div>
+							{{-- <div class="price price-show !justify-start"><span class="price-currency">Rp</span><span class="price-value">200Rb</span> <span class="price-duration">Bulan</span></div> --}}
+							<div class="price price-show !justify-start"><span class="price-currency">Rp</span><span class="price-value">2Jt</span> <span class="price-duration">2Tahun</span></div>
 						  </div>
 						  <!--/.prices -->
 						  <h4 class="card-title !mt-2">Corporate</h4>

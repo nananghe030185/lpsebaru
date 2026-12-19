@@ -11,7 +11,7 @@
                 <p class="lead !text-[1.2rem] !leading-[1.5] font-normal mb-7">Kami membantu anda menyediakan informasi Data LPSE dari seluruh Indonesia secara Real Time selama 24 jam setiap hari. Bahkan sebelum paket tersebut tayang di LPSE.</p>
                 <div class="flex justify-center lg:!justify-start xl:!justify-start" data-cues="slideInDown" data-group="page-title-buttons" data-delay="1800">
                     <span class="inline-flex">
-                        <a href="{{ route('register') }}" class="btn btn-expand btn-primary text-white bg-[#3f78e0] border-[#3f78e0] hover:text-white hover:bg-[#3f78e0] hover:border-[#3f78e0] focus:shadow-[rgba(92,140,229,1)] active:text-white active:bg-[#3f78e0] active:border-[#3f78e0] disabled:text-white disabled:bg-[#3f78e0] disabled:border-[#3f78e0] !rounded-[50rem] mr-5 mb-3 xl:!mb-0 lg:!mb-0"><i class="uil uil-arrow-right before:content-['\e94c']"></i><span>Daftar</span></a>
+                        <a href="{{ route('register') }}" class="btn btn-expand btn-primary text-white bg-[#00aa5b] border-[#00aa5b] hover:text-white hover:bg-[#00aa5b] hover:border-[#00aa5b] focus:shadow-[rgba(92,140,229,1)] active:text-white active:bg-[#00aa5b] active:border-[#00aa5b] disabled:text-white disabled:bg-[#00aa5b] disabled:border-[#00aa5b] !rounded-[50rem] mr-5 mb-3 xl:!mb-0 lg:!mb-0"><i class="uil uil-arrow-right before:content-['\e94c']"></i><span>Daftar</span></a>
                     </span>
                 </div>
             </div>

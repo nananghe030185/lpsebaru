@@ -15,8 +15,8 @@ return new class extends Migration
             $table->id();
             $table->string('ip_address')->nullable();
             $table->string('user_agent')->nullable();
-            $table->string('url')->nullable();
-            $table->string('referer')->nullable();
+            $table->string('url', 500)->nullable();
+            $table->string('referer', 500)->nullable();
             $table->string('method')->nullable();
             $table->string('browser')->nullable();
             $table->string('browser_version')->nullable();

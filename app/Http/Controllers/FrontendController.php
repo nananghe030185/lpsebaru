@@ -19,9 +19,9 @@ class FrontendController extends Controller
 
     public function tender()
     {
-        $title = 'LPSE Indonesia : Tender LPSE';
+        $title = 'Tender terbaru dari seluruh Indonesia';
         $tenders = Tender::take(5)->get();
-        $description = 'ini descriptioannya';
+        $description = 'Paket tender yang baru tayang di LPSE, kami kabarkan kepada anda ';
         $categories = Category::all();
         $popularpost = Blog::take(3)->get();
         return view('frontend.tender', compact('title','tenders', 'description', 'categories', 'popularpost'));
@@ -80,7 +80,7 @@ class FrontendController extends Controller
         $description = $blog->description;
         $categories = Category::all();
         $popularpost = Blog::take(3)->get();
-        $media = $blog->getFirstMedia('thumbnail');
+        $media = $blog->getFirstMedia('images');
         return view('frontend.blogdetail', compact('title','description','blog', 'categories', 'popularpost','media'));
     }
 
@@ -102,5 +102,14 @@ class FrontendController extends Controller
         $popularpost = Blog::take(3)->get();
          $media = $blog->getFirstMedia('thumbnail');
         return view('frontend.privacypolicy', compact('title','description','blog', 'categories', 'popularpost','media'));
+    }
+
+    public function tentangkami()
+    {
+        $title = 'Tentang Kami';
+        $description = 'Satu Platform untuk Mengakses Informasi Pengadaan Barang dan Jasa Pemerintah di Seluruh Indonesia.';
+        $categories = Category::all();
+        $popularpost = Blog::take(3)->get();
+        return view('frontend.tentangkami', compact('title','description', 'popularpost','categories'));
     }
 }

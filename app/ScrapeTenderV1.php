@@ -13,9 +13,11 @@ use App\Models\User;
 use App\Models\Fokus;
 use App\Models\Notification;
 use App\Models\Lpse;
+use App\Models\TenderDetail;
 use App\Models\TenderKeyword;
 use Illuminate\Database\Eloquent\Collection;
-
+use DOMDocument;
+use DOMXPath;
 
 class ScrapeTenderV1
 {
@@ -88,9 +90,8 @@ class ScrapeTenderV1
                     $respon = $client->withHeaders($headers)->asForm()->withoutVerifying()->post('/dt/lelang?tahun=' . Carbon::now()->format('Y'), $this->setparams($token));
 
                     if(is_array($respon->json())){
-                        $this->save($respon->json(), $lpse->id);
+                        $this->save($respon->json(), $lpse);
                     }
-
                 }
 
                 sleep(1);
@@ -102,9 +103,7 @@ class ScrapeTenderV1
         }
     }
 
-    
-
-    public function save( array $datas, int $lpse_id){
+    public function save( array $datas, Lpse $lpse){
         foreach ($datas['data'] as $data) {
             try {
                 $slug = preg_replace('/<span[^>]*>.*?<\/span>/is', '', $data[1]);
@@ -113,7 +112,7 @@ class ScrapeTenderV1
                         'tender_id' => $data[0]
                     ],
                     [
-                        'lpse_id' => $lpse_id,
+                        'lpse_id' => $lpse->id,
                         'nama_lpse' => $data[2],
                         'nama_paket' => Str::limit($data[1], 490),
                         'slug' => Str::limit(
@@ -132,13 +131,17 @@ class ScrapeTenderV1
                     ]
                 );
                 if($tender->wasRecentlyCreated){
-                    $this->notificationTender($tender, $lpse_id);
+                    $this->notificationTender($tender, $lpse->id);
                     // update jumlah paket dan Pagu LPSE
-                    $lpse = Lpse::find($lpse_id);
+                    $lpse = Lpse::find($lpse->id);
                     $lpse->jumlah_paket += 1;
                     $lpse->jumlah_pagu += $tender->hps;
                     $lpse->save();
                 }
+
+                // scrape tender detail
+                $this->detailtender($data, $lpse);
+                
             } catch (\Throwable $e) {
                 Helpers::createErrorLog('Tender ID : ' . $data[0] . ' : ' . $e->getMessage(), $e->getTraceAsString());
                 continue;
@@ -259,4 +262,207 @@ class ScrapeTenderV1
         }
     }
 
+    /**
+     * Get Tender Detail
+     */
+    public function detailtender(array $data, Lpse $lpse)
+    {
+        $cookieJar = new CookieJar();
+        $kode = $data[0];
+        $link = $lpse->link;
+        $url = $link . '/lelang/'. $kode .'/pengumumanlelang';
+
+        $response = Http::withOptions([
+            'cookies' => $cookieJar,
+            'allow_redirects' => true,
+        ])->withHeaders([
+            'User-Agent' => 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36',
+            'Accept' => 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
+            'Referer' => 'https://spse.inaproc.id/',
+        ])->timeout(60)->get($url);
+
+        $html = $response->body();
+
+        preg_match('/\/dl\/([a-f0-9]+)/i', $html, $dl);
+        $download = $dl[1] ?? null;
+
+        preg_match('/<th[^>]*>\s*Satuan Kerja\s*<\/th>\s*<td[^>]*>(.*?)<\/td>/s', $html, $matches);
+        $satuanKerja = trim($matches[1] ?? '');
+
+        preg_match('/<th[^>]*>\s*Khusus Orang Asli Papua \(OAP\)\s*<\/th>\s*<td[^>]*>\s*(.*?)\s*<\/td>/s', $html, $matches);
+        $oap = trim($matches[1] ?? '');
+
+        preg_match('/<th[^>]*>\s*Nilai Pagu Paket\s*<\/th>\s*<td[^>]*>\s*(.*?)\s*<\/td>/s', $html, $matches);
+        $nilaiPagu = trim($matches[1] ?? '');
+
+        preg_match('/<th[^>]*>\s*Jenis Kontrak\s*<\/th>\s*<td[^>]*>\s*(.*?)\s*<\/td>/s', $html, $matches);
+        $jenisKontrak = trim($matches[1] ?? '');
+
+        preg_match('/<th[^>]*>\s*Lokasi Pekerjaan\s*<\/th>\s*<td[^>]*>\s*(.*?)\s*<\/td>/s', $html, $matches);
+        $lokasi = trim($matches[1] ?? '');
+
+        preg_match('/<th[^>]*>\s*Kualifikasi Usaha\s*<\/th>\s*<td[^>]*>\s*(.*?)\s*<\/td>/s', $html, $matches);
+        $kualifikasi = trim($matches[1] ?? '');
+
+        // get jadwal
+        $jadwal = $this->jadwal($data,$lpse)[0]['rows'];
+        $jadwalmulai = $jadwal[1][2];
+        $jadwalakhir = end($jadwal)[3];
+
+        // get pemenang
+        $pemenang = $this->pemenang($data,$lpse)[1] ?? null;
+
+        // get peserta
+        $peserta = $this->peserta($data,$lpse)[0]['rows'];
+
+        // simpan detail tender
+        TenderDetail::updateOrCreate([
+            'tender_id' => $kode
+        ],[
+            'uraian_singkat_pekerjaan' => $download,
+            'satuan_kerja' => $satuanKerja,
+            'oap' => $oap === 'Tidak' ? false : true,
+            'pagu' => (float) str_replace(
+                    ['Rp.', '.', ','],
+                    ['', '', '.'],
+                    $nilaiPagu
+                ),
+            'jenis_kontrak' => $jenisKontrak,
+            'lokasi_pekerjaan' => $lokasi,
+            'kualifikasi_usaha' => $kualifikasi,
+            'peserta_tender' => isset($peserta) ? count($peserta) - 1: 0,
+            'mulai' => Carbon::createFromLocaleFormat(
+                    'd F Y H:i',
+                    'id',
+                    $jadwalmulai
+                )->format('Y-m-d H:i:s'),
+            'sampai' => Carbon::createFromLocaleFormat(
+                    'd F Y H:i',
+                    'id',
+                    $jadwalakhir
+                )->format('Y-m-d H:i:s'),
+            'pemenang' => is_null($pemenang) ? '' : $pemenang['rows'][1][0] ?? '',
+            'alamat_pemenang' => is_null($pemenang) ? '' : $pemenang['rows'][1][1] ?? '',
+            'harga_penawaran' => is_null($pemenang) ? 0 : (float) str_replace(
+                    ['Rp.', '.', ','],
+                    ['', '', '.'],
+                    $pemenang['rows'][1][3]
+                ) ?? 0
+        ]);
+    }
+
+    /**
+     * Get Data Jadwal
+     */
+    public function jadwal(array $data, Lpse $lpse){
+        $cookieJar = new CookieJar();
+        $url = $lpse->link . '/lelang/'.$data[0]. '/jadwal';
+        $response = Http::withOptions([
+            'cookies' => $cookieJar,
+            'allow_redirects' => true,
+        ])->withHeaders([
+            'User-Agent' => 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36',
+            'Accept' => 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
+            'Referer' => 'https://spse.inaproc.id/',
+        ])->timeout(60)->get($url);
+        return $this->extractTableValues($response->body());
+    }
+
+    /**
+     * Get data Pemenang
+     */
+    public function pemenang(array $data, Lpse $lpse){
+        $cookieJar = new CookieJar();
+        $url = $lpse->link . '/lelang/'.$data[0]. '/pemenang';
+        $response = Http::withOptions([
+            'cookies' => $cookieJar,
+            'allow_redirects' => true,
+        ])->withHeaders([
+            'User-Agent' => 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36',
+            'Accept' => 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
+            'Referer' => 'https://spse.inaproc.id/',
+        ])->timeout(60)->get($url);
+        return $this->extractTableValues($response->body());
+    }
+
+    /**
+     * Get data Peserta
+     */
+    public function peserta(array $data, Lpse $lpse)
+    {
+        $cookieJar = new CookieJar();
+        $url = $lpse->link . '/lelang/'.$data[0]. '/peserta';
+        $response = Http::withOptions([
+            'cookies' => $cookieJar,
+            'allow_redirects' => true,
+        ])->withHeaders([
+            'User-Agent' => 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36',
+            'Accept' => 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
+            'Referer' => 'https://spse.inaproc.id/',
+        ])->timeout(60)->get($url);
+
+        return $this->extractTableValues($response->body());
+    }
+
+    protected function extractTableValues(string $html): array
+    {
+        $document = new DOMDocument();
+        $previousValue = libxml_use_internal_errors(true);
+
+        $document->loadHTML(
+            '<?xml encoding="UTF-8">' . $html,
+            LIBXML_NOERROR | LIBXML_NOWARNING
+        );
+
+        libxml_clear_errors();
+        libxml_use_internal_errors($previousValue);
+
+        $xpath = new DOMXPath($document);
+        $tables = $xpath->query('//table');
+        $result = [];
+
+        foreach ($tables as $tableIndex => $table) {
+            $rows = $xpath->query('./tr | ./thead/tr | ./tbody/tr | ./tfoot/tr', $table);
+            $tableRows = [];
+
+            foreach ($rows as $row) {
+                $cells = $xpath->query('./th | ./td', $row);
+                $tableCells = [];
+
+                foreach ($cells as $cell) {
+                    $tableCells[] = $this->getCellText($cell);
+                }
+
+                $tableRows[] = $tableCells;
+            }
+
+            $result[] = [
+                'table' => $tableIndex + 1,
+                'rows' => $tableRows,
+            ];
+        }
+
+        return $result;
+    }
+
+    protected function getCellText(\DOMNode $cell): string
+    {
+        $clone = $cell->cloneNode(true);
+        $xpath = new DOMXPath($clone->ownerDocument);
+
+        foreach ($xpath->query('.//table', $clone) as $nestedTable) {
+            $nestedTable->parentNode?->removeChild($nestedTable);
+        }
+
+        foreach ($xpath->query('.//script | .//style', $clone) as $node) {
+            $node->parentNode?->removeChild($node);
+        }
+
+        return $this->normalizeText($clone->textContent);
+    }
+
+    protected function normalizeText(string $text): string
+    {
+        return trim(preg_replace('/\s+/u', ' ', html_entity_decode($text, ENT_QUOTES | ENT_HTML5, 'UTF-8')));
+    }
 }

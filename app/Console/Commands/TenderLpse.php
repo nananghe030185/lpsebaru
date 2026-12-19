@@ -4,9 +4,14 @@ namespace App\Console\Commands;
 
 use App\Helpers\Helpers;
 use App\Models\Lpse;
+use App\Models\TenderDetail;
 use App\ScrapeTenderV1;
+use Carbon\Carbon;
 use Illuminate\Console\Command;
-
+use Illuminate\Support\Facades\Http;
+use GuzzleHttp\Cookie\CookieJar;
+use DOMDocument;
+use DOMXPath;
 
 class TenderLpse extends Command
 {

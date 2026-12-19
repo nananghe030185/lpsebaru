@@ -1,2 +1,4 @@
 User-agent: *
+
+Sitemap:https://lpse.geolandmap.co.id/sitemap.xml
 Disallow:
