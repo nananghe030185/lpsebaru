@@ -14,7 +14,7 @@
         <div class="wrapper !bg-[#edf2fc]">
           <div class="container py-14 xl:!py-24 lg:!py-24 md:!py-24 !text-center">
             <div class="flex flex-wrap mx-[-15px]">
-              <div class="md:w-7/12 lg:w-6/12 xl:w-5/12 w-full flex-[0_0_auto] px-[15px] max-w-full !mx-auto">
+              <div class="md:w-7/12 lg:w-6/12 xl:w-5/12 w-full flex-[0_0_auto] px-[15px] max-w-full !mx-auto mt-8">
                 <h1 class="text-[calc(1.365rem_+_1.38vw)] font-bold leading-[1.2] xl:text-[2.4rem] !mb-3">Artikel Tender dan Pengadaan</h1>
                 <p class="lead lg:!px-[1.25rem] xl:!px-[1.25rem] xxl:!px-[2rem] leading-[1.65] text-[0.9rem] font-medium !mb-[.25rem]">Dapatkan Informasi seputar wawasan tender dan pengadaan barang/jasa dari pemerintah yang ditulis oleh tim LPSE Indonesia</p>
               </div>

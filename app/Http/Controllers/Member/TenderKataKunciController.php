@@ -12,6 +12,8 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use RealRashid\SweetAlert\Facades\Alert;
 
+use function Laravel\Prompts\info;
+
 class TenderKataKunciController extends Controller
 {
     /**
@@ -111,15 +113,15 @@ class TenderKataKunciController extends Controller
     public function bulkDelete(Request $request)
     {
         $ids = $request->input('ids', []);
-        // dd($ids);
-
+        Log::info($ids);
         if (empty($ids)) {
             Alert::toast('Tidak ada data yang dipilih')->error()->flash();
             return redirect()->back();
         }
 
-        TenderKeyword::whereIn('id', $ids)->delete();
-
+        // remove item by id
+        $del = TenderKeyword::whereIn('id', $ids)->delete();
+        Log::info($del);
         Alert::toast('Data yang dipilih berhasil dihapus')->success()->flash();
         return redirect()->route('app.tender-kata-kunci.index');
     }
