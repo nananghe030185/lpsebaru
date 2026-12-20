@@ -21,6 +21,7 @@ class TenderKataKunciController extends Controller
      */
     public function index(TenderKataKunciDataTable $dataTable)
     {
+        // dd(TenderKeyword::find(486));
         return $dataTable->render('member.tenderkatakunci.index');
     }
 

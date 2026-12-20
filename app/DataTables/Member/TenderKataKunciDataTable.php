@@ -32,7 +32,7 @@ class TenderKataKunciDataTable extends DataTable
             })
             ->editColumn('action', function ($row) {
                 return view('admin.inc.action', [
-                    'fokusKataKunci'  => 'app.tender-kata-kunci.fokus',
+                    // 'fokusKataKunci'  => 'app.tender-kata-kunci.fokus',
                     'delete' => 'app.tender-kata-kunci.destroy',
                     'data'   => $row,
                     'isFokusKataKunci' => Helpers::isUserFokusKataKunci($row)
@@ -72,7 +72,7 @@ class TenderKataKunciDataTable extends DataTable
      */
     public function query(TenderKeyword $model): QueryBuilder
     {
-        return $model->newQuery();
+        return $model->newQuery()->selectRaw('tender_keywords.*,tender_keywords.id as idt');
     }
 
     /**
@@ -253,7 +253,9 @@ class TenderKataKunciDataTable extends DataTable
     public function getColumns(): array
     {
         return [
+            // Column::make('idt')->name('tender_keywords.id'),
             Column::make('id')
+                ->name('tender_keywords.id')
                 ->hidden(),
             Column::computed('checkbox')
                 ->exportable(false)
