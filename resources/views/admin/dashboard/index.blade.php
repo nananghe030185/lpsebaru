@@ -16,10 +16,10 @@
     <!-- Container-fluid starts-->
     <div class="container-fluid default-dashboard">
         <div class="row widget-grid">
-            <div class="col-xxl-4 col-sm-6 box-col-6">
+            <div class="reveal col-xxl-4 col-sm-6 box-col-6">
                 <x-widget.profile></x-widget.profile>
             </div>
-            <div class="col-xxl-auto col-xl-3 col-sm-6 box-col-3">
+            <div class="reveal col-xxl-auto col-xl-3 col-sm-6 box-col-3">
                 <div class="row">
                     <div class="col-xl-12">
                         <x-widget.card color="success" jumlah="{{ $member }}" :icon="asset('assets/svg/icon-sprite.svg#c-customer')" :href="route('admin.user.group.index')">{{__('Member')}}</x-widget.card>
@@ -28,7 +28,7 @@
                     </div>
                 </div>
             </div>
-            <div class="col-xxl-auto col-xl-3 col-sm-6 box-col-3">
+            <div class="reveal col-xxl-auto col-xl-3 col-sm-6 box-col-3">
                 <div class="row">
                     <div class="col-xl-12">
                         <x-widget.card color="success" jumlah="{{ $totalLelang }}" :icon="asset('assets/svg/icon-sprite.svg#c-customer')" :href="route('admin.lelang-sirup.index')">{{__('Lelang')}}</x-widget.card>
@@ -37,25 +37,25 @@
                     </div>
                 </div>
             </div>
-            <div class="col-xxl-auto col-xl-8 col-sm-8 box-col-12 ord-xl-5 box-ord-5">
+            <div class="reveal col-xxl-auto col-xl-8 col-sm-8 box-col-12 ord-xl-5 box-ord-5">
                 <x-widget.visitor></x-widget.visitor>
             </div>
-            <div class="col-xxl-8 col-lg-6 ord-xl-9 ord-md-7 box-ord-7 box-col-6">
+            <div class="reveal col-xxl-8 col-lg-6 ord-xl-9 ord-md-7 box-ord-7 box-col-6">
                 <x-widget.grafikuser ></x-widget.grafikuser>
             </div>
-            <div class="col-xxl-4 col-lg-6 box-col-6 ord-xl-2 ord-md-3 box-ord-2">
+            <div class="reveal col-xxl-4 col-lg-6 box-col-6 ord-xl-2 ord-md-3 box-ord-2">
                 <x-widget.komisi :users="$users" :totalkomisi="$totalkomisi" :href="route('admin.laporan.komisi.index')"></x-widget.komisi>
             </div>
-            <div class="col-xxl-8 col-lg-6 box-col-6 ord-xl-2 ord-md-3 box-ord-2">
+            <div class="reveal col-xxl-8 col-lg-6 box-col-6 ord-xl-2 ord-md-3 box-ord-2">
                 <x-widget.grafiklpse :totalTender="$totalTender" :totalLelang="$totalLelang"></x-widget.grafiklpse>
             </div>
-            <div class="col-xxl-4 col-sm-6 ord-xl-1 ord-md-1 box-ord-1 box-col-6">
+            <div class="reveal col-xxl-4 col-sm-6 ord-xl-1 ord-md-1 box-ord-1 box-col-6">
                 <x-widget.invoice  totalcancel="{{ $totalcancel }}" totalpending="{{ $totalpending }}" totalunpaid="{{ $totalunpaid }}" totalpaid="{{ $totalpaid }}"  totalinvoice="{{ $totalinvoice }}"  ></x-widget.invoice>
             </div>
-             <div class="col-xxl-6 col-lg-6 ord-xl-10 ord-md-8 box-ord-7 box-col-6">
+             <div class="reveal col-xxl-6 col-lg-6 ord-xl-10 ord-md-8 box-ord-7 box-col-6">
                 <x-widget.history :items="$errorsLog"></x-widget.history>
             </div>
-            <div class="col-xxl-6 col-lg-8 ord-xl-6 ord-md-6 box-ord-6 box-col-8e">
+            <div class="reveal col-xxl-6 col-lg-8 ord-xl-6 ord-md-6 box-ord-6 box-col-8e">
                 <x-widget.toplpse :datas="$toplpse" :href="route('admin.lpse.index')"></x-widget.toplpse>
             </div>
         </div>

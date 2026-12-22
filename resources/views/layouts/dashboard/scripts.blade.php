@@ -20,6 +20,13 @@
  <script src="{{ asset('assets/js/script.js') }}"></script>
  <script src="{{ asset('assets/js/script1.js') }}"></script>
  <script src="{{ asset('assets/js/sweet-alert/sweetalert.min.js') }}"></script>
+ <script src="{{ asset('assets/js/animation/animate-custom.js') }}"></script>
+ <script src="{{ asset('assets/js/photoswipe/photoswipe.min.js') }}"></script>
+<script src="{{ asset('assets/js/photoswipe/photoswipe-ui-default.min.js') }}"></script>
+<script src="{{ asset('assets/js/photoswipe/photoswipe.js') }}"></script>
+<script src="{{ asset('assets/js/animation/scroll-reveal/scrollreveal.min.js') }}"></script>
+<script src="{{ asset('assets/js/modernizr.js') }}"></script>
+<script src="{{ asset('assets/js/animation/scroll-reveal/reveal-custom.js') }}"></script>
  {{-- <script src="{{ asset('assets/js/theme-customizer/customizer.js') }}"></script> --}}
  {{-- <script src="{{ asset('assets/js/toastr.min.js') }}"></script> --}}
 

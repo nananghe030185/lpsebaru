@@ -12,7 +12,7 @@
 @endsection
 
 @section('main')
-    <section class="wrapper image-wrapper bg-image bg-overlay !text-white !bg-fixed bg-no-repeat bg-[center_center] bg-cover relative z-0 before:content-[''] before:block before:absolute before:z-[1] before:w-full before:h-full before:left-0 before:top-0 before:bg-[rgba(30,34,40,.5)]" data-image-src="./assets/img/photos/bg5.jpg" style="background-image: url(&quot;./assets/img/photos/bg5.jpg&quot;);">
+    <section class="wrapper image-wrapper bg-image bg-overlay !text-white !bg-fixed bg-no-repeat bg-[center_center] bg-cover relative z-0 before:content-[''] before:block before:absolute before:z-[1] before:w-full before:h-full before:left-0 before:top-0 before:bg-[rgba(30,34,40,.5)]" data-image-src="./assets/images/photos/bg5.jpg" style="background-image: url(&quot;./assets/images/photos/bg5.jpg&quot;);">
       <div class="container pt-32 pb-20 xl:pt-40 lg:pt-40 md:pt-40 xl:pb-36 lg:pb-36 md:pb-36 !text-center">
         <div class="flex flex-wrap mx-[-15px]">
           <div class="md:w-10/12 lg:w-10/12 xl:w-8/12 w-full flex-[0_0_auto] px-[15px] max-w-full !mx-auto">
@@ -41,7 +41,7 @@
       <div class="container py-[4.5rem] xl:!py-24 lg:!py-24 md:!py-24">
         <div class="flex flex-wrap mx-[-15px] xl:mx-[-35px] lg:mx-[-20px]">
           <div class="xl:w-8/12 lg:w-8/12 w-full flex-[0_0_auto] px-[15px] max-w-full md:px-[20px] lg:px-[20px] xl:px-[35px]">
-            <div class="blog single">
+            <div class="blog single" data-cue="fadeIn">
               <div class="card">
                 @if($media)
                   <figure class="card-img-top">

@@ -61,7 +61,7 @@ class FokusLelangDataTable extends DataTable
      */
     public function query(FokusLelang $model): QueryBuilder
     {
-        return $model->newQuery()->where('user_id', Helpers::getCurrentUserId());
+        return $model->newQuery()->selectRaw('fokus_lelangs.*,fokus_lelangs.id as idt')->where('user_id', Helpers::getCurrentUserId());
     }
 
     /**
@@ -196,8 +196,8 @@ class FokusLelangDataTable extends DataTable
     {
         return [
             Column::make('id')
-                    ->hidden()
-                    ->title(__('ID')),
+                    ->name('fokus_lelangs.id')
+                    ->hidden(),
             Column::computed('checkbox')
                     ->exportable(false)
                     ->printable(false)

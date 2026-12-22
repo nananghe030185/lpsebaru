@@ -8,6 +8,11 @@
 <link rel="stylesheet" href="{{ asset('assets/css/frontend/style.css') }}">
 <link rel="stylesheet" href="{{ asset('assets/css/colors/grape.css')}}">
 <link rel="preload" href="{{ asset('assets/css/fonts/space.css')}}" as="style" onload="this.rel='stylesheet'">
+<!-- Animasi -->
+{{-- <link rel="stylesheet" type="text/css" href="{{ asset('assets/css/vendors/sweetalert2.css') }}">
+<link rel="stylesheet" type="text/css" href="{{ asset('assets/css/vendors/toastr.min.css')}}">
+<link rel="stylesheet" type="text/css" href="{{ asset('assets/css/vendors/animate.css') }}">
+<link rel="stylesheet" type="text/css" href="{{ asset('assets/css/vendors/photoswipe.css') }}"> --}}
 <style>
 .active>.page-link, .page-link.active,
 .plyr__control--overlaid:focus, .plyr__control--overlaid:hover{

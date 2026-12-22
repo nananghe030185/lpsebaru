@@ -11,7 +11,7 @@
 
 @section('main')
     <section class="section-frame overflow-hidden">
-        <div class="wrapper !bg-[#edf2fc]">
+        <div class="wrapper !bg-[#edf9f6]">
           	<div class="container py-14 xl:!py-24 lg:!py-24 md:!py-24 !text-center">
 				<div class="flex flex-wrap mx-[-15px]">
 					<div class="w-full flex-[0_0_auto] px-[15px] max-w-full !mx-auto">
@@ -32,7 +32,7 @@
 			<div class="flex flex-wrap mx-[-15px] xl:mx-[-35px] lg:mx-[-20px]">
 				<div class="xl:w-8/12 lg:w-8/12 w-full flex-[0_0_auto] px-[15px] max-w-full md:px-[20px] lg:px-[20px] xl:px-[35px]">
 				<div class="blog classic-view">
-					<article class="post mb-8">
+					<article class="post mb-8" data-cue="fadeIn">
 						<div class="card">
 						<div class="card-body flex-[1_1_auto] p-[40px] xl:p-[2rem_2.5rem_1.25rem] lg:p-[2rem_2.5rem_1.25rem] md:p-[2rem_2.5rem_1.25rem] sm:pb-4 xsm:pb-4  ">
 							<div class="post-header !mb-[.9rem]">

@@ -70,7 +70,7 @@ class FokusDataTable extends DataTable
      */
     public function query(Fokus $model): QueryBuilder
     {
-        return $model->newQuery()->where('fokus', true)->where('user_id', Helpers::getCurrentUserId());
+        return $model->newQuery()->selectRaw('fokus_tenders.*,fokus_tenders.id as idt')->where('fokus', true)->where('user_id', Helpers::getCurrentUserId());
     }
 
     /**
@@ -94,8 +94,8 @@ class FokusDataTable extends DataTable
                             ->text('<i class="fa fa-file-excel"></i> ' . __('Export Excel'))
                             ->className('btn btn-success'),
                         // add bulk unfokus button
-                        'bulk-unfokus' => [
-                            'text' => '<i class="fa fa-bullseye"></i> Unfokus',
+                        'bulk-delete' => [
+                            'text' => '<i class="fa fa-trash"></i> Delete',
                             'className' => 'btn btn-danger',
                             'action' => 'function(e, dt, node, config) {
                                 var ids = [];
@@ -120,7 +120,7 @@ class FokusDataTable extends DataTable
                                 }).then((result) => {
                                     if(result.isConfirmed){
                                         $.ajax({
-                                            url: "' . route('app.fokus-paket.bulk-unfokus') . '?ids=" + ids.join(","),
+                                            url: "' . route('app.fokus-paket.bulk-delete') . '?ids=" + ids.join(","),
                                             type: "GET",
                                             data: {
                                                 _token: "' . csrf_token() . '"
@@ -213,6 +213,7 @@ class FokusDataTable extends DataTable
     {
         return [
             Column::make('id')
+                ->name('fokus_tenders.id')
                 ->hidden(),
             Column::computed('checkbox')
                 ->exportable(false)

@@ -65,8 +65,8 @@ Route::middleware(['auth','member'])->group(function(){
     Route::get('/app/tender-kata-kunci/fokus/{tender_kata_kunci}', [TenderKataKunciController::class, 'fokus'])->name('app.tender-kata-kunci.fokus');
     Route::resource('/app/tender-kata-kunci', TenderKataKunciController::class)->names('app.tender-kata-kunci')->except(['create','store','show','edit','update']);;
     
-    // add bulk unfokus route
-    Route::get('/app/fokus-paket/bulk-unfokus', [FokusController::class, 'bulkUnfokus'])->name('app.fokus-paket.bulk-unfokus');
+    // add bulk delete route
+    Route::get('/app/fokus-paket/bulk-delete', [FokusController::class, 'bulkDelete'])->name('app.fokus-paket.bulk-delete');
     Route::resource('/app/fokus-paket', FokusController::class)->names('app.fokus-paket')->except(['create','store','show','edit','update']);;
 });
 Route::middleware(['auth'])->group(function(){

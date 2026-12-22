@@ -5,9 +5,11 @@ namespace App\Http\Controllers\Member;
 use App\DataTables\Member\FokusDataTable;
 use App\Http\Controllers\Controller;
 use App\Models\Fokus;
+use Error;
 use Exception;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
 use RealRashid\SweetAlert\Facades\Alert;
 
 class FokusController extends Controller
@@ -43,23 +45,20 @@ class FokusController extends Controller
     {
         DB::beginTransaction();
         try{
-            $fokus_paket->update([
-                'fokus' => false
-            ]);
-
+            $fokus_paket->delete();
             DB::commit();
 
             Alert::toast('Melepaskan Fokus Paket ternder berhasil')->success()->flash();
             return redirect()->route('app.fokus-paket.index');
         }catch(Exception $e){
             DB::rollback();
-            throw $e;
+            // throw $e;
             return redirect()->route('app.fokus-paket.index')->with('danger', __('Gagal Melepaskan Fokus Paket tender'));
         }
 
     }
 
-    public function bulkUnfokus(Request $request)
+    public function bulkDelete(Request $request)
     {
         
         $ids = explode(',', $request->input('ids', ''));
@@ -69,8 +68,9 @@ class FokusController extends Controller
 
         DB::beginTransaction();
         try {
-            Fokus::whereIn('id', $ids)->update(['fokus' => false]);
+            Fokus::whereIn('id', $ids)->delete();
             DB::commit();
+            Log::error($ids);
             return response()->json(['message' => 'Selected items unfocused successfully.']);
         } catch (Exception $e) {
             DB::rollback();
