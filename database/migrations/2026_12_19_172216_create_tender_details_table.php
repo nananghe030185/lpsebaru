@@ -19,7 +19,7 @@ return new class extends Migration
             $table->boolean('oap')->default(false);
             $table->double('pagu')->default(0);
             $table->string('jenis_kontrak')->nullable();
-            $table->string('lokasi_pekerjaan',500)->nullable();
+            $table->text('lokasi_pekerjaan')->nullable();
             $table->string('kualifikasi_usaha')->nullable();
             $table->integer('peserta_tender')->default(0);
             $table->timestamp('mulai')->nullable();

@@ -5,6 +5,7 @@ namespace App\Console\Commands;
 use App\Helpers\AppHelper;
 use App\Models\Inbox;
 use App\Models\Outbox;
+use Carbon\Carbon;
 use Illuminate\Console\Attributes\Description;
 use Illuminate\Console\Attributes\Signature;
 use Illuminate\Console\Command;
@@ -96,22 +97,25 @@ Silakan ketikkan sesuai menu yang tersedia atau gunakan perintah /help untuk mel
     public function kirim()
     {
         // kirim pesan chanel telegram
-        $outboxTele = Outbox::where('channel','telegram')->where('status', 0)->whereNotNull('recipient')->first();
+        $outboxTeles = Outbox::where('channel','telegram')->where('status', 0)->whereNotNull('recipient')->take(2)->get();
 
-        if(!$outboxTele) {
+        if(!$outboxTeles) {
             return;
         }
-        // ubah status jadi diproses
-        $outboxTele->update(['status' => 3]);
+        foreach ($outboxTeles as $key => $outboxTele) {
+            // ubah status jadi diproses
+            $outboxTele->update(['status' => 3]);
 
-        $outboxTele->message = preg_replace('/<span[^>]*>.*?<\/span>/is', '', $outboxTele->message);
+            $outboxTele->message = preg_replace('/<span[^>]*>.*?<\/span>/is', '', $outboxTele->message);
 
-        $image = $outboxTele->getFirstMedia('image');
-        if ($image) {
-            $this->botTele->sendPhoto($outboxTele->recipient, $image->getUrl());
-        }
-
-        $this->botTele->sendMessage($outboxTele->recipient, Str::replace("\\n", PHP_EOL, $outboxTele->message), 'HTML');
-        $outboxTele->update(['status' => 1]);
+            $image = $outboxTele->getFirstMedia('image');
+            if ($image) {
+                $this->botTele->sendPhoto($outboxTele->recipient, $image->getUrl());
+            }
+            
+            $this->botTele->sendMessage($outboxTele->recipient, Str::replace("\\n", PHP_EOL, $outboxTele->message), 'HTML');
+            
+            $outboxTele->update(['status' => 1]);
+        }        
     }
 }
