@@ -6,6 +6,7 @@ use App\Helpers\AppHelper;
 use App\Models\User;
 use App\Notifications\MessageNotification;
 use Illuminate\Console\Command;
+use Illuminate\Support\Facades\Artisan;
 
 class Harian extends Command
 {
@@ -32,6 +33,8 @@ class Harian extends Command
         $this->reminder();
 
         $this->akunKadaluarsa();
+
+        Artisan::call('queue:clear');
     }
 
     public function reminder()

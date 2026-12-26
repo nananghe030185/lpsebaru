@@ -8,9 +8,11 @@ use App\Models\Notification;
 use App\Models\NotificationLelang;
 use App\Models\Outbox;
 use App\Models\User;
+use Carbon\Carbon;
 use Illuminate\Console\Attributes\Description;
 use Illuminate\Console\Attributes\Signature;
 use Illuminate\Console\Command;
+use Illuminate\Support\Str;
 
 #[Signature('app:tender-lelang-notif')]
 #[Description('Perintah untuk mengenerate 5 pesan tender dan lelang untuk dikirim di outbox')]
@@ -43,16 +45,24 @@ class TenderLelangNotif extends Command
 
 ';
                     foreach($notifTeles as $j => $notifTele){
+preg_match_all('/<li[^>]*>(.*?)<\/li>/si', $notifTele->tender->detail->lokasi_pekerjaan, $matches);
+$lokasi = array_map('trim', $matches[1]);
+
 $message .= $j+1 . '. ' . Helpers::link(url('/r/tender\/') . $notifTele->tender->slug, $notifTele->tender->nama_paket) .'
 Kode Tender   :  ' . $notifTele->tender->tender_id.'
 HPS                  :  '. TableHelper::nominal_simple($notifTele->tender->hps) . '
 Nama LPSE    :  ' . Helpers::link($notifTele->tender->lpse->link, $notifTele->tender->lpse->nama_lpse) . '
 Tahap Tender :  ' . $notifTele->tender->tahap_tender . '
+Uraian Singkat Pekerjaan : ' . Helpers::link(basename(parse_url($notifTele->tender->lpse->link,PHP_URL_PATH)).'/dl/' . $notifTele->tender->detail->uraian_singkat_pekerjaan ,"Klik Disini") .'
+Satuan Kerja  : ' . $notifTele->tender->detail->satuan_kerja . '
+Jenis Kontrak  : '. $notifTele->tender->detail->jenis_kontrak .'
+Lokasi Pekerjaan : '. Str::of($lokasi)->implode(',', $lokasi) .'
+Jadwal         : '. Carbon::parse($notifTele->tender->detail->mulai)->format('d M Y') . ' - ' . Carbon::parse($notifTele->tender->detail->sampai)->format('d M Y') .'
+Peserta        : ' . $notifTele->tender->detail->peserta_tender .'
+
 
 ';
-                        // update notif jadi di baca
-                        // $notifTele->status = 'read';
-                        // $notifTele->save();
+
                         $notifTele->delete();
                     }
                     $message .= 'Salam

@@ -32,6 +32,7 @@ class TenderDataTable extends DataTable
                 return view('admin.inc.action', [
                     'fokusTender'  => 'admin.tender-lpse.fokus',
                     'edit' => 'admin.tender-lpse.edit',
+                    'download' => $row->detail !== null ? $row->lpse->link . '/' . $row->detail->uraian_singkat_pekerjaan : '#',
                     'data'   => $row,
                     'isFokusTender' => Helpers::isUserFokusTender($row)
                 ]);
@@ -45,11 +46,11 @@ class TenderDataTable extends DataTable
             ->editColumn('hps', function (Tender $tender) {
                 return TableHelper::nominal_simple($tender->hps);
             })
-            ->editColumn('nama_paket', function (Tender $tender) {
-                $anchor = $tender->nama_paket;
+            ->editColumn('nama_paket', function ($row) {
+                $anchor = $row->nama_paket;
                 return Helpers::link(route('redirect.tender', [
-                    $tender->slug
-                ]), $anchor) .'<br><small class="text-muted">'. $tender->kategori .'-'. $tender->metode_pemilihan .'-' . $tender->metode_pengadaan . '-' . $tender->metode_evaluasi . '</small><br><small class="text-muted">Nilai Kontrak :' .$tender->nilai_kontrak. '</small>';
+                    $row->slug
+                ]), $anchor) .'<br><small class="text-muted">'. $row->kategori .'-'. $row->metode_pemilihan .'-' . $row->metode_pengadaan . '-' . $row->metode_evaluasi . '</small><br><small class="text-muted">Nilai Kontrak :' .$row->nilai_kontrak. '</small>';
             })
             ->editColumn('tahap_tender', function (Tender $tender) {
 

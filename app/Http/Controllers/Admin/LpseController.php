@@ -177,4 +177,6 @@ class LpseController extends Controller
     public function map(){
         return view('admin.lpse.map');
     }
+
+    
 }

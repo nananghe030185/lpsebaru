@@ -34,6 +34,7 @@ class FokusDataTable extends DataTable
             ->editColumn('action', function ($row) {
                 return view('admin.inc.action', [
                     'delete'  => 'app.fokus-paket.destroy',
+                    'download' => $row->tender->detail !== null ? $row->tender->lpse->link . '/' . $row->tender->detail->uraian_singkat_pekerjaan : '#',
                     'data'   => $row
                 ]);
             })

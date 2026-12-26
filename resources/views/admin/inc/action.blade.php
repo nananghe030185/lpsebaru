@@ -113,6 +113,12 @@
                 <i data-feather="eye"></i>
             </a>
         @endisset
+        @isset($download)
+
+                <a href="{{ $download }}" class="edit-icon" title="Download Uraian Singkat Pekerjaan">
+                    <i data-feather="download"></i>
+                </a>
+        @endisset
     @endisset
     @isset($toggle)
         <label class="switch">

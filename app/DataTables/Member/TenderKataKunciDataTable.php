@@ -34,8 +34,9 @@ class TenderKataKunciDataTable extends DataTable
                 return view('admin.inc.action', [
                     // 'fokusKataKunci'  => 'app.tender-kata-kunci.fokus',
                     'delete' => 'app.tender-kata-kunci.destroy',
+                    'download' => $row->tender->detail !== null ? $row->tender->lpse->link . '/' . $row->tender->detail->uraian_singkat_pekerjaan : '#',
                     'data'   => $row,
-                    'isFokusKataKunci' => Helpers::isUserFokusKataKunci($row)
+                    'isFokusKataKunci' => Helpers::isUserFokusKataKunci($row),
                 ]);
             })
             ->editColumn('tender.nama_paket', function ($fokus) {

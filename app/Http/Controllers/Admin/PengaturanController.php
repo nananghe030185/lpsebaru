@@ -13,6 +13,7 @@ use App\Models\NotificationLelang;
 use App\Models\Outbox;
 use App\Models\Pengaturan;
 use App\Models\Tender;
+use App\Models\TenderDetail;
 use App\Models\TenderKeyword;
 use Exception;
 use Illuminate\Http\Request;
@@ -106,6 +107,8 @@ class PengaturanController extends Controller
                     // delete data fokus
                     Fokus::where('tender_id', $dataTender->tender_id)->delete();
                     TenderKeyword::where('tender_id',  $dataTender->tender_id)->delete();
+                    // delete data tender detail
+                    TenderDetail::where('tender_id',  $dataTender->tender_id)->delete();
                 }
         }
 

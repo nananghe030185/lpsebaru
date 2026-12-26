@@ -36,6 +36,7 @@ class TenderDataTable extends DataTable
             ->editColumn('action', function ($row) {
                 return view('admin.inc.action', [
                     'fokusTender'  => 'app.tender-lpse.fokus',
+                    'download' => $row->detail !== null ? $row->lpse->link . '/' . $row->detail->uraian_singkat_pekerjaan : '#',
                     'data'   => $row,
                     'isFokusTender' => Helpers::isUserFokusTender($row)
                 ]);

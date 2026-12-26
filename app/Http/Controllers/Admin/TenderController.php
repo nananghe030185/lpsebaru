@@ -97,4 +97,13 @@ class TenderController extends Controller
         Fokus::whereIn('tender_id', $ids)->delete();
         return response()->json(['message' => 'Selected rows deleted successfully.']);
     }
+
+    /**
+     * Download Uraian SIngkat Pekerjaan
+     */
+    public function download(Tender $tender)
+    {
+        // redirect to external link
+        dd($tender);
+    }
 }

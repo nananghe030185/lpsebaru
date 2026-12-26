@@ -269,7 +269,7 @@
 		  <!-- /.row -->
 		  <div class="flex-wrap mx-[-15px] flex items-start mb-36">
 			<div class="xl:w-6/12 lg:w-6/12 w-full flex-[0_0_auto] px-[15px] max-w-full xl:!sticky lg:!sticky" style="top: 8rem;">
-			  <figure class="m-0 p-0"  data-cue="zoomIn"><img class="w-full max-w-full !h-auto" src="./assets/images/photos/devices5.png" srcset="./assets/images/photos/devices5@2x.png 2x" alt="image"></figure>
+			  <figure class="m-0 p-0"  data-cue="zoomIn"><img class="w-full max-w-full !h-auto" src="./assets/images/photos/devices5@2x.webp" srcset="./assets/images/photos/devices5@2x.webp 2x" alt="image"></figure>
 			</div>
 			<!-- /column -->
 			<div class="xl:w-5/12 lg:w-5/12 w-full flex-[0_0_auto] px-[15px] max-w-full ml-auto">
@@ -621,7 +621,7 @@
         </div>
         <!-- /column -->
         <div class="xl:w-6/12 lg:w-6/12 w-full flex-[0_0_auto] max-w-full ml-auto mt-lg-n15 xl:!mt-[-10rem] lg:!mt-[-5rem] mt-[50px]"  data-cue="zoomIn">
-        <figure class="m-0 p-0"><img class="w-full max-w-full !h-auto" src="./assets/images/photos/devices6.png" srcset="./assets/images/photos/devices6@2x.png 2x" alt="image"></figure>
+        <figure class="m-0 p-0"><img class="w-full max-w-full !h-auto" src="./assets/images/photos/devices6@2x.webp" srcset="./assets/images/photos/devices6@2x.webp 2x" alt="image"></figure>
         </div>
         <!-- /column -->
     </div>

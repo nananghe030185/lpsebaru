@@ -35,6 +35,14 @@
               <div class="blog classic-view">
                 @foreach ($tenders as $tender)
                 <article class="post mb-8" data-cue="fadeIn">
+                  <div class="card shadow-lg">
+                    <div class="card-body flex-[1_1_auto] p-[40px] xl:p-[2rem_2.5rem_1.25rem] lg:p-[2rem_2.5rem_1.25rem] md:p-[2rem_2.5rem_1.25rem] sm:pb-4 xsm:pb-4">
+                      <h5 class="card-title">Ini Judulnya</h5>
+                      <p class="card-text">
+                        ipsum dolor sit amet consectetur adipisicing elit. Doloremque alias, consectetur quas earum dolorem omnis vero ullam tenetur blanditiis, minus eaque, labore maxime ut perspiciatis non libero laborum quibusdam! Architecto.
+                        </p> 
+                    </div>
+                  </div>
                     <div class="reveal card">
                       <div class="card-body flex-[1_1_auto] p-[40px] xl:p-[2rem_2.5rem_1.25rem] lg:p-[2rem_2.5rem_1.25rem] md:p-[2rem_2.5rem_1.25rem] sm:pb-4 xsm:pb-4  ">
                         <div class="post-header !mb-[.9rem]">

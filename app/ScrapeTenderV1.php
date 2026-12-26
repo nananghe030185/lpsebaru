@@ -373,7 +373,7 @@ class ScrapeTenderV1
      */
     public function pemenang(array $data, Lpse $lpse){
         $cookieJar = new CookieJar();
-        $url = $lpse->link . '/lelang/'.$data[0]. '/pemenang';
+        $url = $lpse->link . '/evaluasi/'.$data[0]. '/pemenang';
         $response = Http::withOptions([
             'cookies' => $cookieJar,
             'allow_redirects' => true,

@@ -123,6 +123,7 @@ Route::middleware(['auth','admin'])->group(function () {
     // Tender LPSE
     Route::get('/admin/tender-lpse/fokus/{tender}', [TenderController::class, 'fokus'])->name('admin.tender-lpse.fokus');
     Route::post('/admin/tender-lpse/bulk-delete', [TenderController::class, 'bulkDelete'])->name('admin.tender-lpse.bulk-delete');
+    Route::get('/admin/tender-lpse/download/{tender}', [TenderController::class, 'download'])->name('admin.tender-lpse.download');
     Route::resource('/admin/tender-lpse', TenderController::class)->names('admin.tender-lpse')->except(['create','show','destroy']);;
 
     // Blog, Category, Role, Tag
