@@ -7,6 +7,7 @@ use Illuminate\Support\Facades\Http;
 use App\Helpers\Helpers;
 use GuzzleHttp\Cookie\CookieJar;
 use App\Helpers\AppHelper;
+use App\Models\AnalisaPenyedia;
 use Carbon\Carbon;
 use App\Models\Tender;
 use App\Models\User;
@@ -261,6 +262,11 @@ class ScrapeTenderV1
             $data = Str::replace(' T', '', $data);
             $data = (float) Str::replace(',','.',$data) * 1000000000000;
             return $data;
+        }else{
+            $data = Str::replace('Rp. ', '', $data);
+            $data = Str::replace(',00','',$data);
+            $data = (float) Str::replace('.','',$data);
+            return $data;
         }
     }
 
@@ -427,11 +433,23 @@ class ScrapeTenderV1
         if(count($pesertas)){
             foreach ($pesertas[0]['rows'] as $key => $peserta) {
                 if($key >= 1){
-                    Penyedia::updateOrCreate([
+                    $penyedia = Penyedia::updateOrCreate([
                         'nama_perusahaan' => $peserta[1],
                         'alamat' => '',
                         'npwp' => $peserta[2],
                     ]);
+
+                    // masukan ke tabel analisa
+                    if($peserta[3] !== '')
+                        {
+                            AnalisaPenyedia::create([
+                                'tender_id' => $data[0],
+                                'penyedia_id' => $penyedia->id,
+                                'harga_penawaran' => static::nominal($peserta[3]),
+                                'persentase' => (static::nominal($data[4]) - static::nominal($peserta[3]))/static::nominal($data[4])
+                            ]);
+                        }
+                    // dd(static::nominal($peserta[3]), $data);
                 }
             }
         }

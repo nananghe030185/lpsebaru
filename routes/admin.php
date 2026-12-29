@@ -24,6 +24,7 @@ use App\Http\Controllers\Admin\AutoResponController;
 use App\Http\Controllers\Admin\UserGroupController;
 use App\Http\Controllers\Admin\KuponController;
 use App\Http\Controllers\Admin\PenyediaController;
+use App\Http\Controllers\Admin\AnalisaPenyediaController;
 use App\Http\Controllers\ErrorLogController;
 use Illuminate\Support\Facades\Route;
 
@@ -122,6 +123,10 @@ Route::middleware(['auth','admin'])->group(function () {
     
     // Master Penyedia
     Route::resource('/admin/penyedia', PenyediaController::class)->names('admin.penyedia');
+
+    // analisa Penyedia
+    Route::post('/admin/analisa-penyedi/bulk-delete', [AnalisaPenyediaController::class, 'bulkDelete'])->name('admin.analisa-penyedia.bulk-delete');
+    Route::resource('/admin/analisa-penyedia', AnalisaPenyediaController::class)->names('admin.analisa-penyedia');
     
     // Tender LPSE
     Route::get('/admin/tender-lpse/fokus/{tender}', [TenderController::class, 'fokus'])->name('admin.tender-lpse.fokus');

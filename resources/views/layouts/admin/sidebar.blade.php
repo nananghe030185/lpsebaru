@@ -111,19 +111,36 @@
                         </a>
                     </li>
 
+                    <li class="sidebar-main-title">
+                        <div>
+                            <h6>{{ __('Analisa Penyedia') }}</h6>
+                        </div>
+                    </li>
                     <li class="sidebar-list">
                         <i class="fa-solid fa-thumbtack"></i>
                         <a class="sidebar-link sidebar-title link-nav" href="{{ route('admin.penyedia.index') }}">
                             <svg class="stroke-icon">
-                                <use href="{{ asset('assets/svg/icon-sprite.svg#stroke-board') }}"></use>
+                                <use href="{{ asset('assets/svg/icon-sprite.svg#stroke-user') }}"></use>
                             </svg>
                             <svg class="fill-icon">
-                                <use href="{{ asset('assets/svg/icon-sprite.svg#fill-board') }}"></use>
+                                <use href="{{ asset('assets/svg/icon-sprite.svg#fill-user') }}"></use>
                             </svg>
                             <span>{{ __('sidebar.penyedia') }} </span>
                         </a>
                     </li>
 
+                    {{-- <li class="sidebar-list">
+                        <i class="fa-solid fa-thumbtack"></i>
+                        <a class="sidebar-link sidebar-title link-nav" href="{{ route('admin.analisa-penyedia.index') }}">
+                            <svg class="stroke-icon">
+                                <use href="{{ asset('assets/svg/icon-sprite.svg#stroke-learning') }}"></use>
+                            </svg>
+                            <svg class="fill-icon">
+                                <use href="{{ asset('assets/svg/icon-sprite.svg#fill-learning') }}"></use>
+                            </svg>
+                            <span>{{ __('sidebar.analisa-penyedia') }} </span>
+                        </a>
+                    </li> --}}
                     <li class="sidebar-main-title">
                         <div>
                             <h6>{{ __('sidebar.paket') }}</h6>

@@ -14,6 +14,7 @@ use Yajra\DataTables\Services\DataTable;
 
 class PenyediaDataTable extends DataTable
 {
+    protected bool $fastExcel = true;
     /**
      * Build the DataTable class.
      *

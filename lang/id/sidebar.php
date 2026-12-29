@@ -7,6 +7,7 @@ return [
     'satuankerja' => 'Satuan Kerja',
     'klpdi' => 'KLPDI',
     'penyedia' => 'Penyedia',
+    'analisa-penyedia' => 'Analisa Penyedia',
     'lelangsirup' => 'Lelang Sirup',
     'lelanglpse' => 'Tender LPSE',
     'blog' => 'Blog',
