@@ -129,7 +129,7 @@
                         </a>
                     </li>
 
-                    {{-- <li class="sidebar-list">
+                    <li class="sidebar-list">
                         <i class="fa-solid fa-thumbtack"></i>
                         <a class="sidebar-link sidebar-title link-nav" href="{{ route('admin.analisa-penyedia.index') }}">
                             <svg class="stroke-icon">
@@ -140,7 +140,7 @@
                             </svg>
                             <span>{{ __('sidebar.analisa-penyedia') }} </span>
                         </a>
-                    </li> --}}
+                    </li>
                     <li class="sidebar-main-title">
                         <div>
                             <h6>{{ __('sidebar.paket') }}</h6>
