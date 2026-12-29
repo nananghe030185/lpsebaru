@@ -834,9 +834,9 @@ class TenderDataTable extends DataTable
                 ->printable(false)
                 ->width(10)
                 ->addClass('text-center'),
-            Column::make('updated_at')
-                  ->title('Tanggal Diperbarui')
-                  ->orderable(true),
+            // Column::make('updated_at')
+            //       ->title('Tanggal Diperbarui')
+            //       ->orderable(true),
             Column::make('tender_id')
                   ->title('Kode Tender')
                   ->searchable(true)

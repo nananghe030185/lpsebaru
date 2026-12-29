@@ -800,10 +800,10 @@ class TenderDataTable extends DataTable
                 ->width(10)
                 ->addClass('text-center')
                 ->title('<div class="form-check"><input class="form-check-input checkbox-primary" id="select-all" type="checkbox"></div>'),
-            Column::make('updated_at')
-                ->title('Tanggal Diperbarui')
-                ->searchable(true)
-                ->orderable(true),
+            // Column::make('updated_at')
+            //     ->title('Tanggal Diperbarui')
+            //     ->searchable(true)
+            //     ->orderable(true),
             Column::make('tender_id')
                   ->title('Kode Tender')
                   ->searchable(true)

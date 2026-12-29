@@ -23,6 +23,7 @@ use App\Http\Controllers\Admin\WhatsappController;
 use App\Http\Controllers\Admin\AutoResponController;
 use App\Http\Controllers\Admin\UserGroupController;
 use App\Http\Controllers\Admin\KuponController;
+use App\Http\Controllers\Admin\PenyediaController;
 use App\Http\Controllers\ErrorLogController;
 use Illuminate\Support\Facades\Route;
 
@@ -119,6 +120,8 @@ Route::middleware(['auth','admin'])->group(function () {
     Route::get('/admin/satuan-kerja/reload', [SatkerController::class, 'reload'])->name('admin.satuan-kerja.reload');
     Route::resource('/admin/satuan-kerja', SatkerController::class)->names('admin.satuan-kerja')->except(['create','store','show','destroy']);;
     
+    // Master Penyedia
+    Route::resource('/admin/penyedia', PenyediaController::class)->names('admin.penyedia');
     
     // Tender LPSE
     Route::get('/admin/tender-lpse/fokus/{tender}', [TenderController::class, 'fokus'])->name('admin.tender-lpse.fokus');

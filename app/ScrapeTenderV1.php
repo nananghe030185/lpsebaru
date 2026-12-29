@@ -13,6 +13,7 @@ use App\Models\User;
 use App\Models\Fokus;
 use App\Models\Notification;
 use App\Models\Lpse;
+use App\Models\Penyedia;
 use App\Models\TenderDetail;
 use App\Models\TenderKeyword;
 use Illuminate\Database\Eloquent\Collection;
@@ -35,6 +36,7 @@ class ScrapeTenderV1
      */
     public function run()
     {
+        $tahun = Carbon::now()->format('Y');
         foreach ($this->lpses as $lpse) {
             try {
                 if($lpse->link != null and $lpse->state == true and $lpse->scrape == false){
@@ -87,7 +89,7 @@ class ScrapeTenderV1
                         $cookiejar->setCookie($ck);
                     }
 
-                    $respon = $client->withHeaders($headers)->asForm()->withoutVerifying()->post('/dt/lelang?tahun=' . Carbon::now()->format('Y'), $this->setparams($token));
+                    $respon = $client->withHeaders($headers)->asForm()->withoutVerifying()->post('/dt/lelang?tahun=' . $tahun, $this->setparams($token));
 
                     if(is_array($respon->json())){
                         $this->save($respon->json(), $lpse);
@@ -313,7 +315,7 @@ class ScrapeTenderV1
         $pemenang = $this->pemenang($data,$lpse)[1] ?? null;
 
         // get peserta
-        $peserta = $this->peserta($data,$lpse)[0]['rows'];
+        $peserta = $this->peserta($data,$lpse);
 
         // simpan detail tender
         TenderDetail::updateOrCreate([
@@ -330,7 +332,7 @@ class ScrapeTenderV1
             'jenis_kontrak' => $jenisKontrak,
             'lokasi_pekerjaan' => $lokasi,
             'kualifikasi_usaha' => $kualifikasi,
-            'peserta_tender' => isset($peserta) ? count($peserta) - 1: 0,
+            'peserta_tender' => $peserta,
             'mulai' => Carbon::createFromLocaleFormat(
                     'd F Y H:i',
                     'id',
@@ -382,7 +384,26 @@ class ScrapeTenderV1
             'Accept' => 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
             'Referer' => 'https://spse.inaproc.id/',
         ])->timeout(60)->get($url);
-        return $this->extractTableValues($response->body());
+        $pemenangs = $this->extractTableValues($response->body());
+        if(count($pemenangs) >= 1){
+            // update penyedia
+            foreach ($pemenangs as $key => $pemenang) {
+                if($key >= 1){
+                    foreach ($pemenang['rows'] as $n => $winner) {
+                        if($n >= 1){
+                            $pt = Penyedia::updateOrCreate([
+                                'nama_perusahaan' => $winner[0],
+                                'alamat' => $winner[1],
+                                'npwp' => $winner[2],
+                            ]);
+                            $pt->jumlah_pekerjaan += 1;
+                            $pt->save();
+                        }
+                    }
+                }
+            }
+        }
+        return $pemenangs;
     }
 
     /**
@@ -401,7 +422,20 @@ class ScrapeTenderV1
             'Referer' => 'https://spse.inaproc.id/',
         ])->timeout(60)->get($url);
 
-        return $this->extractTableValues($response->body());
+        $pesertas = $this->extractTableValues($response->body());
+        // dd($pesertas);
+        if(count($pesertas)){
+            foreach ($pesertas[0]['rows'] as $key => $peserta) {
+                if($key >= 1){
+                    Penyedia::updateOrCreate([
+                        'nama_perusahaan' => $peserta[1],
+                        'alamat' => '',
+                        'npwp' => $peserta[2],
+                    ]);
+                }
+            }
+        }
+        return count($pesertas);
     }
 
     protected function extractTableValues(string $html): array
