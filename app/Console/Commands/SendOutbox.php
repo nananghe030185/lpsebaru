@@ -97,7 +97,7 @@ Silakan ketikkan sesuai menu yang tersedia atau gunakan perintah /help untuk mel
     public function kirim()
     {
         // kirim pesan chanel telegram
-        $outboxTeles = Outbox::where('channel','telegram')->where('status', 0)->whereNotNull('recipient')->take(2)->get();
+        $outboxTeles = Outbox::where('channel','telegram')->where('status', 0)->whereNotNull('recipient')->take(5)->get();
 
         if(!$outboxTeles) {
             return;

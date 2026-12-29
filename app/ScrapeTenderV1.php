@@ -91,7 +91,6 @@ class ScrapeTenderV1
                     }
 
                     $respon = $client->withHeaders($headers)->asForm()->withoutVerifying()->post('/dt/lelang?tahun=' . $tahun, $this->setparams($token));
-
                     if(is_array($respon->json())){
                         $this->save($respon->json(), $lpse);
                     }
@@ -143,7 +142,7 @@ class ScrapeTenderV1
                 }
 
                 // scrape tender detail
-                $this->detailtender($data, $lpse);
+                $this->detailtender($data, $lpse, $tender);
                 
             } catch (\Throwable $e) {
                 Helpers::createErrorLog('Tender ID : ' . $data[0] . ' : ' . $e->getMessage(), $e->getTraceAsString());
@@ -273,7 +272,7 @@ class ScrapeTenderV1
     /**
      * Get Tender Detail
      */
-    public function detailtender(array $data, Lpse $lpse)
+    public function detailtender(array $data, Lpse $lpse, Tender $tender)
     {
         $cookieJar = new CookieJar();
         $kode = $data[0];
@@ -290,6 +289,7 @@ class ScrapeTenderV1
         ])->timeout(60)->get($url);
 
         $html = $response->body();
+
 
         preg_match('/\/dl\/([a-f0-9]+)/i', $html, $dl);
         $download = $dl[1] ?? null;
@@ -312,6 +312,13 @@ class ScrapeTenderV1
         preg_match('/<th[^>]*>\s*Kualifikasi Usaha\s*<\/th>\s*<td[^>]*>\s*(.*?)\s*<\/td>/s', $html, $matches);
         $kualifikasi = trim($matches[1] ?? '');
 
+        preg_match('/<th[^>]*>\s*Nilai HPS Paket\s*<\/th>\s*<td[^>]*>\s*(.*?)\s*<\/td>/s', $html, $matches);
+        $hps = trim($matches[1] ?? '');
+
+        // update hps tender
+        $tender->hps = $this->nominal($hps);
+        $tender->save();
+        // dd($this->nominal($hps));
         // get jadwal
         $jadwal = $this->jadwal($data,$lpse)[0]['rows'];
         $jadwalmulai = $jadwal[1][2];
@@ -321,23 +328,23 @@ class ScrapeTenderV1
         $pemenang = $this->pemenang($data,$lpse)[1] ?? null;
 
         // get peserta
-        $peserta = $this->peserta($data,$lpse);
+        $peserta = $this->peserta($data,$lpse) ?? 0;
 
         // simpan detail tender
         TenderDetail::updateOrCreate([
             'tender_id' => $kode
         ],[
             'uraian_singkat_pekerjaan' => $download,
-            'satuan_kerja' => $satuanKerja,
+            'satuan_kerja' => Str::limit($satuanKerja,255),
             'oap' => $oap === 'Tidak' ? false : true,
             'pagu' => (float) str_replace(
                     ['Rp.', '.', ','],
                     ['', '', '.'],
                     $nilaiPagu
                 ),
-            'jenis_kontrak' => $jenisKontrak,
+            'jenis_kontrak' => Str::limit($jenisKontrak, 255),
             'lokasi_pekerjaan' => $lokasi,
-            'kualifikasi_usaha' => $kualifikasi,
+            'kualifikasi_usaha' => Str::limit($kualifikasi,255),
             'peserta_tender' => $peserta,
             'mulai' => Carbon::createFromLocaleFormat(
                     'd F Y H:i',
@@ -349,8 +356,8 @@ class ScrapeTenderV1
                     'id',
                     $jadwalakhir
                 )->format('Y-m-d H:i:s'),
-            'pemenang' => is_null($pemenang) ? '' : $pemenang['rows'][1][0] ?? '',
-            'alamat_pemenang' => is_null($pemenang) ? '' : $pemenang['rows'][1][1] ?? '',
+            'pemenang' => is_null($pemenang) ? '' : Str::limit($pemenang['rows'][1][0] ?? '',255),
+            'alamat_pemenang' => is_null($pemenang) ? '' : Str::limit($pemenang['rows'][1][1] ?? '',255),
             'harga_penawaran' => is_null($pemenang) ? 0 : (float) str_replace(
                     ['Rp.', '.', ','],
                     ['', '', '.'],
@@ -398,8 +405,8 @@ class ScrapeTenderV1
                     foreach ($pemenang['rows'] as $n => $winner) {
                         if($n >= 1){
                             $pt = Penyedia::updateOrCreate([
-                                'nama_perusahaan' => $winner[0],
-                                'alamat' => $winner[1],
+                                'nama_perusahaan' => Str::limit($winner[0],255),
+                                'alamat' => Str::limit($winner[1],255),
                                 'npwp' => $winner[2],
                             ]);
                             $pt->jumlah_pekerjaan += 1;
@@ -434,7 +441,7 @@ class ScrapeTenderV1
             foreach ($pesertas[0]['rows'] as $key => $peserta) {
                 if($key >= 1){
                     $penyedia = Penyedia::updateOrCreate([
-                        'nama_perusahaan' => $peserta[1],
+                        'nama_perusahaan' => Str::limit($peserta[1],255),
                         'alamat' => '',
                         'npwp' => $peserta[2],
                     ]);
