@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Member;
 
 use App\Http\Controllers\Controller;
 use App\Models\User;
+use App\Notifications\UserNotification;
 use Exception;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -170,5 +171,11 @@ class UserController extends Controller
             Alert::toast('Gagal mengupdate gambar '. $e->getMessage())->error()->flash();
             return redirect()->back();
         }
+    }
+
+    public function notification()
+    {
+        Auth::user()->unreadNotifications->markAsRead();
+        return redirect()->back();
     }
 }

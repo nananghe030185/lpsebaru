@@ -78,7 +78,7 @@
                     </div>
                     <div class="card-footer text-end d-inline-flex gap-1 justify-content-end">
                         <x-form.buttonsimpan id="pay">{{ __('Bayar') }}</x-form.buttonsimpan>
-                        <x-form.buttonbatal :href="route('admin.invoice.index')"></x-form.buttonbatal>
+                        <x-form.buttonbatal :href="route('admin.invoice.index')">Tutup</x-form.buttonbatal>
                     </div>
                 </div>
             </div>

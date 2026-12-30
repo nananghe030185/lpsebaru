@@ -1,16 +1,6 @@
 <div class="action-div">
     @isset($data)
-        @isset($edit)
-            @if (isset($data->system_reserve) ? !$data->system_reserve : true)
-                <a href="{{ route($edit, $data) }}" class="edit-icon" title="Edit Data">
-                    <i data-feather="edit"></i>
-                @else
-                    <a href="javascript:void(0)" class="lock-icon" title="Data ini di proteksi sistem, tidak dapat di edit">
-                        <i data-feather="lock"></i>
-                    </a>
-            @endif
-        @endisset
-        
+
         @isset($fokusLelang)
             @if($isfokusLelang)
                 <i data-feather="star" class="text-warning"></i>
@@ -41,6 +31,18 @@
                 </a>
             @endif
         @endisset
+        
+        @isset($edit)
+            @if (isset($data->system_reserve) ? !$data->system_reserve : true)
+                <a href="{{ route($edit, $data) }}" class="edit-icon" title="Edit Data">
+                    <i data-feather="edit"></i>
+                @else
+                    <a href="javascript:void(0)" class="lock-icon" title="Data ini di proteksi sistem, tidak dapat di edit">
+                        <i data-feather="lock"></i>
+                    </a>
+            @endif
+        @endisset
+        
 
         @isset($scan)
             <a href="{{ route($scan, $data) }}" class="star-icon">

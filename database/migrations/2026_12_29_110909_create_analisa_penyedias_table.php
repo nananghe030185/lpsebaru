@@ -18,6 +18,7 @@ return new class extends Migration
             $table->double('harga_penawaran')->default(0);
             $table->double('persentase')->default(0);
             $table->string('keterangan')->nullable();
+            $table->boolean('pemenang')->default(false);
             $table->timestamps();
         });
     }

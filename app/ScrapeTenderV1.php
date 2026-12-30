@@ -68,7 +68,7 @@ class ScrapeTenderV1
                         'Dnt' => '1',
                         'Pragma' => 'no-cache',
                         'Priority' => 'u=1, i',
-                        'Referer' => $lpse->link,
+                        'Referer' => $lpse->link. '/lelang?kategoriId=&tahun=2026&instansiId=&rekanan=&kontrak_status=&kontrak_tipe=',
                         'Sec-Ch-Ua' => '"Not:A;Brand";v="8", "Chromium";v="138", "Google Chrome";v="138"',
                         'Sec-Ch-Ua-Mobile' => '?0',
                         'Sec-Ch-Ua-Platform' => '"Windows"',
@@ -90,7 +90,7 @@ class ScrapeTenderV1
                         $cookiejar->setCookie($ck);
                     }
 
-                    $respon = $client->withHeaders($headers)->asForm()->withoutVerifying()->post('/dt/lelang?tahun=' . $tahun, $this->setparams($token));
+                    $respon = $client->withHeaders($headers)->asForm()->withoutVerifying()->post('/dt/lelang?rekanan=&tahun=' . $tahun .'&instansiId=', $this->setparams($token));
                     if(is_array($respon->json())){
                         $this->save($respon->json(), $lpse);
                     }
@@ -122,7 +122,7 @@ class ScrapeTenderV1
                             250
                         ),
                         
-                        'tahap_tender' => Str::replace(' [...]','',$data[3]),
+                        'tahap_tender' => $this->sortTahapTender($data[3]),
                         'hps' => static::nominal($data[4]),
                         'metode_pengadaan' => $data[5],
                         'metode_pemilihan' => $data[6],
@@ -243,7 +243,6 @@ class ScrapeTenderV1
             // $params['_']= time();
             // $params['tahun']= Carbon::now()->format('Y');
 
-            // dd($params);
             return $params;
     }
 
@@ -523,5 +522,110 @@ class ScrapeTenderV1
     protected function normalizeText(string $text): string
     {
         return trim(preg_replace('/\s+/u', ' ', html_entity_decode($text, ENT_QUOTES | ENT_HTML5, 'UTF-8')));
+    }
+
+    protected function sortTahapTender(string $data)
+    {
+        $result = '';
+        $data = Str::replace(' [...]','',$data);
+        switch ($data) {
+            case 'Pengumuman Prakualifikasi':
+				$result = '1.Pengumuman Prakualifikasi';
+				break;
+			case 'Download Dokumen Kualifikasi':
+				$result = '2.Download Dokumen Kualifikasi';
+				break;
+			case 'Penjelasan Dokumen Prakualifikasi':
+				$result = '3.Penjelasan Dokumen Prakualifikasi';
+				break;
+			case 'Kirim Persyaratan Kualifikasi':
+				$result = '4.Kirim Persyaratan Kualifikasi';
+				break;
+			case 'Evaluasi Dokumen Kualifikasi':
+				$result = '5.Evaluasi Dokumen Kualifikasi';
+				break;
+			case 'Pembuktian Kualifikasi':
+				$result = '6.Pembuktian Kualifikasi';
+				break;
+			case 'Penetapan Hasil Kualifikasi':
+				$result = '7.Penetapan Hasil Kualifikasi';
+				break;
+			case 'Pengumuman Hasil Prakualifikasi':
+				$result = '8.Pengumuman Hasil Prakualifikasi';
+				break;
+			case 'Masa Sanggah Prakualifikasi':
+				$result = '9.Masa Sanggah Prakualifikasi';
+				break;
+			case 'Download Dokumen Pemilihan':
+				$result = 'a.Download Dokumen Pemilihan';
+				break;
+			case 'Pemberian Penjelasan':
+				$result = 'b.Pemberian Penjelasan';
+				break;
+			case 'Upload Dokumen Penawaran':
+				$result = 'c.Upload Dokumen Penawaran';
+				break;
+			case 'Pembukaan dan Evaluasi Penawaran File I: Administrasi dan Teknis':
+				$result = 'd.Pembukaan dan Evaluasi Penawaran File I: Administrasi dan Teknis';
+				break;
+			case 'Pengumuman Hasil Evaluasi Administrasi dan Teknis':
+				$result = 'e.Pengumuman Hasil Evaluasi Administrasi dan Teknis';
+				break;
+			case 'Pembukaan dan Evaluasi Penawaran File II: Harga':
+				$result = 'f.Pembukaan dan Evaluasi Penawaran File II: Harga';
+				break;
+			case 'Penetapan Pemenang':
+				$result = 'g.Penetapan Pemenang';
+				break;
+			case 'Pengumuman Pemenang':
+				$result = 'h.Pengumuman Pemenang';
+				break;
+			case 'Masa Sanggah':
+				$result = 'i.Masa Sanggah';
+				break;
+			case 'Klarifikasi dan Negosiasi Teknis dan Biaya':
+				$result = 'j.Klarifikasi dan Negosiasi Teknis dan Biaya';
+				break;
+			case 'Surat Penunjukan Penyedia Barang/Jasa':
+				$result = 'k.Surat Penunjukan Penyedia Barang/Jasa';
+				break;
+			case 'Penandatanganan Kontrak':
+				$result = 'l.Penandatanganan Kontrak';
+				break;
+			case 'Evaluasi Administrasi, Kualifikasi, Teknis, dan Harga':
+				$result = 'm.Evaluasi Administrasi, Kualifikasi, Teknis, dan Harga';
+				break;
+			case 'Pembukaan dan Evaluasi Penawaran File I: Administrasi, Dokumen Kualifikasi, dan Teknis':
+				$result = 'n.Pembukaan dan Evaluasi Penawaran File I: Administrasi, Dokumen Kualifikasi, dan Teknis';
+				break;
+			case 'Pembukaan Dokumen Penawaran':
+				$result = 'o.Pembukaan Dokumen Penawaran';
+				break;
+			case 'Pengumuman Pascakualifikasi':
+				$result = 'p.Pengumuman Pascakualifikasi';
+				break;
+			case 'Seleksi Batal':
+				$result = 'q.Seleksi Batal';
+				break;
+			case 'Seleksi Gagal':
+				$result = 'r.Seleksi Gagal';
+				break;
+			case 'Tender Batal':
+				$result = 's.Tender Batal';
+				break;
+			case 'Tender Gagal':
+				$result = 't.Tender Gagal';
+				break;
+			case 'Tender Sudah Selesai':
+				$result = 'u.Tender Sudah Selesai';
+				break;
+			case 'Tidak Ada Jadwal':
+				$result = 'v.Tidak Ada Jadwal';
+				break;
+            default:
+                $result = $data;
+                break;
+        }
+        return $result;
     }
 }

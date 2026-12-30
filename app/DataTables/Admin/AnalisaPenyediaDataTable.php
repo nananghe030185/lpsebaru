@@ -33,7 +33,7 @@ class AnalisaPenyediaDataTable extends DataTable
             })
             ->editColumn('action', function ($row) {
                 return view('admin.inc.action', [
-                    'edit'   => 'admin.analisa-penyedia.edit',
+                    // 'edit'   => 'admin.analisa-penyedia.edit',
                     'delete' => 'admin.analisa-penyedia.destroy',
                     'data'   => $row
                 ]);
@@ -51,9 +51,12 @@ class AnalisaPenyediaDataTable extends DataTable
                 return number_format($row->harga_penawaran);
             })
             ->editColumn('persentase',function ($row) {
-                return round($row->persentase,3) * 100;
+                return round($row->persentase * 100, 2);
             })
-            ->rawColumns(['tender.nama_paket'])
+            ->editColumn('pemenang',function ($row) {
+                return $row->pemenang ? '<i data-feather="star" class="text-warning"></i>' : '';
+            })
+            ->rawColumns(['pemenang','tender.nama_paket','checkbox'])
             ->setRowId('id');
     }
 
@@ -188,7 +191,12 @@ class AnalisaPenyediaDataTable extends DataTable
             Column::make('harga_penawaran')
                 ->title('Harga Penawaran'),
             Column::make('persentase')
-                ->title('(%)'),
+                ->title('(%)')
+                ->width(60),
+            Column::make('pemenang')
+                ->title('Pemenang')
+                ->width(60)
+                ->addClass('text-center'),
             Column::computed('action')
                   ->exportable(false)
                   ->printable(false)

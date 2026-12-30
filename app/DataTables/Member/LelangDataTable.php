@@ -31,9 +31,6 @@ class LelangDataTable extends DataTable
             ->addColumn('checkbox', function ($row) {
                 return '<div class="form-check"><input type="checkbox" class="form-check-input checkbox-primary row-checkbox" value="' . $row->id . '"></div>';
             })
-            ->editColumn('updated_at', function (Lelang $lelang) {
-                return TableHelper::tanggal($lelang->updated_at);
-            })
             ->editColumn('action', function ($row) {
                 return view('admin.inc.action', [
                     'fokusLelang'  => 'app.lelang-sirup.fokus',
@@ -175,10 +172,6 @@ class LelangDataTable extends DataTable
                 ->printable(false)
                 ->width(10)
                 ->addClass('text-center'),
-            Column::make('updated_at')
-                ->title('Tanggal Diperbarui')
-                ->searchable(true)
-                ->orderable(true),
             Column::make('kode_rup')
                 ->title('Kode RUP')
                 ->searchable(true)

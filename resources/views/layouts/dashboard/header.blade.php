@@ -50,47 +50,30 @@
                                 <svg>
                                     <use href="{{ asset('assets/svg/icon-sprite.svg#notification') }}"></use>
                                 </svg>
-                                <span class="badge rounded-pill badge-success">4 </span>
+                                <span class="badge rounded-pill badge-success">{{ auth()->user()->unreadNotifications()->count() }} </span>
                             </div>
-                            <div class="onhover-show-div notification-dropdown">
-                                <h6 class="f-18 mb-0 dropdown-title">Notifications </h6>
-                                <ul>
-                                    <li class="b-l-primary border-4 toast default-show-toast align-items-center text-light border-0 fade show" aria-live="assertive" aria-atomic="true" data-bs-autohide="false">
-                                        <div class="d-flex justify-content-between">
-                                            <div class="toast-body">
-                                                <p>Delivery processing</p>
-                                            </div>
-                                            <button class="btn-close btn-close-white me-2 m-auto" type="button" data-bs-dismiss="toast" aria-label="Close"></button>
-                                        </div>
-                                    </li>
-                                    <li class="b-l-success border-4 toast default-show-toast align-items-center text-light border-0 fade show"
-                                        aria-live="assertive" aria-atomic="true" data-bs-autohide="false">
-                                        <div class="d-flex justify-content-between">
-                                            <div class="toast-body">
-                                                <p>Order Complete</p>
-                                            </div><button class="btn-close btn-close-white me-2 m-auto" type="button"
-                                                data-bs-dismiss="toast" aria-label="Close"></button>
-                                        </div>
-                                    </li>
-                                    <li class="b-l-secondary border-4 toast default-show-toast align-items-center text-light border-0 fade show"
-                                        aria-live="assertive" aria-atomic="true" data-bs-autohide="false">
-                                        <div class="d-flex justify-content-between">
-                                            <div class="toast-body">
-                                                <p>Tickets Generated</p>
-                                            </div>
-                                            <button class="btn-close btn-close-white me-2 m-auto" type="button" data-bs-dismiss="toast" aria-label="Close"></button>
-                                        </div>
-                                    </li>
-                                    <li class="b-l-warning border-4 toast default-show-toast align-items-center text-light border-0 fade show" aria-live="assertive" aria-atomic="true" data-bs-autohide="false">
-                                        <div class="d-flex justify-content-between">
-                                            <div class="toast-body">
-                                                <p>Delivery Complete</p>
-                                            </div>
-                                            <button class="btn-close btn-close-white me-2 m-auto" type="button" data-bs-dismiss="toast" aria-label="Close"></button>
-                                        </div>
-                                    </li>
-                                </ul>
-                            </div>
+                            @if(auth()->user()->unreadNotifications()->count())
+                                <div class="onhover-show-div notification-dropdown">
+                                    <h6 class="f-18 mb-0 dropdown-title">Notifications </h6>
+                                    <ul>
+                                        @foreach (auth()->user()->unreadNotifications as $notif)
+                                            <li class="b-l-primary border-4 toast default-show-toast align-items-center text-light border-0 fade show" aria-live="assertive" aria-atomic="true" data-bs-autohide="false">
+                                                <div class="d-flex justify-content-between">
+                                                    <div class="toast-body">
+                                                        <p>
+                                                            {!! $notif->data['message'] !!}
+                                                        </p>
+                                                    </div>
+                                                    <button class="btn-close btn-close-white me-2 m-auto" type="button" data-bs-dismiss="toast" aria-label="Close"></button>
+                                                </div>
+                                            </li>
+                                        @endforeach
+                                    </ul>
+                                    <div class="text-center mb-1">
+                                        <a href="{{  route('app.user.notification') }}" class="btn btn-success">Tandai telah dibaca</a>
+                                    </div>
+                                </div>
+                            @endif
                         </li>
                         <li class="profile-nav onhover-dropdown pe-0 py-0">
                             @php

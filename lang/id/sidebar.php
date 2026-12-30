@@ -19,6 +19,7 @@ return [
     'email' => 'Email',
     'whatsapp' => 'Whatsapp',
     'telegram' => 'Telegram',
+    'notification' => 'Notifikasi',
     'user' => 'Pengguna',
     'usergroup' => 'Grup Pengguna',
     'role' => 'Peran',

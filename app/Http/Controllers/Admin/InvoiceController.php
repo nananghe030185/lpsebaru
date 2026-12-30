@@ -11,6 +11,7 @@ use App\Models\Keuangan;
 use App\Models\Komisi;
 use App\Models\Kupon;
 use App\Models\User;
+use App\Notifications\UserNotification;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Midtrans\Config;
@@ -188,6 +189,7 @@ class InvoiceController extends Controller
         try{
             // Cek status transaksi
             $invoice = Invoice::where('nomer', $request->input('order_id'))->first();
+            $userhelper = new UserHelper($invoice->user);
 
             if (!$invoice) {
                 return response()->json(['message' => 'Transaction not found'], 404);
@@ -198,7 +200,7 @@ class InvoiceController extends Controller
                 $invoice->tanggal_bayar = now(); // Set tanggal bayar
 
                 // tambah masa berlaku akun
-                $userhelper = new UserHelper($invoice->user);
+                
                 $userhelper->tambahMasaBerlaku($invoice->durasi);
                 $userhelper->updateGroupId($invoice->membership);
                 // buat input di laporan
@@ -226,15 +228,20 @@ class InvoiceController extends Controller
                 $upline->update(['komisi' => $komisi + ($invoice->total * AppHelper::getPersenKomisi() / 100)]);
 
                 // Kirim notifikasi jika diperlukan
-                // $userhelper->user->notify(new InvoiceNotification($invoice));
+                $userhelper->user->notify(new UserNotification('Pembayaran Invoice ' . $invoice->nomer . ' untuk Perpanjangan Masa Aktif Akun telah diterima, masa berlaku akun anda sudah diperpanjang'));
 
             } elseif ($request->transaction_status == 'cancel' || $request->transaction_status == 'expire') {
                 $invoice->status = 'failed'; // Status pembayaran gagal atau kadaluarsa
                 $invoice->keterangan = 'Pembayaran gagal atau kadaluarsa';
+                
+                $userhelper->user->notify(new UserNotification('Invoice ' . $invoice->nomer .' Pembayaran gagal atau kadaluarsa'));
+
             } elseif ($request->transaction_status == 'pending') {
                 $invoice->status = 'pending'; // Status menunggu pembayaran
                 $invoice->tanggal_terbit = request()->input('transaction_time', now());
                 $invoice->keterangan = 'Silahkan lakukan pembayaran max 1x24 jam';
+
+                $userhelper->user->notify(new UserNotification('Silahkan lakukan pembayaran max 1x24 jam Invoice ' . $invoice->nomer .' max 1x24 jam'));
             }
 
             $invoice->save();

@@ -48,6 +48,7 @@ Route::middleware(['auth','admin'])->group(function () {
     Route::get('/admin/broadcast/member', [BroadcastController::class, 'member'])->name('admin.broadcast.member');
     Route::get('/admin/broadcast/whatsapp', [BroadcastController::class, 'whatsapp'])->name('admin.broadcast.whatsapp');
     Route::get('/admin/broadcast/telegram', [BroadcastController::class, 'telegram'])->name('admin.broadcast.telegram');
+    Route::get('/admin/broadcast/notification', [BroadcastController::class, 'notification'])->name('admin.broadcast.notification');
     // broadcast telegram
     Route::post('/admin/broadcast/telegram/single', [BroadcastController::class, 'telegramsingle'])->name('admin.broadcast.telegram.single');
     Route::post('/admin/broadcast/telegram/member', [BroadcastController::class, 'telegrammember'])->name('admin.broadcast.telegram.member');
@@ -63,7 +64,11 @@ Route::middleware(['auth','admin'])->group(function () {
     Route::post('/admin/broadcast/email/member', [BroadcastController::class, 'emailmember'])->name('admin.broadcast.email.member');
     Route::post('/admin/broadcast/email/nonmember', [BroadcastController::class, 'emailnonmember'])->name('admin.broadcast.email.nonmember');
     Route::post('/admin/broadcast/email/semua', [BroadcastController::class, 'emailsemua'])->name('admin.broadcast.email.semua');
-
+    // broadcast email
+    Route::post('/admin/broadcast/notification/single', [BroadcastController::class, 'notifsingle'])->name('admin.broadcast.notification.single');
+    Route::post('/admin/broadcast/notification/member', [BroadcastController::class, 'notifmember'])->name('admin.broadcast.notification.member');
+    Route::post('/admin/broadcast/notification/nonmember', [BroadcastController::class, 'notifnonmember'])->name('admin.broadcast.notification.nonmember');
+    Route::post('/admin/broadcast/notification/semua', [BroadcastController::class, 'notifsemua'])->name('admin.broadcast.notification.semua');
 
     // inbox
     Route::post('/admin/inout/inbox/bulk-delete', [InboxController::class, 'bulkDelete'])->name('admin.inout.inbox.bulk-delete');

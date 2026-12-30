@@ -19,6 +19,7 @@ return [
     'email' => 'Email',
     'whatsapp' => 'Whatsapp',
     'telegram' => 'Telegram',
+    'notification' => 'Notification',
     'user' => 'User',
     'usergroup' => 'User Group',
     'role' => 'Role',

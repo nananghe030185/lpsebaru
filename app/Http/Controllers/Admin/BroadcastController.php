@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\BroadcastModel;
 use App\Models\Outbox;
 use App\Models\User;
+use App\Notifications\UserNotification;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Collection;
@@ -112,6 +113,18 @@ class BroadcastController extends Controller
         $semua = User::count();
         $users = User::whereNotNull('telegram')->get();
         return view('admin.broadcast.telegram', compact('member', 'nonmember', 'semua', 'users'));
+    }
+
+    /**
+     * Display the Telegram broadcast view.
+     */
+    public function notification()
+    {
+        $member = User::whereIn('group_id', [3,4,5,6,7])->count();
+        $nonmember = User::whereIn('group_id', [2])->count();
+        $semua = User::count();
+        $users = User::whereNotNull('telegram')->get();
+        return view('admin.broadcast.notification', compact('member', 'nonmember', 'semua', 'users'));
     }
 
     /**
@@ -342,7 +355,76 @@ class BroadcastController extends Controller
         return redirect()->back();
     }
 
+    /**
+     * Send a single email message to a user.
+     */
+    public function notifsingle(Request $request)
+    {
+        $users = User::whereIn('id', [$request->user_id])->get();
 
+        $this->sendMessageNotification($request, $users, 'Pesan notif berhasil dikirim');
+
+        return redirect()->back();
+    }
+
+    /**
+     * Send broadcast notif to members.
+     */
+    public function notifmember(Request $request)
+    {
+        $users = User::whereIn('group_id', [3,4,5,6,7])->whereNotNull('notif')->get();
+        //
+
+        $this->sendMessageNotification($request, $users, 'Pesan notif berhasil dikirim');
+
+        return redirect()->back();
+    }
+
+    /**
+     * Send broadcast email to non-members.
+     */
+    public function notifnonmember(Request $request)
+    {
+        $users = User::whereIn('group_id', [2])->whereNotNull('notif')->get();
+        //
+
+        $this->sendMessageNotification($request, $users, 'Pesan notif berhasil dikirim');
+
+        return redirect()->back();
+    }
+
+    /**
+     * Send broadcast email to all users.
+     */
+    public function notifsemua(Request $request)
+    {
+        $users = User::all();
+
+        $this->sendMessageNotification($request, $users, 'Pesan notif berhasil dikirim');
+
+        return redirect()->back();
+    }
+
+
+    /**
+     * Send Telegram messages to a collection of users.
+     */
+    public function sendMessageNotification(Request $request, Collection $users,string $toastmessage)
+    {
+        $request->validate([
+            'message' => 'required|string',
+        ]);
+        foreach ($users as $key => $user) {
+            $message = $request->message;
+            $message = Str::replace('{name}', $user->name, $message);
+            $message = Str::replace('{masaberlaku}', $user->masa_berlaku, $message);
+            $user->notify(new UserNotification($message));
+        }
+
+        Alert::toast($toastmessage)->success()->flash();
+
+    }
+    
     /**
      * Send email messages to a collection of users.
      */

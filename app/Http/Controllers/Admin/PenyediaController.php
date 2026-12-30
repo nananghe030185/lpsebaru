@@ -23,7 +23,7 @@ class PenyediaController extends Controller
      */
     public function create()
     {
-        //
+        return view('admin.penyedia.create');
     }
 
     /**
@@ -31,7 +31,28 @@ class PenyediaController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        $request->validate([
+            'nama_perusahaan' => 'required',
+            'jumlah_pekerjaan' => 'numeric',
+            'email' => 'email',
+            'telepon' => 'numeric',
+            'handphone' => 'numeric|starts_with:62'
+        ]);
+
+        Penyedia::create([
+            'nama_perusahaan'=> $request->nama_perusahaan,
+            'alamat'=> $request->alamat,
+            'npwp'=> $request->npwp,
+            'website'=> $request->website,
+            'email'=> $request->email,
+            'telepon'=> $request->telepon,
+            'handphone'=> $request->handphone,
+            'jumlah_pekerjaan'=> $request->jumlah_pekerjaan,
+        ]);
+
+        Alert::toast('Data telah berhasil disimpan')->success()->flash();
+        return redirect()->route('admin.penyedia.index');
+
     }
 
     /**
@@ -45,17 +66,38 @@ class PenyediaController extends Controller
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(Penyedia $penyedia)
+    public function edit(Penyedia $penyedium)
     {
-        //
+        return view('admin.penyedia.edit', compact('penyedium'));
     }
 
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, Penyedia $penyedia)
+    public function update(Request $request, Penyedia $penyedium)
     {
-        //
+        $request->validate([
+            'nama_perusahaan' => 'required',
+            'jumlah_pekerjaan' => 'numeric',
+            'email' => 'email',
+            'telepon' => 'numeric',
+            'handphone' => 'numeric|starts_with:62'
+        ]);
+
+        $penyedium->update([
+            'nama_perusahaan'=> $request->nama_perusahaan,
+            'alamat'=> $request->alamat,
+            'npwp'=> $request->npwp,
+            'website'=> $request->website,
+            'email'=> $request->email,
+            'telepon'=> $request->telepon,
+            'handphone'=> $request->handphone,
+            'jumlah_pekerjaan'=> $request->jumlah_pekerjaan,
+        ]);
+
+        Alert::toast('Data telah berhasil diupdate')->success()->flash();
+        return redirect()->route('admin.penyedia.index');
+
     }
 
     /**

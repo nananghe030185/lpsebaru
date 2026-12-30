@@ -32,7 +32,7 @@ class TenderDataTable extends DataTable
                 return view('admin.inc.action', [
                     'fokusTender'  => 'admin.tender-lpse.fokus',
                     'edit' => 'admin.tender-lpse.edit',
-                    'download' => $row->detail !== null ? $row->lpse->link . '/' . $row->detail->uraian_singkat_pekerjaan : '#',
+                    'download' => $row->detail !== null ? $row->lpse->link . '/dl/' . $row->detail->uraian_singkat_pekerjaan : '#',
                     'data'   => $row,
                     'isFokusTender' => Helpers::isUserFokusTender($row)
                 ]);
@@ -55,10 +55,30 @@ class TenderDataTable extends DataTable
             ->editColumn('tahap_tender', function (Tender $tender) {
 
                 $anchor = '';
-                if($tender->tahap_tender == 'Tender Sudah Selesai'){
-                    $anchor = '<span class="badge badge-light-danger p-2">' . $tender->tahap_tender . '</span>';
-                }else{
-                    $anchor = '<span class="badge badge-light-success p-2">' . $tender->tahap_tender . '</span>';
+                switch ($tender->tahap_tender) {
+                    case 'q.Seleksi Batal':
+                    case 'r.Seleksi Gagal':
+                    case 's.Tender Batal':
+                    case 't.Tender Gagal':
+                    case 'u. Tender Sudah Selesai':
+                    case 'v.Tidak Ada Jadwal':
+                        $anchor = '<span class="badge badge-light-danger p-2">' . $tender->tahap_tender . '</span>';
+                        break;
+                    case 'g.Penetapan Pemenang':
+                    case 'h.Pengumuman Pemenang':
+                    case 'i.Masa Sanggah':
+                    case 'j.Klarifikasi dan Negosiasi Teknis dan Biaya':
+                    case 'k.Surat Penunjukan Penyedia Barang/Jasa':
+                    case 'l.Penandatanganan Kontrak':
+                    case 'm.Evaluasi Administrasi, Kualifikasi, Teknis, dan Harga':
+                    case 'n.Pembukaan dan Evaluasi Penawaran File I: Administrasi, Dokumen Kualifikasi, dan Teknis':
+                    case 'o.Pembukaan Dokumen Penawarann':
+                    case 'p.Pengumuman Pascakualifikasi':
+                        $anchor = '<span class="badge badge-light-warning p-2">' . $tender->tahap_tender . '</span>';
+                        break;
+                    default:
+                        $anchor = '<span class="badge badge-light-success p-2">' . $tender->tahap_tender . '</span>';
+                        break;
                 }
                 return Helpers::link(route('redirect.tender.tahapan', [
                     $tender->slug
@@ -75,7 +95,7 @@ class TenderDataTable extends DataTable
      */
     public function query(Tender $model): QueryBuilder
     {
-        return $model->newQuery();
+        return $model->newQuery()->orderBy('tahap_tender');
     }
 
     /**
@@ -171,37 +191,37 @@ class TenderDataTable extends DataTable
                                     .draw();
                             });
                         // Get unique values and append as options
-                        select.append("<option value=\"Pengumuman Prakualifikasi\">Pengumuman Prakualifikasi</option>");
-                        select.append("<option value=\"Download Dokumen Kualifikasi\">Download Dokumen Kualifikasi</option>");
-                        select.append("<option value=\"Penjelasan Dokumen Prakualifikasi\">Penjelasan Dokumen Prakualifikasi</option>");
-                        select.append("<option value=\"Kirim Persyaratan Kualifikasi\">Kirim Persyaratan Kualifikasi</option>");
-                        select.append("<option value=\"Evaluasi Dokumen Kualifikasi\">Evaluasi Dokumen Kualifikasi</option>");
-                        select.append("<option value=\"Pembuktian Kualifikasi\">Pembuktian Kualifikasi</option>");
-                        select.append("<option value=\"Penetapan Hasil Kualifikasi\">Penetapan Hasil Kualifikasi</option>");
-                        select.append("<option value=\"Pengumuman Hasil Prakualifikasi\">Pengumuman Hasil Prakualifikasi</option>");
-                        select.append("<option value=\"Masa Sanggah Prakualifikasi\">Masa Sanggah Prakualifikasi</option>");
-                        select.append("<option value=\"Download Dokumen Pemilihan\">Download Dokumen Pemilihan</option>");
-                        select.append("<option value=\"Pemberian Penjelasan\">Pemberian Penjelasan</option>");
-                        select.append("<option value=\"Upload Dokumen Penawaran\">Upload Dokumen Penawaran</option>");
-                        select.append("<option value=\"Pembukaan dan Evaluasi Penawaran File I: Administrasi dan Teknis\">Pembukaan dan Evaluasi Penawaran File I: Administrasi dan Teknis </option>");
-                        select.append("<option value=\"Pengumuman Hasil Evaluasi Administrasi dan Teknis\">Pengumuman Hasil Evaluasi Administrasi dan Teknis</option>");
-                        select.append("<option value=\"Pembukaan dan Evaluasi Penawaran File II: Harga\">Pembukaan dan Evaluasi Penawaran File II: Harga</option>");
-                        select.append("<option value=\"Penetapan Pemenang\">Penetapan Pemenang</option>");
-                        select.append("<option value=\"Pengumuman Pemenang\">Pengumuman Pemenang</option>");
-                        select.append("<option value=\"Masa Sanggah\">Masa Sanggah</option>");
-                        select.append("<option value=\"Klarifikasi dan Negosiasi Teknis dan Biaya\">Klarifikasi dan Negosiasi Teknis dan Biaya</option>");
-                        select.append("<option value=\"Surat Penunjukan Penyedia Barang/Jasa\">Surat Penunjukan Penyedia Barang/Jasa</option>");
-                        select.append("<option value=\"Penandatanganan Kontrak\">Penandatanganan Kontrak</option>");
-                        select.append("<option value=\"Evaluasi Administrasi, Kualifikasi, Teknis, dan Harga\">Evaluasi Administrasi, Kualifikasi, Teknis, dan Harga</option>");
-                        select.append("<option value=\"Pembukaan dan Evaluasi Penawaran File I: Administrasi, Dokumen Kualifikasi, dan Teknis\">Pembukaan dan Evaluasi Penawaran File I: Administrasi, Dokumen Kualifikasi, dan Teknis</option>");
-                        select.append("<option value=\"Pembukaan Dokumen Penawaran\">Pembukaan Dokumen Penawaran</option>");
-                        select.append("<option value=\"Pengumuman Pascakualifikasi\">Pengumuman Pascakualifikasi</option>");
-                        select.append("<option value=\"Seleksi Batal\">Seleksi Batal</option>");
-                        select.append("<option value=\"Seleksi Gagal\">Seleksi Gagal</option>");
-                        select.append("<option value=\"Tender Batal\">Tender Batal</option>");
-                        select.append("<option value=\"Tender Gagal\">Tender Gagal</option>");
-                        select.append("<option value=\"Tender Sudah Selesai\">Tender Sudah Selesai</option>");
-                        select.append("<option value=\"Tidak Ada Jadwal\">Tidak Ada Jadwal</option>");
+                        select.append("<option value=\"1.Pengumuman Prakualifikasi\">Pengumuman Prakualifikasi</option>");
+                        select.append("<option value=\"2.Download Dokumen Kualifikasi\">Download Dokumen Kualifikasi</option>");
+                        select.append("<option value=\"3.Penjelasan Dokumen Prakualifikasi\">Penjelasan Dokumen Prakualifikasi</option>");
+                        select.append("<option value=\"4.Kirim Persyaratan Kualifikasi\">Kirim Persyaratan Kualifikasi</option>");
+                        select.append("<option value=\"5.Evaluasi Dokumen Kualifikasi\">Evaluasi Dokumen Kualifikasi</option>");
+                        select.append("<option value=\"6.Pembuktian Kualifikasi\">Pembuktian Kualifikasi</option>");
+                        select.append("<option value=\"7.Penetapan Hasil Kualifikasi\">Penetapan Hasil Kualifikasi</option>");
+                        select.append("<option value=\"8.Pengumuman Hasil Prakualifikasi\">Pengumuman Hasil Prakualifikasi</option>");
+                        select.append("<option value=\"9.Masa Sanggah Prakualifikasi\">Masa Sanggah Prakualifikasi</option>");
+                        select.append("<option value=\"a.Download Dokumen Pemilihan\">Download Dokumen Pemilihan</option>");
+                        select.append("<option value=\"b.Pemberian Penjelasan\">Pemberian Penjelasan</option>");
+                        select.append("<option value=\"c.Upload Dokumen Penawaran\">Upload Dokumen Penawaran</option>");
+                        select.append("<option value=\"d.Pembukaan dan Evaluasi Penawaran File I: Administrasi dan Teknis\">Pembukaan dan Evaluasi Penawaran File I: Administrasi dan Teknis </option>");
+                        select.append("<option value=\"e.Pengumuman Hasil Evaluasi Administrasi dan Teknis\">Pengumuman Hasil Evaluasi Administrasi dan Teknis</option>");
+                        select.append("<option value=\"f.Pembukaan dan Evaluasi Penawaran File II: Harga\">Pembukaan dan Evaluasi Penawaran File II: Harga</option>");
+                        select.append("<option value=\"g.Penetapan Pemenang\">Penetapan Pemenang</option>");
+                        select.append("<option value=\"h.Pengumuman Pemenang\">Pengumuman Pemenang</option>");
+                        select.append("<option value=\"i.Masa Sanggah\">Masa Sanggah</option>");
+                        select.append("<option value=\"j.Klarifikasi dan Negosiasi Teknis dan Biaya\">Klarifikasi dan Negosiasi Teknis dan Biaya</option>");
+                        select.append("<option value=\"k.Surat Penunjukan Penyedia Barang/Jasa\">Surat Penunjukan Penyedia Barang/Jasa</option>");
+                        select.append("<option value=\"l.Penandatanganan Kontrak\">Penandatanganan Kontrak</option>");
+                        select.append("<option value=\"m.Evaluasi Administrasi, Kualifikasi, Teknis, dan Harga\">Evaluasi Administrasi, Kualifikasi, Teknis, dan Harga</option>");
+                        select.append("<option value=\"n.Pembukaan dan Evaluasi Penawaran File I: Administrasi, Dokumen Kualifikasi, dan Teknis\">Pembukaan dan Evaluasi Penawaran File I: Administrasi, Dokumen Kualifikasi, dan Teknis</option>");
+                        select.append("<option value=\"o.Pembukaan Dokumen Penawaran\">Pembukaan Dokumen Penawaran</option>");
+                        select.append("<option value=\"p.Pengumuman Pascakualifikasi\">Pengumuman Pascakualifikasi</option>");
+                        select.append("<option value=\"q.Seleksi Batal\">Seleksi Batal</option>");
+                        select.append("<option value=\"r.Seleksi Gagal\">Seleksi Gagal</option>");
+                        select.append("<option value=\"s.Tender Batal\">Tender Batal</option>");
+                        select.append("<option value=\"t.Tender Gagal\">Tender Gagal</option>");
+                        select.append("<option value=\"u.Tender Sudah Selesai\">Tender Sudah Selesai</option>");
+                        select.append("<option value=\"v.Tidak Ada Jadwal\">Tidak Ada Jadwal</option>");
 
                         // Filter by LPSE
                         var lpse = api.column("lpse.nama_lpse:name").index();
@@ -834,9 +854,6 @@ class TenderDataTable extends DataTable
                 ->printable(false)
                 ->width(10)
                 ->addClass('text-center'),
-            // Column::make('updated_at')
-            //       ->title('Tanggal Diperbarui')
-            //       ->orderable(true),
             Column::make('tender_id')
                   ->title('Kode Tender')
                   ->searchable(true)

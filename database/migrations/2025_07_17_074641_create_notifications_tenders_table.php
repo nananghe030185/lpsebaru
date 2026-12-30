@@ -11,7 +11,7 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('notifications', function (Blueprint $table) {
+        Schema::create('notifications_tenders', function (Blueprint $table) {
             $table->id();
             $table->string('channel');
             $table->integer('user_id');

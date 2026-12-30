@@ -6,17 +6,20 @@ use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Notifications\Messages\MailMessage;
 use Illuminate\Notifications\Notification;
+use Illuminate\Support\Str;
 
 class UserNotification extends Notification
 {
     use Queueable;
 
+    protected $data;
     /**
      * Create a new notification instance.
      */
-    public function __construct()
+    public function __construct($data)
     {
         //
+        $this->data = $data;
     }
 
     /**
@@ -26,7 +29,7 @@ class UserNotification extends Notification
      */
     public function via(object $notifiable): array
     {
-        return ['mail'];
+        return ['database'];
     }
 
     /**
@@ -49,6 +52,8 @@ class UserNotification extends Notification
     {
         return [
             //
+            'title' => 'Pesan Notifikasi',
+            'message' => $this->data
         ];
     }
 }

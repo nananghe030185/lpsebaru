@@ -1,4 +1,4 @@
-@props(['name' => null, 'value' => null, 'required' => false])
+@props(['name' => '', 'value' => null, 'required' => false])
 
 <div class="mt-3">
     <label for="{{ $name }}">{{ $slot }} @if ($required) <span class="text-danger">*</span> @endif</label>

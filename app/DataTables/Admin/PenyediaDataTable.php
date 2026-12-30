@@ -112,8 +112,8 @@ class PenyediaDataTable extends DataTable
             Column::make('website')
                 ->title('Website')
                 ->searchable(),
-            Column::make('bidang')
-                ->title('Bidang Usaha'),
+            // Column::make('bidang')
+            //     ->title('Bidang Usaha'),
             Column::make('jumlah_pekerjaan')
                 ->title('Jumlah Pekerjaan')
                 ->width(10),

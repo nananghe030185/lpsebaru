@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\DataTables\Admin\TenderDataTable;
 use App\Http\Controllers\Controller;
+use App\Models\AnalisaPenyedia;
 use App\Models\Fokus;
 use App\Models\Tender;
 use Illuminate\Http\Request;
@@ -95,6 +96,10 @@ class TenderController extends Controller
 
         // Delete related Fokus records
         Fokus::whereIn('tender_id', $ids)->delete();
+
+        // delete related analisa penyedia
+        AnalisaPenyedia::whereIn('tender_id', $ids)->delete();
+        
         return response()->json(['message' => 'Selected rows deleted successfully.']);
     }
 

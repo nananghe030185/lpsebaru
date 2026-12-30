@@ -27,14 +27,11 @@ class TenderKataKunciDataTable extends DataTable
             ->addColumn('checkbox', function ($row) {
                 return '<div class="form-check"><input type="checkbox" class="form-check-input checkbox-primary row-checkbox" value="' . $row->id . '"></div>';
             })
-            ->editColumn('updated_at', function ($row) {
-                return TableHelper::tanggal($row->updated_at);
-            })
             ->editColumn('action', function ($row) {
                 return view('admin.inc.action', [
                     // 'fokusKataKunci'  => 'app.tender-kata-kunci.fokus',
                     'delete' => 'app.tender-kata-kunci.destroy',
-                    'download' => $row->tender->detail !== null ? $row->tender->lpse->link . '/' . $row->tender->detail->uraian_singkat_pekerjaan : '#',
+                    'download' => $row->tender->detail !== null ? $row->tender->lpse->link . '/dl/' . $row->tender->detail->uraian_singkat_pekerjaan : '#',
                     'data'   => $row,
                     'isFokusKataKunci' => Helpers::isUserFokusKataKunci($row),
                 ]);
@@ -257,6 +254,7 @@ class TenderKataKunciDataTable extends DataTable
             // Column::make('idt')->name('tender_keywords.id'),
             Column::make('id')
                 ->name('tender_keywords.id')
+                ->exportable(false)
                 ->hidden(),
             Column::computed('checkbox')
                 ->exportable(false)
@@ -264,10 +262,6 @@ class TenderKataKunciDataTable extends DataTable
                 ->width(10)
                 ->addClass('text-center')
                 ->title('<div class="form-check"><input class="form-check-input checkbox-primary" id="select-all" type="checkbox"></div>'),
-            Column::make('updated_at')
-                ->title(__('Tanggal Diperbarui'))
-                ->searchable(true)
-                ->orderable(true),
             Column::make('tender.tender_id')
                 ->title(__('Kode Tender'))
                 ->searchable(true)
