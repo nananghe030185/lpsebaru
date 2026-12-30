@@ -50,9 +50,9 @@
                                 <svg>
                                     <use href="{{ asset('assets/svg/icon-sprite.svg#notification') }}"></use>
                                 </svg>
-                                {{-- <span class="badge rounded-pill badge-success">{{ auth()->user()->unreadNotifications()->count() }} </span> --}}
+                                <span class="badge rounded-pill badge-success">{{ auth()->user()->unreadNotifications()->count() }} </span>
                             </div>
-                            {{-- @if(auth()->user()->unreadNotifications()->count())
+                            @if(auth()->user()->unreadNotifications()->count())
                                 <div class="onhover-show-div notification-dropdown">
                                     <h6 class="f-18 mb-0 dropdown-title">Notifications </h6>
                                     <ul>
@@ -73,7 +73,7 @@
                                         <a href="{{  route('app.user.notification') }}" class="btn btn-success">Tandai telah dibaca</a>
                                     </div>
                                 </div>
-                            @endif --}}
+                            @endif
                         </li>
                         <li class="profile-nav onhover-dropdown pe-0 py-0">
                             @php

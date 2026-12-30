@@ -230,9 +230,9 @@
                             <li>
                                 <a href="{{ route('admin.broadcast.telegram')}}">{{ __('sidebar.telegram') }}</a>
                             </li>
-                            {{-- <li>
+                            <li>
                                 <a href="{{ route('admin.broadcast.notification')}}">{{ __('sidebar.notification') }}</a>
-                            </li> --}}
+                            </li>
                         </ul>
                     </li>
                     <li class="sidebar-list">
