@@ -50,7 +50,7 @@
                                 <svg>
                                     <use href="{{ asset('assets/svg/icon-sprite.svg#notification') }}"></use>
                                 </svg>
-                                <span class="badge rounded-pill badge-success">{{ auth()->user()->unreadNotifications()->count() }} </span>
+                                {{-- <span class="badge rounded-pill badge-success">{{ auth()->user()->unreadNotifications()->count() }} </span> --}}
                             </div>
                             {{-- @if(auth()->user()->unreadNotifications()->count())
                                 <div class="onhover-show-div notification-dropdown">
