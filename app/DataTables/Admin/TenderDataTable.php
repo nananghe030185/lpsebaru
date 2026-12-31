@@ -49,29 +49,134 @@ class TenderDataTable extends DataTable
                     $row->slug
                 ]), $anchor) .'<br><small class="text-muted">'. $row->kategori .'-'. $row->metode_pemilihan .'-' . $row->metode_pengadaan . '-' . $row->metode_evaluasi . '</small><br><small class="text-muted">Nilai Kontrak :' .$row->nilai_kontrak. '</small>';
             })
+            // ->editColumn('tahap_tender', function (Tender $tender) {
+
+            //     $anchor = '';
+            //     switch ($tender->tahap_tender) {
+            //         case 'q.Seleksi Batal':
+            //         case 'r.Seleksi Gagal':
+            //         case 's.Tender Batal':
+            //         case 't.Tender Gagal':
+            //         case 'u.Tender Sudah Selesai':
+            //         case 'v.Tidak Ada Jadwal':
+            //             $anchor = '<span class="badge badge-light-danger p-2">' . $tender->tahap_tender . '</span>';
+            //             break;
+            //         case 'g.Penetapan Pemenang':
+            //         case 'h.Pengumuman Pemenang':
+            //         case 'i.Masa Sanggah':
+            //         case 'j.Klarifikasi dan Negosiasi Teknis dan Biaya':
+            //         case 'k.Surat Penunjukan Penyedia Barang/Jasa':
+            //         case 'l.Penandatanganan Kontrak':
+            //         case 'm.Evaluasi Administrasi, Kualifikasi, Teknis, dan Harga':
+            //         case 'n.Pembukaan dan Evaluasi Penawaran File I: Administrasi, Dokumen Kualifikasi, dan Teknis':
+            //         case 'o.Pembukaan Dokumen Penawarann':
+            //         case 'p.Pengumuman Pascakualifikasi':
+            //             $anchor = '<span class="badge badge-light-warning p-2">' . $tender->tahap_tender . '</span>';
+            //             break;
+            //         default:
+            //             $anchor = '<span class="badge badge-light-success p-2">' . $tender->tahap_tender . '</span>';
+            //             break;
+            //     }
+            //     return Helpers::link(route('redirect.tender.tahapan', [
+            //         $tender->slug
+            //     ]), $anchor);
+            // })
             ->editColumn('tahap_tender', function (Tender $tender) {
 
                 $anchor = '';
                 switch ($tender->tahap_tender) {
-                    case 'q.Seleksi Batal':
-                    case 'r.Seleksi Gagal':
-                    case 's.Tender Batal':
-                    case 't.Tender Gagal':
-                    case 'u. Tender Sudah Selesai':
-                    case 'v.Tidak Ada Jadwal':
-                        $anchor = '<span class="badge badge-light-danger p-2">' . $tender->tahap_tender . '</span>';
+                    case '1.Pengumuman Prakualifikasi':
+                        $anchor = '<span class="badge badge-light-success p-2">Pengumuman Prakualifikasi';
+                        break;
+                    case '2.Download Dokumen Kualifikasi':
+                        $anchor = '<span class="badge badge-light-success p-2">Download Dokumen Kualifikasi';
+                        break;
+                    case '3.Penjelasan Dokumen Prakualifikasi':
+                        $anchor = '<span class="badge badge-light-success p-2">Penjelasan Dokumen Prakualifikasi';
+                        break;
+                    case '4.Kirim Persyaratan Kualifikasi':
+                        $anchor = '<span class="badge badge-light-success p-2">Kirim Persyaratan Kualifikasi';
+                        break;
+                    case '5.Evaluasi Dokumen Kualifikasi':
+                        $anchor = '<span class="badge badge-light-success p-2">Evaluasi Dokumen Kualifikasi';
+                        break;
+                    case '6.Pembuktian Kualifikasi':
+                        $anchor = '<span class="badge badge-light-success p-2">Pembuktian Kualifikasi';
+                        break;
+                    case '7.Penetapan Hasil Kualifikasi':
+                        $anchor = '<span class="badge badge-light-success p-2">Penetapan Hasil Kualifikasi';
+                        break;
+                    case '8.Pengumuman Hasil Prakualifikasi':
+                        $anchor = '<span class="badge badge-light-success p-2">Pengumuman Hasil Prakualifikasi';
+                        break;
+                    case '9.Masa Sanggah Prakualifikasi':
+                        $anchor = '<span class="badge badge-light-success p-2">Masa Sanggah Prakualifikasi';
+                        break;
+                    case 'a.Download Dokumen Pemilihan':
+                        $anchor = '<span class="badge badge-light-success p-2">Download Dokumen Pemilihan';
+                        break;
+                    case 'b.Pemberian Penjelasan':
+                        $anchor = '<span class="badge badge-light-success p-2">Pemberian Penjelasan';
+                        break;
+                    case 'c.Upload Dokumen Penawaran':
+                        $anchor = '<span class="badge badge-light-success p-2">Upload Dokumen Penawaran';
+                        break;
+                    case 'd.Pembukaan dan Evaluasi Penawaran File I: Administrasi dan Teknis':
+                        $anchor = '<span class="badge badge-light-success p-2">Pembukaan dan Evaluasi Penawaran File I: Administrasi dan Teknis ';
+                        break;
+                    case 'e.Pengumuman Hasil Evaluasi Administrasi dan Teknis':
+                        $anchor = '<span class="badge badge-light-success p-2">Pengumuman Hasil Evaluasi Administrasi dan Teknis';
+                        break;
+                    case 'f.Pembukaan dan Evaluasi Penawaran File II: Harga':
+                        $anchor = '<span class="badge badge-light-success p-2">Pembukaan dan Evaluasi Penawaran File II: Harga';
                         break;
                     case 'g.Penetapan Pemenang':
+                        $anchor = '<span class="badge badge-light-warning p-2">Penetapan Pemenang</span>';
+                        break;
                     case 'h.Pengumuman Pemenang':
+                        $anchor = '<span class="badge badge-light-warning p-2">Pengumuman Pemenang</span>';
+                        break;
                     case 'i.Masa Sanggah':
+                        $anchor = '<span class="badge badge-light-warning p-2">Masa Sanggah</span>';
+                        break;
                     case 'j.Klarifikasi dan Negosiasi Teknis dan Biaya':
+                        $anchor = '<span class="badge badge-light-warning p-2">Klarifikasi dan Negosiasi Teknis dan Biaya</span>';
+                        break;
                     case 'k.Surat Penunjukan Penyedia Barang/Jasa':
+                        $anchor = '<span class="badge badge-light-warning p-2">Surat Penunjukan Penyedia Barang/Jasa</span>';
+                        break;
                     case 'l.Penandatanganan Kontrak':
+                        $anchor = '<span class="badge badge-light-warning p-2">Penandatanganan Kontrak</span>';
+                        break;
                     case 'm.Evaluasi Administrasi, Kualifikasi, Teknis, dan Harga':
+                        $anchor = '<span class="badge badge-light-warning p-2">Evaluasi Administrasi, Kualifikasi, Teknis, dan Harga</span>';
+                        break;
                     case 'n.Pembukaan dan Evaluasi Penawaran File I: Administrasi, Dokumen Kualifikasi, dan Teknis':
-                    case 'o.Pembukaan Dokumen Penawarann':
+                        $anchor = '<span class="badge badge-light-warning p-2">Pembukaan dan Evaluasi Penawaran File I: Administrasi, Dokumen Kualifikasi, dan Teknis</span>';
+                        break;
+                    case 'o.Pembukaan Dokumen Penawaran':
+                        $anchor = '<span class="badge badge-light-warning p-2">Pembukaan Dokumen Penawaran</span>';
+                        break;
                     case 'p.Pengumuman Pascakualifikasi':
-                        $anchor = '<span class="badge badge-light-warning p-2">' . $tender->tahap_tender . '</span>';
+                        $anchor = '<span class="badge badge-light-warning p-2">Pengumuman Pascakualifikasi</span>';
+                        break;
+                    case 'q.Seleksi Batal':
+                        $anchor = '<span class="badge badge-light-danger p-2">Seleksi Batal</span>';
+                        break;
+                    case 'r.Seleksi Gagal':
+                        $anchor = '<span class="badge badge-light-danger p-2">Seleksi Gagal</span>';
+                        break;
+                    case 's.Tender Batal':
+                        $anchor = '<span class="badge badge-light-danger p-2">Tender Batal</span>';
+                        break;
+                    case 't.Tender Gagal':
+                        $anchor = '<span class="badge badge-light-danger p-2">Tender Gagal</span>';
+                        break;
+                    case 'u.Tender Sudah Selesai':
+                        $anchor = '<span class="badge badge-light-danger p-2">Tender Sudah Selesai</span>';
+                        break;
+                    case 'v.Tidak Ada Jadwal':
+                        $anchor = '<span class="badge badge-light-danger p-2">Tidak Ada Jadwal</span>';
                         break;
                     default:
                         $anchor = '<span class="badge badge-light-success p-2">' . $tender->tahap_tender . '</span>';

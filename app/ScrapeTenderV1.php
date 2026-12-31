@@ -108,7 +108,13 @@ class ScrapeTenderV1
     }
 
     public function save( array $datas, Lpse $lpse){
+        if(count($datas['data']) === 0){
+            return false;
+        }
         foreach ($datas['data'] as $data) {
+            if(count($data) == 0){
+                continue;
+            }
             try {
                 $slug = preg_replace('/<span[^>]*>.*?<\/span>/is', '', $data[1]);
                 $tender = Tender::updateOrCreate(
@@ -176,14 +182,14 @@ class ScrapeTenderV1
                             'fokus' => false,
                         ]
                     );
-
+dd($tender->tahap_tender);
                     // send notification telegram to user
                     if(!in_array($tender->tahap_tender, [
-                        'Tender Gagal', 
-                        'Tender Sudah Selesai', 
-                        'Tender Batal',
-                        'Seleksi Batal',
-                        'Seleksi Gagal'
+                        't.Tender Gagal', 
+                        'u.Tender Sudah Selesai', 
+                        's.Tender Batal',
+                        'q.Seleksi Batal',
+                        'r.Seleksi Gagal'
                         ])) {
                         // Create notifications for the user
                         if($user->notif_telegram_tender){

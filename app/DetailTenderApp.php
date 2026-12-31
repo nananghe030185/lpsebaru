@@ -4,7 +4,6 @@ namespace App;
 
 use App\Helpers\TenderHelper;
 use App\Models\AnalisaPenyedia;
-use App\Models\Lpse;
 use App\Models\Penyedia;
 use App\Models\Tender;
 use App\Models\TenderDetail;
