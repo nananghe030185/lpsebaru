@@ -185,7 +185,6 @@ class LelangSirup extends Command
                     ->map(fn($keyword) => trim($keyword))
                     ->filter(fn($keyword) => !empty($keyword))
                     ->toArray();
-                dd($keywords);
 
                 if(Str::contains($lelang->nama_paket, $keywords, ignoreCase: true)){
                     // Notifikasi Telegram
