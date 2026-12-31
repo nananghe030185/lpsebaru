@@ -5,10 +5,10 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
-class Notification extends Model
+class NotificationTender extends Model
 {
     protected $guarded = ['id'];
-    protected $table = 'notifications';
+    protected $table = 'notifications_tenders';
     protected $with = ['tender'];
 
     public function tender() : BelongsTo

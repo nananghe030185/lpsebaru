@@ -2,7 +2,6 @@
 
 namespace App\Helpers;
 
-use PhpParser\Node\Expr\Cast\Double;
 
 class TableHelper
 {

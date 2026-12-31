@@ -3,12 +3,8 @@
 namespace App\Helpers;
 
 use App\Models\User;
-use App\Models\Country;
-use App\Models\Attachment;
 use App\Models\Fokus;
 use App\Models\FokusLelang;
-use App\Models\Lelang;
-use App\Models\TenderKeyword;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Str;
 class Helpers
@@ -34,9 +30,6 @@ class Helpers
     //   return Attachment::find($id);
     // }
 
-    public static function getCountryCode(){
-      return Country::get(["calling_code", "id", "iso_3166_2", 'flag'])->unique('calling_code');
-    }
 
     public static function getUser()
     {

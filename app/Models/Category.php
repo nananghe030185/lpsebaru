@@ -2,7 +2,6 @@
 
 namespace App\Models;
 
-use App\Helpers\Helpers;
 use Spatie\MediaLibrary\HasMedia;
 use Spatie\Permission\Traits\HasRoles;
 use Illuminate\Database\Eloquent\Model;

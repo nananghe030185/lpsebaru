@@ -4,7 +4,7 @@ namespace App\Console\Commands;
 
 use App\Helpers\Helpers;
 use App\Helpers\TableHelper;
-use App\Models\Notification;
+use App\Models\NotificationTender;
 use App\Models\NotificationLelang;
 use App\Models\Outbox;
 use App\Models\User;
@@ -32,21 +32,19 @@ class TenderLelangNotif extends Command
     public function tenderNotif()
     {
         // dapatkan user iD unik
-        $usersNotif = Notification::select('user_id')->distinct()->get();
-        
-        foreach($usersNotif as $i => $user){
-            
-            $user = User::find($user->user_id);
+        NotificationTender::select('user_id')
+            ->distinct()
+            ->chunck(100, function($users){
+                foreach($users as $i => $user){
+                    $user = User::find($user->user_id);
+                    $notifTeles = NotificationTender::where('status', 'unread')->where('channel', 'telegram')->where('user_id', $user->id)->take(5)->get();
+                    while(count($notifTeles) > 0){
+                        $message = "Berikut adalah data LPSE yang tayang pada hari ini " . now()->format('d/m/Y') . ':
 
-            $notifTeles = Notification::where('status', 'unread')->where('channel', 'telegram')->where('user_id', $user->id)->take(5)->get();
-
-            while(count($notifTeles) > 0){
-                $message = "Berikut adalah data LPSE yang tayang pada hari ini " . now()->format('d/m/Y') . ':
-
-';
-                    foreach($notifTeles as $j => $notifTele){
-preg_match_all('/<li[^>]*>(.*?)<\/li>/si', $notifTele->tender->detail->lokasi_pekerjaan, $matches);
-$lokasi = array_map('trim', $matches[1]);
+        ';
+                            foreach($notifTeles as $j => $notifTele){
+                                preg_match_all('/<li[^>]*>(.*?)<\/li>/si', $notifTele->tender->detail->lokasi_pekerjaan, $matches);
+                                $lokasi = array_map('trim', $matches[1]);
 
 $message .= $j+1 . '. ' . Helpers::link(url('/r/tender\/') . $notifTele->tender->slug, $notifTele->tender->nama_paket) .'
 Kode Tender   :  ' . $notifTele->tender->tender_id.'
@@ -63,40 +61,44 @@ Peserta        : ' . $notifTele->tender->detail->peserta_tender .'
 
 ';
 
-                        $notifTele->delete();
+                                $notifTele->delete();
+                            }
+                            $message .= 'Salam
+        ' . Helpers::link(url('/'), 'LPSE Indonesia');
+                            // masukan ke outbox untuk dikiirm
+                            Outbox::create([
+                                'recipient' => $user->telegram,
+                                'message' => $message,
+                                'channel' => 'telegram',
+                                'status' => 0
+                            ]);
+                        $notifTeles = NotificationTender::where('status', 'unread')->where('channel', 'telegram')->where('user_id', $user->id)->take(5)->get();
                     }
-                    $message .= 'Salam
-' . Helpers::link(url('/'), 'LPSE Indonesia');
-                    // masukan ke outbox untuk dikiirm
-                    Outbox::create([
-                        'recipient' => $user->telegram,
-                        'message' => $message,
-                        'channel' => 'telegram',
-                        'status' => 0
-                    ]);
-                $notifTeles = Notification::where('status', 'unread')->where('channel', 'telegram')->where('user_id', $user->id)->take(5)->get();
-            }
-        }
+                }
+            });
+        
+        
     }
 
     public function lelangNotif()
     {
         // dapatkan user iD unik
-        $usersNotif = NotificationLelang::select('user_id')->distinct()->get();
-        
-        foreach($usersNotif as $i => $user){
+        NotificationLelang::select('user_id')
+            ->distinct()
+            ->chunk(100, function($users){
+                 foreach($users as $i => $user){
             
-            $user = User::find($user->user_id);
+                    $user = User::find($user->user_id);
 
-            $notifTeles = NotificationLelang::where('status', 'unread')->where('channel', 'telegram')->where('user_id', $user->id)->take(5)->get();
+                    $notifTeles = NotificationLelang::where('status', 'unread')->where('channel', 'telegram')->where('user_id', $user->id)->take(5)->get();
 
-            while(count($notifTeles) > 0)
-                {
-                    $message = "Berikut adalah data lelang SIRUP yang tayang pada " . now()->format('d/m/Y') . ':
+                    while(count($notifTeles) > 0)
+                        {
+                            $message = "Berikut adalah data lelang SIRUP yang tayang pada " . now()->format('d/m/Y') . ':
 
-';
-                    foreach($notifTeles as $j => $notifTele){
-                        $message .= $j+1 . '. ' . Helpers::link(url('/r/lelang\/') . $notifTele->lelang->slug, $notifTele->lelang->nama_paket) .'
+        ';
+                            foreach($notifTeles as $j => $notifTele){
+                                $message .= $j+1 . '. ' . Helpers::link(url('/r/lelang\/') . $notifTele->lelang->slug, $notifTele->lelang->nama_paket) .'
 Kode RUP               : ' . $notifTele->lelang->kode_rup.'
 Pagu                       : '. TableHelper::nominal_simple($notifTele->lelang->pagu). '
 Nama KLPDI         : ' . $notifTele->lelang->klpdi . '
@@ -104,25 +106,24 @@ Jenis Pengadaan : '. $notifTele->lelang->jenis_pengadaan .'
 Metode                  : '. $notifTele->lelang->metode .'
 Lokasi                    : '. $notifTele->lelang->lokasi .'
 
-';
+        ';
 
-                        // update notif jadi di baca
-                        // $notifTele->status = 'read';
-                        // $notifTele->save();
-                        $notifTele->delete();
+                                $notifTele->delete();
+                            }
+
+                            $message .= 'Salam
+        ' . Helpers::link(url('/'),'LPSE Indonesia');
+                            // masukan ke outbox untuk dikiirm
+                            Outbox::create([
+                                'recipient' => $user->telegram,
+                                'message' => $message,
+                                'channel' => 'telegram',
+                                'status' => 0
+                            ]);
+                        $notifTeles = NotificationLelang::where('status', 'unread')->where('channel', 'telegram')->where('user_id', $user->id)->take(5)->get();
                     }
-
-                    $message .= 'Salam
-' . Helpers::link(url('/'),'LPSE Indonesia');
-                    // masukan ke outbox untuk dikiirm
-                    Outbox::create([
-                        'recipient' => $user->telegram,
-                        'message' => $message,
-                        'channel' => 'telegram',
-                        'status' => 0
-                    ]);
-                $notifTeles = NotificationLelang::where('status', 'unread')->where('channel', 'telegram')->where('user_id', $user->id)->take(5)->get();
+                }
             }
-        }
+        );
     }
 }

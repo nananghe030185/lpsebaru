@@ -2,16 +2,13 @@
 
 namespace App\Http\Controllers;
 
-use App\AppLpse;
 use App\Helpers\AppHelper;
 use App\Models\Groups;
 use App\Models\Invoice;
 use App\Models\Keuangan;
-use App\Models\Notification;
 use App\Models\OutboxModel;
-use App\Models\Pengaturan;
-use App\Models\Tiket;
 use App\Models\User;
+use App\Notifications\UserNotification;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Midtrans\Config;
@@ -310,14 +307,7 @@ class PaymentController extends Controller
 
         if($record->status == 'settlement' || $record->status == 'capture') {
             // Kirim Notifikasi ke user
-            $user = User::find($user_id);
-            $user->notify(
-                Notification::make()
-                    ->title('Konfirmasi Pembayaran')
-                    ->body(static::pesanDiterima($user_id, $request))
-                    ->success()
-                    ->toDatabase()
-            );
+            $user = User::find($user_id)->notify(new UserNotification(static::pesanDiterima($user_id, $request)));
             // Kirim Pesan ke User
             if ($profile->notif_email_lpse) {
                 OutboxModel::create([
@@ -361,14 +351,8 @@ class PaymentController extends Controller
             }elseif(isset($request->permata_va_number)){
                 $rekening .= 'Permata Virtual Account ' . $request->permata_va_number;
             }
-            $user = User::find($user_id);
-            $user->notify(
-                Notification::make()
-                    ->title('Menunggu Pembayaran')
-                    ->body('Silahkan selesaikan pembayaran anda sejumlah Rp. ' . number_format($request->gross_amount, 0, ',', '.') . ' sebelum ' . Carbon::parse($request->expiry_time)->format('d M Y H:i:s') . $rekening)
-                    ->success()
-                    ->toDatabase()
-            );
+            $user = User::find($user_id)
+                ->notify(new UserNotification('Silahkan selesaikan pembayaran anda sejumlah Rp. ' . number_format($request->gross_amount, 0, ',', '.') . ' sebelum ' . Carbon::parse($request->expiry_time)->format('d M Y H:i:s') . $rekening));
             // Kirim Pesan Email ke User
             OutboxModel::create([
                 'user_id' => $user_id,
@@ -403,14 +387,8 @@ class PaymentController extends Controller
                 ]);
             }
         }elseif($record->status == 'cancel' || $record->status == 'deny'){
-            $user = User::find($user_id);
-            $user->notify(
-                Notification::make()
-                    ->title('Pembayaran dibatalkan')
-                    ->body('Pembayaran anda sejumlah Rp ' . number_format($request->gross_amount, 0, ',', '.'). 'telah dibatalkan')
-                    ->success()
-                    ->toDatabase()
-            );
+            $user = User::find($user_id)
+                ->notify(new UserNotification('Pembayaran anda sejumlah Rp ' . number_format($request->gross_amount, 0, ',', '.'). 'telah dibatalkan'));
             // Kirim Pesan Email ke User
             OutboxModel::create([
                 'user_id' => $user_id,
@@ -445,14 +423,8 @@ class PaymentController extends Controller
                 ]);
             }
         }elseif($record->status == 'expire'){
-            $user = User::find($user_id);
-            $user->notify(
-                Notification::make()
-                    ->title('Pembayaran Kadaluarsa')
-                    ->body('Pembayaran anda sejumlah Rp ' . number_format($request->gross_amount, 0, ',', '.'). 'telah Kadaluarsa')
-                    ->success()
-                    ->toDatabase()
-            );
+            $user = User::find($user_id)
+                ->notify(new UserNotification('Pembayaran anda sejumlah Rp ' . number_format($request->gross_amount, 0, ',', '.'). 'telah Kadaluarsa'));
             // Kirim Pesan Email ke User
             OutboxModel::create([
                 'user_id' => $user_id,

@@ -4,7 +4,6 @@ namespace App\Http\Controllers\Member;
 
 use App\DataTables\Member\KlpdiDataTable;
 use App\Http\Controllers\Controller;
-use Illuminate\Http\Request;
 
 class KlpdiController extends Controller
 {

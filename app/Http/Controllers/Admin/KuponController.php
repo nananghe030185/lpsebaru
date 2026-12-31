@@ -5,7 +5,6 @@ namespace App\Http\Controllers\Admin;
 use App\DataTables\Admin\KuponDataTable;
 use App\Http\Controllers\Controller;
 use App\Models\Kupon;
-use App\Models\User;
 use Illuminate\Http\Request;
 use illuminate\Support\Str;
 use RealRashid\SweetAlert\Facades\Alert;

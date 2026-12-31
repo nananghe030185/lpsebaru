@@ -4,7 +4,6 @@ namespace App\Http\Controllers\Member;
 
 use App\DataTables\Member\LpseDataTable;
 use App\Http\Controllers\Controller;
-use Illuminate\Http\Request;
 
 class LpseController extends Controller
 {

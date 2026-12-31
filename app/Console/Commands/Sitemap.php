@@ -3,7 +3,6 @@
 namespace App\Console\Commands;
 
 use App\Models\Blog;
-use App\Models\Lelang;
 use App\Models\Tender;
 use Illuminate\Console\Attributes\Description;
 use Illuminate\Console\Attributes\Signature;

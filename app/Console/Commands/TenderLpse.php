@@ -4,14 +4,9 @@ namespace App\Console\Commands;
 
 use App\Helpers\Helpers;
 use App\Models\Lpse;
-use App\Models\TenderDetail;
 use App\ScrapeTenderV1;
 use Carbon\Carbon;
 use Illuminate\Console\Command;
-use Illuminate\Support\Facades\Http;
-use GuzzleHttp\Cookie\CookieJar;
-use DOMDocument;
-use DOMXPath;
 
 class TenderLpse extends Command
 {
@@ -36,13 +31,27 @@ class TenderLpse extends Command
     public function handle()
     {
         // Buat laporan di aktifitas
-        Helpers::createErrorLog('Scrape data tender LPSE', '', 'scrape');
+        Helpers::createErrorLog(' Scrape data tender LPSE', '', 'scrape');
 
         // Scrape hanya Bappenas
         $lpses = Lpse::where(['state' => true])->get(['id', 'link', 'state', 'scrape', 'jumlah_paket', 'jumlah_pagu', 'kode_lpse']);
 
         if($this->version == 1) {
-            $scraper = new ScrapeTenderV1($lpses);
+            $tahun = (int) Carbon::now()->format('Y');
+
+            $scraper = new ScrapeTenderV1($lpses, $tahun);
+            $scraper->run();
+
+            // // scrape 1 tahun sesudahnya
+            $scraper = new ScrapeTenderV1($lpses, $tahun + 1);
+            $scraper->run();
+
+            // // scrape 2 tahun sesudahnya
+            $scraper = new ScrapeTenderV1($lpses, $tahun + 2);
+            $scraper->run();
+
+            // scrape 3 tahun sesudahnya
+            $scraper = new ScrapeTenderV1($lpses, $tahun + 3);
             $scraper->run();
         }
     }

@@ -4,8 +4,6 @@ namespace App\Http\Controllers\Admin;
 
 use Exception;
 use App\Models\User;
-use App\Models\State;
-use App\Models\Country;
 use Illuminate\Http\Request;
 use App\DataTables\Admin\UserDataTable;
 use App\Http\Controllers\Controller;
@@ -15,8 +13,8 @@ use App\Http\Requests\Admin\CreateUserRequest;
 use App\Models\Fokus;
 use App\Models\FokusLelang;
 use App\Models\Groups;
-use App\Models\Notification;
 use App\Models\NotificationLelang;
+use App\Models\NotificationTender;
 use RealRashid\SweetAlert\Facades\Alert;
 use Spatie\MediaLibrary\MediaCollections\Models\Media;
 
@@ -134,7 +132,7 @@ class UserController extends Controller
         NotificationLelang::where('user_id', $user->id)->delete();
 
         // remove notification tender
-        Notification::where('user_id', $user->id)->delete();
+        NotificationTender::where('user_id', $user->id)->delete();
 
         // redirect
         Alert::toast('User berhasil dihapus')->success()->flash();
@@ -150,15 +148,15 @@ class UserController extends Controller
         return view('admin.user.user-profile',['user' => Auth::user(),'role' => Auth::user()->role->name]);
     }
 
-    public function editProfile()
-    {
-        $countries = Country::all()->pluck('name','id');
-        return view('admin.user_profile.edit_profile',['user' => Auth::user(),'role' => Auth::user()->role->name], compact('countries'));
-    }
-    public function getStates(Request $request){
-    	$data['states'] = State::where("country_id", $request->country_id)->get(["name", "id"]);
-        return response()->json($data);
-    }
+    // public function editProfile()
+    // {
+    //     $countries = Country::all()->pluck('name','id');
+    //     return view('admin.user_profile.edit_profile',['user' => Auth::user(),'role' => Auth::user()->role->name], compact('countries'));
+    // }
+    // public function getStates(Request $request){
+    // 	$data['states'] = State::where("country_id", $request->country_id)->get(["name", "id"]);
+    //     return response()->json($data);
+    // }
 
     public function updateProfile(User $user, Request $request){
 

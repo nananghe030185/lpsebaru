@@ -8,7 +8,7 @@ use App\Models\Fokus;
 use App\Models\FokusLelang;
 use App\Models\Inbox;
 use App\Models\Lelang;
-use App\Models\Notification;
+use App\Models\NotificationTender;
 use App\Models\NotificationLelang;
 use App\Models\Outbox;
 use App\Models\Pengaturan;
@@ -125,7 +125,7 @@ class PengaturanController extends Controller
         }
 
         if($request->has('notification_tender')){
-            Notification::where('created_at', '<', $request->before)->delete();
+            NotificationTender::where('created_at', '<', $request->before)->delete();
         }
 
         Alert::toast('Data berhasil dihapus')->success()->flash();

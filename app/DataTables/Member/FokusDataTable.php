@@ -5,7 +5,6 @@ namespace App\DataTables\Member;
 use App\Helpers\Helpers;
 use App\Helpers\TableHelper;
 use App\Models\Fokus;
-use App\Models\Tender;
 use Illuminate\Database\Eloquent\Builder as QueryBuilder;
 use Yajra\DataTables\EloquentDataTable;
 use Yajra\DataTables\Html\Builder as HtmlBuilder;

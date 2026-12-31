@@ -3,7 +3,7 @@
 namespace App\Console\Commands;
 
 use App\Helpers\Helpers;
-use App\Models\Notification;
+use App\Models\NotificationTender;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Str;
@@ -30,7 +30,7 @@ class KirimMailTender extends Command
     public function handle()
     {
         $user_id = 1; // Ganti dengan ID pengguna yang sesuai
-        $tenders = Notification::where('user_id', $user_id)
+        $tenders = NotificationTender::where('user_id', $user_id)
                     ->where('channel', 'email')
                     ->where('status', 'unread')
                     ->limit(5)->get(['*']);

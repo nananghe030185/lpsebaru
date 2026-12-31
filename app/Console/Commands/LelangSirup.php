@@ -62,7 +62,8 @@ class LelangSirup extends Command
 
             foreach ($sirups as $sirup) {
                 $respon = Http::withHeaders($headers)->get($url . '/sirup/caripaketctr/search', $this->setparams($sirup->id_sirup));
-
+                
+                
                 !is_null($respon->json()['data']) ? $this->save($respon->json()['data']): null ;
             }
     }
@@ -176,44 +177,48 @@ class LelangSirup extends Command
 
     public function notification(Lelang $lelang)
     {
-        $users = User::where('masa_berlaku', '>=', Carbon::now())
-            ->get();
-        $users->each(function ($user) use ($lelang){
-            $keywords = Str::of($user->kata_kunci)->explode(',')
-                ->map(fn($keyword) => trim($keyword))
-                ->filter(fn($keyword) => !empty($keyword))
-                ->toArray();
-            if(Str::contains($lelang->nama_paket, $keywords, ignoreCase: true)){
-                // Notifikasi Telegram
-                if($user->notif_telegram_lelang){
-                    NotificationLelang::create([
-                        'channel' => 'telegram',
-                        'user_id' => $user->id,
-                        'lelang_id' => $lelang->kode_rup,
-                        'status' => 'unread'
-                    ]);
-                }
-                
-                // Notifikasi Whatsapp
-                if($user->notif_whatsapp_lelang){
-                    NotificationLelang::create([
-                        'channel' => 'whatsapp',
-                        'user_id' => $user->id,
-                        'lelang_id' => $lelang->kode_rup,
-                        'status' => 'unread'
-                    ]);
-                }
+        User::where('masa_berlaku', '>=', Carbon::now())
+            ->lazyById(100)
+            ->each(function ($user) use ($lelang){
+                $keywords = Str::of($user->kata_kunci)
+                    ->explode(',')
+                    ->map(fn($keyword) => trim($keyword))
+                    ->filter(fn($keyword) => !empty($keyword))
+                    ->toArray();
+                dd($keywords);
 
-                // Notifikasi Email
-                if($user->notif_email_lelang){
-                    NotificationLelang::create([
-                        'channel' => 'email',
-                        'user_id' => $user->id,
-                        'lelang_id' => $lelang->kode_rup,
-                        'status' => 'unread'
-                    ]);
+                if(Str::contains($lelang->nama_paket, $keywords, ignoreCase: true)){
+                    // Notifikasi Telegram
+                    if($user->notif_telegram_lelang){
+                        NotificationLelang::create([
+                            'channel' => 'telegram',
+                            'user_id' => $user->id,
+                            'lelang_id' => $lelang->kode_rup,
+                            'status' => 'unread'
+                        ]);
+                    }
+                    
+                    // Notifikasi Whatsapp
+                    if($user->notif_whatsapp_lelang){
+                        NotificationLelang::create([
+                            'channel' => 'whatsapp',
+                            'user_id' => $user->id,
+                            'lelang_id' => $lelang->kode_rup,
+                            'status' => 'unread'
+                        ]);
+                    }
+
+                    // Notifikasi Email
+                    if($user->notif_email_lelang){
+                        NotificationLelang::create([
+                            'channel' => 'email',
+                            'user_id' => $user->id,
+                            'lelang_id' => $lelang->kode_rup,
+                            'status' => 'unread'
+                        ]);
+                    }
                 }
             }
-        });
+        );
     }
 }

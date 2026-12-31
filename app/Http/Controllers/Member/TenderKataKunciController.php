@@ -9,7 +9,6 @@ use App\Models\TenderKeyword;
 use Exception;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Log;
 use RealRashid\SweetAlert\Facades\Alert;
 
 use function Laravel\Prompts\info;

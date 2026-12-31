@@ -56,13 +56,16 @@ class Harian extends Command
 
     public function akunKadaluarsa()
     {
-        $users = User::where('group_id', '>', 1)->where('group_id','>', 2)->get();
-        $users->each(function ($user){
-            if(now()->diffInDays($user->masa_berlaku) <= 0){
-                // update group Id menjadi non member -> 2
-                $user->group_id = 2;
-                $user->save();
+        $users = User::where('group_id', '>', 1)
+            ->where('group_id','>', 2)
+            ->lazyById(100)
+            ->each(function ($user){
+                if(now()->diffInDays($user->masa_berlaku) <= 0){
+                    // update group Id menjadi non member -> 2
+                    $user->group_id = 2;
+                    $user->save();
+                }
             }
-        });
+        );
     }
 }

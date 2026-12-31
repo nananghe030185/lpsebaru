@@ -3,7 +3,6 @@
 namespace App\DataTables\Admin;
 
 use App\Models\Blog;
-use App\Models\Page;
 use Yajra\DataTables\EloquentDataTable;
 use Yajra\DataTables\Services\DataTable;
 use Yajra\DataTables\Html\Builder as HtmlBuilder;

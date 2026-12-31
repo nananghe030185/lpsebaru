@@ -8,7 +8,6 @@ use App\Http\Controllers\Controller;
 use App\Models\FokusLelang;
 use App\Models\Lelang;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Auth;
 use RealRashid\SweetAlert\Facades\Alert;
 
 class LelangController extends Controller
