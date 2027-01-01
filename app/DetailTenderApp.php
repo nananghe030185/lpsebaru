@@ -74,7 +74,7 @@ class DetailTenderApp
         $this->tender->hps = TenderHelper::nominal($hps);
         $this->tender->save();
         // get jadwal
-        $jadwal = $this->getJadwal()[0]['rows'];
+        $jadwal = $this->getJadwal()[0]['rows'] ?? [];
         $jadwalmulai = $jadwal[1][2] ?? '0000-00-00 00:00:00';
         $jadwalakhir = end($jadwal)[3] ?? '0000-00-00 00:00:00';
 

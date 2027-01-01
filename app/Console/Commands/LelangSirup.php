@@ -61,7 +61,7 @@ class LelangSirup extends Command
             ];
 
             foreach ($sirups as $sirup) {
-                $respon = Http::withHeaders($headers)->get($url . '/sirup/caripaketctr/search', $this->setparams($sirup->id_sirup));
+                $respon = Http::withHeaders($headers)->get($url . '/sirup/caripaketctr/search', $this->setparams($sirup->id_sirup))->timeout(30);
                 
                 
                 !is_null($respon->json()['data']) ? $this->save($respon->json()['data']): null ;
