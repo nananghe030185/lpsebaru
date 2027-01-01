@@ -126,6 +126,7 @@ Route::middleware(['auth','admin'])->group(function () {
     Route::resource('/admin/satuan-kerja', SatkerController::class)->names('admin.satuan-kerja')->except(['create','store','show','destroy']);;
     
     // Master Penyedia
+    Route::post('/admin/penyedia/bulk-delete', [PenyediaController::class, 'bulkDelete'])->name('admin.penyedia.bulk-delete');
     Route::resource('/admin/penyedia', PenyediaController::class)->names('admin.penyedia');
 
     // analisa Penyedia

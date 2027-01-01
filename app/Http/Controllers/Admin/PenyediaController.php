@@ -110,4 +110,14 @@ class PenyediaController extends Controller
         Alert::toast('Data berhasil dihapus')->success()->flash();
         return redirect()->route('admin.penyedia.index');
     }
+
+    public function bulkDelete(Request $request)
+    {
+        $ids = $request->input('ids', []);
+        if (!empty($ids)) {
+            Penyedia::whereIn('id', $ids)->delete();
+            return response()->json(['message' => 'Data berhasil dihapus.']);
+        }
+        return response()->json(['message' => 'Tidak ada data yang dipilih.'], 400);
+    }
 }

@@ -193,7 +193,7 @@ class DetailTenderApp
         // dd($pesertas);
         if(count($pesertas)){
             foreach ($pesertas[0]['rows'] as $key => $peserta) {
-                if($key >= 1){
+                if($key >= 1 and !Str::contains($peserta[1], 'Peserta')) {
                     $hargaPenawaran = $peserta[3] ?? '';
                     $penyedia = Penyedia::updateOrCreate([
                         'nama_perusahaan' => Str::limit($peserta[1],255),

@@ -81,6 +81,68 @@ class PenyediaDataTable extends DataTable
                                 window.location.href = url;
                             }',
                         ],
+                        'bulk-delete' => [
+                            'text' => '<i class="fa fa-trash"></i> Delete', // Button text with optional icon
+                            'className' => 'btn btn-danger', // CSS class for styling
+                            'action' => 'function (e, dt, node, config) {
+                                var selectedIds = [];
+                                $(".row-checkbox:checked").each(function() {
+                                    selectedIds.push($(this).val());
+                                });
+
+                                if (selectedIds.length === 0) {
+                                    Swal.fire({
+                                        icon : "error",
+                                        title : "Tidak ada data yang dipilih",
+                                        confirmButtonText : "Batal"
+                                    });
+                                    return
+                                }
+
+                                Swal.fire({
+                                    icon : "warning",
+                                    title : "Anda yakin ingin menghapus data yang dipilih ?",
+                                    showCancelButton : true,
+                                    confirmButtonText : "Hapus",
+                                    cancelButtonText : "Batal",
+                                    cancelButtonColor : "#d33",
+                                }).then((result) => {
+                                    if(result.isConfirmed){
+                                        $.ajax({
+                                            url: "' . route('admin.penyedia.bulk-delete') . '",
+                                            type: "POST",
+                                            data: {
+                                                ids: selectedIds,
+                                                _token: "' . csrf_token() . '"
+                                            },
+                                            success: function(response) {
+                                                dt.ajax.reload(); // Reload the DataTable
+                                                Swal.fire({
+                                                    toast : true,
+                                                    position : "top-end",
+                                                    icon : "success",
+                                                    text : response.message,
+                                                    showConfirmButton : false,
+                                                    timer : 3000,
+                                                    timerProgressBar : true
+                                                });
+                                            },
+                                            error: function(xhr, status, error) {
+                                                Swal.fire({
+                                                    toast : true,
+                                                    position : "top-end",
+                                                    icon : "error",
+                                                    text : xhr.responseJSON?.message ?? "Terjadi kesalahan saat menghapus data",
+                                                    showConfirmButton : false,
+                                                    timer : 2000,
+                                                    timerProgressBar : true
+                                                });
+                                            }
+                                        });
+                                    }
+                                });
+                            }',
+                        ],
                     ])
                     ->initComplete('function() {
                         var api = this.api();
