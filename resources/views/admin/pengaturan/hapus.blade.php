@@ -22,12 +22,13 @@
                 <div class="card-body">
                     <div class="row">
                         <div class="col-sm-12 col-lg-6 col-xxl-6">
-                            <x-form.checkbox name="lelang">Lelang SIRUP</x-form.checkbox>
-                            <x-form.checkbox name="tender">Tender LPSE</x-form.checkbox>
-                            <x-form.checkbox name="inbox">Inbox</x-form.checkbox>
-                            <x-form.checkbox name="outbox">Outbox</x-form.checkbox>
-                            <x-form.checkbox name="notification_lelang">Notification Lelang</x-form.checkbox>
-                            <x-form.checkbox name="notification_tender">Notification Tender</x-form.checkbox>
+                            <x-form.checkbox name="lelang" :checked="false">Lelang SIRUP (<span class="text-danger"> {{ $lelangCount }} Baris</span>)</x-form.checkbox>
+                            <x-form.checkbox name="tender" :checked="false">Tender LPSE (<span class="text-danger"> {{ $tenderCount }} Baris</span>)</x-form.checkbox>
+                            <x-form.checkbox name="inbox">Inbox (<span class="text-danger"> {{ $inboxCount }} Baris</span>)</x-form.checkbox>
+                            <x-form.checkbox name="outbox">Outbox (<span class="text-danger"> {{ $outboxCount }} Baris</span>)</x-form.checkbox>
+                            <x-form.checkbox name="notification_lelang">Notification Lelang (<span class="text-danger"> {{ $notificationLelangCount }} Baris</span>)</x-form.checkbox>
+                            <x-form.checkbox name="notification_tender">Notification Tender (<span class="text-danger"> {{ $notificationTenderCount }} Baris</span>)</x-form.checkbox>
+                            <x-form.checkbox name="notification_visitor">Visitor (<span class="text-danger"> {{ $VisitorCount }} Baris</span>)</x-form.checkbox>
                         </div>
                         <div class="col-sm-12 col-lg-6 col-xxl-6">
                             <x-form.calendar name="before"  >{{__('Hapus sebelum')}}</x-form.calendar>

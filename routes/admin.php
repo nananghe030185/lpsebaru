@@ -102,9 +102,8 @@ Route::middleware(['auth','admin'])->group(function () {
     // Pengaturan
     Route::resource('/admin/pengaturan/applikasi', PengaturanController::class)->names('admin.applikasi')->except(['create','store','show','destroy']);;
     // Route::resource('/admin/pengaturan/perangkat', WhatsappController::class)->names('admin.whatsapp');
-    Route::get('/admin/pengaturan/hapus-data', function () {
-        return view('admin.pengaturan.hapus');
-    });
+    Route::get('/admin/pengaturan/hapus-data', [PengaturanController::class, 'hapusdataindex'])->name('admin.pengaturan.hapus-data-index');   
+
 
     Route::post('/admin/pengaturan/hapus-data', [PengaturanController::class, 'hapusdata'])->name('admin.pengaturan.hapus-data');
     

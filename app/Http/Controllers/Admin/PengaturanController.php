@@ -8,6 +8,7 @@ use App\Models\Fokus;
 use App\Models\FokusLelang;
 use App\Models\Inbox;
 use App\Models\Lelang;
+use App\Models\Lpse;
 use App\Models\NotificationTender;
 use App\Models\NotificationLelang;
 use App\Models\Outbox;
@@ -15,6 +16,7 @@ use App\Models\Pengaturan;
 use App\Models\Tender;
 use App\Models\TenderDetail;
 use App\Models\TenderKeyword;
+use App\Models\Visitor;
 use Exception;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -80,6 +82,18 @@ class PengaturanController extends Controller
             Alert::toast('Error executing comman ' . $e->getMessage())->error()->flash();
             return redirect()->back();
         }
+    }
+
+    public function hapusdataindex()
+    {
+        $tenderCount = Tender::count();
+        $lelangCount = Lelang::count();
+        $notificationTenderCount = NotificationTender::count();
+        $notificationLelangCount = NotificationLelang::count();
+        $inboxCount = Inbox::count();
+        $outboxCount = Outbox::count();
+        $VisitorCount = Visitor::count();
+        return view('admin.pengaturan.hapus', compact('tenderCount', 'lelangCount','notificationTenderCount', 'notificationLelangCount', 'inboxCount', 'outboxCount', 'VisitorCount'));
     }
 
     public function hapusdata(Request $request)
