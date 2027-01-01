@@ -11,7 +11,6 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use RealRashid\SweetAlert\Facades\Alert;
 
-use function Laravel\Prompts\info;
 
 class TenderKataKunciController extends Controller
 {

@@ -81,6 +81,9 @@ class FokusLelangDataTable extends DataTable
                             ->text('<i class="fas fa-file-excel"></i> ' . __('Export Excel'))
                             ->className('btn btn-success btn-sm')
                             ->exportOptions(['columns' => ':visible']),
+                        Button::make('reload')
+                            ->text('<i class="fa fa-refresh"></i> Reload')
+                            ->className('btn btn-primary'),
                         'bulk-delete' => [
                             'text' => '<i class="fa fa-trash"></i> Delete', // Button text with optional icon
                             'className' => 'btn btn-danger', // CSS class for styling
@@ -146,6 +149,26 @@ class FokusLelangDataTable extends DataTable
                     ])
                     ->initComplete('function() {
                         var api = this.api();
+                        var columns = api.settings()[0].aoColumns;
+                        api.columns().every(function(index) {
+                            var column = this;
+
+                            if (!column.visible() || !columns[index].bSearchable) {
+                                return;
+                            }
+
+                            $("<input type=\"search\" class=\"form-control form-control-sm\" />")
+                                .attr("placeholder", "Cari " + $(column.header()).text().trim())
+                                .appendTo($("<div class=\"mt-1\"></div>").appendTo(column.header()))
+                                .on("click", function(event) {
+                                    event.stopPropagation();
+                                })
+                                .on("keyup change search", function() {
+                                    if (column.search() !== this.value) {
+                                        column.search(this.value).draw();
+                                    }
+                                });
+                        });
                         var columnIdx = api.column("lelang.jenis_pengadaan:name").index();
                         var select1 = $("<select name=\"filter\" id=\"filter\" class=\"form-control jenis_pengadaan\"><option value=\"\">Semua Jenis Pengadaan</option></select>")
                             // .appendTo($(api.column(columnIdx).header()).empty())

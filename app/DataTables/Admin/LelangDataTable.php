@@ -11,6 +11,7 @@ use Yajra\DataTables\Html\Builder as HtmlBuilder;
 use Yajra\DataTables\Html\Column;
 use Yajra\DataTables\Services\DataTable;
 use Illuminate\Support\Str;
+use Yajra\DataTables\Html\Button;
 
 class LelangDataTable extends DataTable
 {
@@ -25,9 +26,6 @@ class LelangDataTable extends DataTable
         return (new EloquentDataTable($query))
             ->addColumn('checkbox', function ($row) {
                 return '<div class="form-check"><input type="checkbox" class="form-check-input checkbox-primary row-checkbox" value="' . $row->id . '"></div>';
-            })
-            ->editColumn('updated_at', function (Lelang $lelang) {
-                return TableHelper::tanggal($lelang->updated_at);
             })
             ->editColumn('action', function ($row) {
                 return view('admin.inc.action', [
@@ -142,9 +140,33 @@ class LelangDataTable extends DataTable
                                 });
                             }',
                         ],
+                        Button::make('reload')
+                            ->text('<i class="fa fa-refresh"></i> Reload')
+                            ->className('btn btn-primary'),
                     ])
                     ->initComplete('function() {
                         var api = this.api();
+                        var columns = api.settings()[0].aoColumns;
+                        api.columns().every(function(index) {
+                            var column = this;
+
+                            if (!column.visible() || !columns[index].bSearchable) {
+                                return;
+                            }
+
+                            $("<input type=\"search\" class=\"form-control form-control-sm\" />")
+                                .attr("placeholder", "Cari " + $(column.header()).text().trim())
+                                .appendTo($("<div class=\"mt-1\"></div>").appendTo(column.header()))
+                                .on("click", function(event) {
+                                    event.stopPropagation();
+                                })
+                                .on("keyup change search", function() {
+                                    if (column.search() !== this.value) {
+                                        column.search(this.value).draw();
+                                    }
+                                });
+                        });
+
                         var columnIdx = api.column("jenis_pengadaan:name").index();
                         var select1 = $("<select name=\"filter\" id=\"filter\" class=\"form-control jenis_pengadaan\"><option value=\"\">Semua Jenis Pengadaan</option></select>")
                             // .appendTo($(api.column(columnIdx).header()).empty())
@@ -202,9 +224,6 @@ class LelangDataTable extends DataTable
                 ->printable(false)
                 ->width(10)
                 ->addClass('text-center'),
-            Column::make('updated_at')
-                  ->title('Tanggal Diperbarui')
-                  ->orderable(true),
             Column::make('kode_rup')
                 ->title('Kode RUP')
                 ->searchable(true)

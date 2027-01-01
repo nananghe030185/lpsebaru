@@ -8,6 +8,7 @@ use App\Models\Tender;
 use Illuminate\Database\Eloquent\Builder as QueryBuilder;
 use Yajra\DataTables\EloquentDataTable;
 use Yajra\DataTables\Html\Builder as HtmlBuilder;
+use Yajra\DataTables\Html\Button;
 use Yajra\DataTables\Html\Column;
 use Yajra\DataTables\Services\DataTable;
 
@@ -49,40 +50,7 @@ class TenderDataTable extends DataTable
                     $row->slug
                 ]), $anchor) .'<br><small class="text-muted">'. $row->kategori .'-'. $row->metode_pemilihan .'-' . $row->metode_pengadaan . '-' . $row->metode_evaluasi . '</small><br><small class="text-muted">Nilai Kontrak :' .$row->nilai_kontrak. '</small>';
             })
-            // ->editColumn('tahap_tender', function (Tender $tender) {
-
-            //     $anchor = '';
-            //     switch ($tender->tahap_tender) {
-            //         case 'q.Seleksi Batal':
-            //         case 'r.Seleksi Gagal':
-            //         case 's.Tender Batal':
-            //         case 't.Tender Gagal':
-            //         case 'u.Tender Sudah Selesai':
-            //         case 'v.Tidak Ada Jadwal':
-            //             $anchor = '<span class="badge badge-light-danger p-2">' . $tender->tahap_tender . '</span>';
-            //             break;
-            //         case 'g.Penetapan Pemenang':
-            //         case 'h.Pengumuman Pemenang':
-            //         case 'i.Masa Sanggah':
-            //         case 'j.Klarifikasi dan Negosiasi Teknis dan Biaya':
-            //         case 'k.Surat Penunjukan Penyedia Barang/Jasa':
-            //         case 'l.Penandatanganan Kontrak':
-            //         case 'm.Evaluasi Administrasi, Kualifikasi, Teknis, dan Harga':
-            //         case 'n.Pembukaan dan Evaluasi Penawaran File I: Administrasi, Dokumen Kualifikasi, dan Teknis':
-            //         case 'o.Pembukaan Dokumen Penawarann':
-            //         case 'p.Pengumuman Pascakualifikasi':
-            //             $anchor = '<span class="badge badge-light-warning p-2">' . $tender->tahap_tender . '</span>';
-            //             break;
-            //         default:
-            //             $anchor = '<span class="badge badge-light-success p-2">' . $tender->tahap_tender . '</span>';
-            //             break;
-            //     }
-            //     return Helpers::link(route('redirect.tender.tahapan', [
-            //         $tender->slug
-            //     ]), $anchor);
-            // })
             ->editColumn('tahap_tender', function (Tender $tender) {
-
                 $anchor = '';
                 switch ($tender->tahap_tender) {
                     case '1.Pengumuman Prakualifikasi':
@@ -278,9 +246,32 @@ class TenderDataTable extends DataTable
                                 });
                             }',
                         ],
+                        Button::make('reload')
+                            ->className('btn btn-primary'),
                     ])
                     ->initComplete('function() {
                         var api = this.api();
+                        var columns = api.settings()[0].aoColumns;
+                        api.columns().every(function(index) {
+                            var column = this;
+
+                            if (!column.visible() || !columns[index].bSearchable) {
+                                return;
+                            }
+
+                            $("<input type=\"search\" class=\"form-control form-control-sm\" />")
+                                .attr("placeholder", "Cari " + $(column.header()).text().trim())
+                                .appendTo($("<div class=\"mt-1\"></div>").appendTo(column.header()))
+                                .on("click", function(event) {
+                                    event.stopPropagation();
+                                })
+                                .on("keyup change search", function() {
+                                    if (column.search() !== this.value) {
+                                        column.search(this.value).draw();
+                                    }
+                                });
+                        });
+
                         // Target the "tahap_tender" column (adjust index if needed)
                         var columnIdx = api.column("tahap_tender:name").index();
                         var select = $("<select name=\"filter\" id=\"filter\" class=\"select2 form-control tahapan_tender\"><option value=\"\">Semua Tahapan</option></select>")
@@ -949,11 +940,13 @@ class TenderDataTable extends DataTable
     {
         return [
             Column::make('id')
-                ->hidden(),
+                ->hidden()
+                ->searchable(false),
             Column::computed('checkbox')
                 ->title('<div class="form-check"><input class="form-check-input checkbox-primary" id="select-all" type="checkbox"></div>')
                 ->exportable(false)
                 ->printable(false)
+                ->searchable(false)
                 ->width(10)
                 ->addClass('text-center'),
             Column::make('tender_id')
@@ -980,6 +973,7 @@ class TenderDataTable extends DataTable
             Column::computed('action')
                   ->exportable(false)
                   ->printable(false)
+                  ->searchable(false)
                   ->width(60)
                   ->addClass('text-center'),
         ];

@@ -11,6 +11,7 @@ use Yajra\DataTables\Html\Builder as HtmlBuilder;
 use Yajra\DataTables\Html\Column;
 use Yajra\DataTables\Services\DataTable;
 use Illuminate\Support\Str;
+use Yajra\DataTables\Html\Button;
 
 class InboxDataTable extends DataTable
 {
@@ -150,10 +151,33 @@ class InboxDataTable extends DataTable
                                 });
                             }',
                         ],
+                        Button::make('reload')
+                            ->className('btn btn-primary'),
                     ])
                     ->initComplete('function() {
                         var api = this.api();
 
+                        var columns = api.settings()[0].aoColumns;
+                        api.columns().every(function(index) {
+                            var column = this;
+
+                            if (!column.visible() || !columns[index].bSearchable) {
+                                return;
+                            }
+
+                            $("<input type=\"search\" class=\"form-control form-control-sm\" />")
+                                .attr("placeholder", "Cari " + $(column.header()).text().trim())
+                                .appendTo($("<div class=\"mt-1\"></div>").appendTo(column.header()))
+                                .on("click", function(event) {
+                                    event.stopPropagation();
+                                })
+                                .on("keyup change search", function() {
+                                    if (column.search() !== this.value) {
+                                        column.search(this.value).draw();
+                                    }
+                                });
+                        });
+                        
                         // Select Channel
                         var columnChannel = api.column("channel:name").index();
                         var selectUpline = $("<select name=\"filterChannel\" id=\"filterChannel\" class=\"form-control select_channel\"><option value=\"\" class=\"fs-6\">Semua Channel</option></select>")

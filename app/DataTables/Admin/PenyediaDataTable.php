@@ -70,6 +70,9 @@ class PenyediaDataTable extends DataTable
                         Button::make('excel')
                             ->text('<i class="fas fa-file-excel"></i> Export to Excel') // Add icon and custom text
                             ->className('btn btn-success btn-sm'),
+                        Button::make('reload')
+                            ->text('<i class="fa fa-refresh"></i> Reload')
+                            ->className('btn btn-primary'),
                         'create' => [
                             'text' => '<i class="fa fa-plus"></i> Create',
                             'className' => 'btn btn-success',
@@ -80,6 +83,28 @@ class PenyediaDataTable extends DataTable
                         ],
                     ])
                     ->initComplete('function() {
+                        var api = this.api();
+                        var columns = api.settings()[0].aoColumns;
+                        api.columns().every(function(index) {
+                            var column = this;
+
+                            if (!column.visible() || !columns[index].bSearchable) {
+                                return;
+                            }
+
+                            $("<input type=\"search\" class=\"form-control form-control-sm\" />")
+                                .attr("placeholder", "Cari " + $(column.header()).text().trim())
+                                .appendTo($("<div class=\"mt-1\"></div>").appendTo(column.header()))
+                                .on("click", function(event) {
+                                    event.stopPropagation();
+                                })
+                                .on("keyup change search", function() {
+                                    if (column.search() !== this.value) {
+                                        column.search(this.value).draw();
+                                    }
+                                });
+                        });
+
                         $("#select-all").on("click", function() {
                             $(".row-checkbox").prop("checked", this.checked);
                         });

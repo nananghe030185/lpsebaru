@@ -4,6 +4,9 @@ namespace App;
 
 use Illuminate\Support\Str;
 use Illuminate\Support\Facades\Http;
+use Illuminate\Http\Client\ConnectionException;
+use Illuminate\Http\Client\PendingRequest;
+use Illuminate\Http\Client\RequestException;
 use App\Helpers\Helpers;
 use GuzzleHttp\Cookie\CookieJar;
 use App\Helpers\AppHelper;
@@ -43,10 +46,14 @@ class ScrapeTenderV1
             try {
                 if($lpse->link != null and $lpse->state == true and $lpse->scrape == false){
 
-                    if(!Http::get($lpse->link)->successful()){
+                    $availability = $this->retryTransientRequests(
+                        Http::timeout(10)->connectTimeout(5)
+                    )->get($lpse->link);
+
+                    if(!$availability->successful()){
                         
                         // skip if the lpse link is not valid
-                        Helpers::createErrorLog('Line 48 - Link : ' . $lpse->link . ' : ' . 'Link LPSE tidak dapat diakses', null);
+                        Helpers::createErrorLog('Line 48 - Link : ' . $lpse->link . ' : Link LPSE tidak dapat diakses (HTTP ' . $availability->status() . ')', null);
 
                         continue;
                     }
@@ -56,7 +63,9 @@ class ScrapeTenderV1
                             ->withOptions(['cookies' => $cookiejar])
                             ->withoutRedirecting()
                             ->timeout(10)
-                            ->connectTimeout(5)
+                            ->connectTimeout(5);
+
+                    $client = $this->retryTransientRequests($client)
                             ->throw();
 
                     // get cookies from the initial request to /lelang
@@ -252,6 +261,14 @@ class ScrapeTenderV1
             $params['_']= time();
 
             return $params;
+    }
+
+    private function retryTransientRequests(PendingRequest $request): PendingRequest
+    {
+        return $request->retry(3, 1000, function ($exception) {
+            return $exception instanceof ConnectionException
+                || ($exception instanceof RequestException && $exception->response->serverError());
+        });
     }
 
 

@@ -86,6 +86,27 @@ class CategoryDataTable extends DataTable
                             ->className('btn btn-success btn-sm'), // Apply specific Bootstrap classes,
                     ])
                     ->initComplete('function() {
+                        var api = this.api();
+                        var columns = api.settings()[0].aoColumns;
+                            api.columns().every(function(index) {
+                                var column = this;
+
+                                if (!column.visible() || !columns[index].bSearchable) {
+                                    return;
+                                }
+
+                                $("<input type=\"search\" class=\"form-control form-control-sm\" />")
+                                    .attr("placeholder", "Cari " + $(column.header()).text().trim())
+                                    .appendTo($("<div class=\"mt-1\"></div>").appendTo(column.header()))
+                                    .on("click", function(event) {
+                                        event.stopPropagation();
+                                    })
+                                    .on("keyup change search", function() {
+                                        if (column.search() !== this.value) {
+                                            column.search(this.value).draw();
+                                        }
+                                    });
+                            });
                         $("#select-all").on("click", function() {
                             $(".row-checkbox").prop("checked", this.checked);
                         });

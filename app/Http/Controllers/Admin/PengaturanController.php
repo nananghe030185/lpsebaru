@@ -17,6 +17,7 @@ use App\Models\Tender;
 use App\Models\TenderDetail;
 use App\Models\TenderKeyword;
 use App\Models\Visitor;
+use App\Models\ErrorLog;
 use Exception;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -93,7 +94,8 @@ class PengaturanController extends Controller
         $inboxCount = Inbox::count();
         $outboxCount = Outbox::count();
         $VisitorCount = Visitor::count();
-        return view('admin.pengaturan.hapus', compact('tenderCount', 'lelangCount','notificationTenderCount', 'notificationLelangCount', 'inboxCount', 'outboxCount', 'VisitorCount'));
+        $ErrorCount = ErrorLog::count();
+        return view('admin.pengaturan.hapus', compact('tenderCount', 'lelangCount','notificationTenderCount', 'notificationLelangCount', 'inboxCount', 'outboxCount', 'VisitorCount', 'ErrorCount'));
     }
 
     public function hapusdata(Request $request)
@@ -140,6 +142,14 @@ class PengaturanController extends Controller
 
         if($request->has('notification_tender')){
             NotificationTender::where('created_at', '<', $request->before)->delete();
+        }
+
+        if($request->has('visitor')){
+            Visitor::where('created_at', '<', $request->before)->delete();
+        }
+
+        if($request->has('error')){
+            ErrorLog::where('created_at', '<', $request->before)->delete();
         }
 
         Alert::toast('Data berhasil dihapus')->success()->flash();

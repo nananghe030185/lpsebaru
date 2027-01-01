@@ -117,13 +117,6 @@ class LpseDataTable extends DataTable
                                 window.location = "' . route('admin.lpse.reload') . '";
                             }',
                         ],
-                        // 'customation' => [
-                        //     'text' => '<i class="fa fa-plus"></i> Add New LPSE', // Button text with optional icon
-                        //     'className' => 'btn btn-primary', // CSS class for styling
-                        //     'action' => 'function (e, dt, node, config) {
-                        //         window.location = "' . route('admin.lpse.create') . '";
-                        //     }',
-                        // ],
                         'togglestate' => [
                             'text' => '<i class="fas fa-sync"></i> Toggle State', // Button text with icon
                             'className' => 'btn btn-info btn-sm', // CSS class for styling
@@ -139,25 +132,29 @@ class LpseDataTable extends DataTable
                             }',
                         ],
                     ])
-                    // ->initComplete('function() {
-                    //     var api = this.api();
-                    //     var columnIdx = api.column("instansi:name").index();
-                    //     var select1 = $("<select name=\"filter\" id=\"filter\" class=\"form-control jenis_pengadaan\"><option value=\"\">Semua Jenis</option></select>")
-                    //         // .appendTo($(api.column(columnIdx).header()).empty())
-                    //         .appendTo(".filter2")
-                    //         .on("change", function() {
-                    //             var val = $.fn.dataTable.util.escapeRegex($(this).val());
-                    //             api.column(columnIdx)
-                    //                 .search(val ? "^" + val + "$" : "", true, false)
-                    //                 .draw();
-                    //         });
-                    //     // Get unique values and append as options
-                    //     select1.append("<option value=\"kementerian\">Kementerian</option>");
-                    //     select1.append("<option value=\"lembaga\">Lembaga</option>");
-                    //     select1.append("<option value=\"kabupaten\">Kabupaten</option>");
-                    //     select1.append("<option value=\"kota\">Kota</option>");
-                    //     select1.append("<option value=\"instansi\">Instansi</option>");
-                    // }')
+                    ->initComplete('function() {
+                        var api = this.api();
+                        var columns = api.settings()[0].aoColumns;
+                        api.columns().every(function(index) {
+                            var column = this;
+
+                            if (!column.visible() || !columns[index].bSearchable) {
+                                return;
+                            }
+
+                            $("<input type=\"search\" class=\"form-control form-control-sm\" />")
+                                .attr("placeholder", "Cari " + $(column.header()).text().trim())
+                                .appendTo($("<div class=\"mt-1\"></div>").appendTo(column.header()))
+                                .on("click", function(event) {
+                                    event.stopPropagation();
+                                })
+                                .on("keyup change search", function() {
+                                    if (column.search() !== this.value) {
+                                        column.search(this.value).draw();
+                                    }
+                                });
+                        });
+                    }')
                     ->addAction(['width' => 100, 'className' => 'text-center'])
                     ->addIndex();
     }

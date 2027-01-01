@@ -111,6 +111,27 @@ class UserDataTable extends DataTable
                     ])
                 ->initComplete('function() {
                         var api = this.api();
+                        var columns = api.settings()[0].aoColumns;
+                        api.columns().every(function(index) {
+                            var column = this;
+
+                            if (!column.visible() || !columns[index].bSearchable) {
+                                return;
+                            }
+
+                            $("<input type=\"search\" class=\"form-control form-control-sm\" />")
+                                .attr("placeholder", "Cari " + $(column.header()).text().trim())
+                                .appendTo($("<div class=\"mt-1\"></div>").appendTo(column.header()))
+                                .on("click", function(event) {
+                                    event.stopPropagation();
+                                })
+                                .on("keyup change search", function() {
+                                    if (column.search() !== this.value) {
+                                        column.search(this.value).draw();
+                                    }
+                                });
+                        });
+
                         // Target the "user-table" column (adjust index if needed)
                         var columnIdx = api.column("grup.name:name").index();
                         var select = $("<select name=\"filter\" id=\"filter\" class=\"select2 form-control select_user\"><option value=\"\">Semua Group</option></select>")
