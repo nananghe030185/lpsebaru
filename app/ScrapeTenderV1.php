@@ -119,25 +119,25 @@ class ScrapeTenderV1
                 $slug = preg_replace('/<span[^>]*>.*?<\/span>/is', '', $data[1]);
                 $tender = Tender::updateOrCreate(
                     [
-                        'tender_id' => $data[0]
+                        'tender_id' => $data[0] ?? 0
                     ],
                     [
                         'lpse_id' => $lpse->id,
                         'nama_lpse' => $data[2] ?? '',
                         'nama_paket' => Str::limit($data[1], 490),
                         'slug' => Str::limit(
-                            Str::slug($data[0] . ' ' . $slug),
+                            Str::slug($data[0] ?? 0 . ' ' . $slug),
                             250
                         ),
                         
-                        'tahap_tender' => $this->sortTahapTender($data[3]),
-                        'hps' => TenderHelper::nominal($data[4]),
-                        'metode_pengadaan' => $data[5],
-                        'metode_pemilihan' => $data[6],
-                        'metode_evaluasi' => $data[7],
-                        'kategori' => $data[8],
+                        'tahap_tender' => $this->sortTahapTender($data[3] ?? ''),
+                        'hps' => TenderHelper::nominal($data[4] ?? 0),
+                        'metode_pengadaan' => $data[5] ?? '',
+                        'metode_pemilihan' => $data[6] ?? '',
+                        'metode_evaluasi' => $data[7] ?? '',
+                        'kategori' => $data[8] ?? '',
                         'tahun' => $this->tahun,
-                        'nilai_kontrak' => $data[10],
+                        'nilai_kontrak' => $data[10] ?? 0,
                     ]
                 );
                 if($tender->wasRecentlyCreated){
@@ -162,7 +162,7 @@ class ScrapeTenderV1
 
     public function notificationTender(Tender $tender)
     {
-        $users = User::where('masa_berlaku', '>=', Carbon::now())
+        User::where('masa_berlaku', '>=', Carbon::now())
             ->lazyById(1000)
             ->each(function ($user) use ($tender){
                 $keywords = Str::of($user->kata_kunci)->explode(',')
@@ -182,7 +182,7 @@ class ScrapeTenderV1
                             'fokus' => false,
                         ]
                     );
-dd($tender->tahap_tender);
+
                     // send notification telegram to user
                     if(!in_array($tender->tahap_tender, [
                         't.Tender Gagal', 
@@ -254,9 +254,6 @@ dd($tender->tahap_tender);
             return $params;
     }
 
-    
-
-    
 
     protected function sortTahapTender(string $data)
     {

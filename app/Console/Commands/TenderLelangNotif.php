@@ -34,7 +34,7 @@ class TenderLelangNotif extends Command
         // dapatkan user iD unik
         NotificationTender::select('user_id')
             ->distinct()
-            ->chunck(100, function($users){
+            ->chunk(100, function($users){
                 foreach($users as $i => $user){
                     $user = User::find($user->user_id);
                     $notifTeles = NotificationTender::where('status', 'unread')->where('channel', 'telegram')->where('user_id', $user->id)->take(5)->get();

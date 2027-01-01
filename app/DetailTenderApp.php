@@ -115,8 +115,8 @@ class DetailTenderApp
             'harga_penawaran' => is_null($pemenang) ? 0 : (float) str_replace(
                     ['Rp.', '.', ','],
                     ['', '', '.'],
-                    $pemenang['rows'][1][3]
-                ) ?? 0
+                    $pemenang['rows'][1][3] ?? ''
+                )
         ]);
     }
 
@@ -194,6 +194,7 @@ class DetailTenderApp
         if(count($pesertas)){
             foreach ($pesertas[0]['rows'] as $key => $peserta) {
                 if($key >= 1){
+                    $hargaPenawaran = $peserta[3] ?? '';
                     $penyedia = Penyedia::updateOrCreate([
                         'nama_perusahaan' => Str::limit($peserta[1],255),
                         'alamat' => '',
@@ -201,16 +202,15 @@ class DetailTenderApp
                     ]);
 
                     // masukan ke tabel analisa
-                    if($peserta[3] !== '')
+                    if($hargaPenawaran !== '')
                         {
                             AnalisaPenyedia::create([
                                 'tender_id' => $this->tender->tender_id,
                                 'penyedia_id' => $penyedia->id,
-                                'harga_penawaran' => TenderHelper::nominal($peserta[3]),
-                                'persentase' => $this->tender->hps ? ($this->tender->hps - TenderHelper::nominal($peserta[3]))/$this->tender->hps : 0
+                                'harga_penawaran' => TenderHelper::nominal($hargaPenawaran),
+                                'persentase' => $this->tender->hps ? ($this->tender->hps - TenderHelper::nominal($hargaPenawaran))/$this->tender->hps : 0
                             ]);
                         }
-                    // dd(static::nominal($peserta[3]), $data);
                 }
             }
         }
