@@ -16,9 +16,9 @@ class TahapTender extends Command
      */
     public function handle()
     {
-        DB::statement('
-        CREATE EXTENSION IF NOT EXISTS pg_trgm
-        ');
+        // DB::statement('
+        // CREATE EXTENSION IF NOT EXISTS pg_trgm
+        // ');
 
         DB::table('tender_tahap_tender')->insert([
             [
