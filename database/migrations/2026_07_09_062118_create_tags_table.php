@@ -36,6 +36,7 @@ return new class extends Migration
             $table->foreign('tag_id')->references('id')->on('tags')->onDelete('cascade')->nullable();
         });
     }
+    
 
     /**
      * Reverse the migrations.
